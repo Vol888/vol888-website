@@ -219,7 +219,6 @@
   }
 
   /* ---------- TESTIMONIALS ---------- */
-  .testimonials-link{text-align:center;margin-top:2.4rem}
   .quotes-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
     max-width:1000px;margin:0 auto;
@@ -472,6 +471,10 @@
     font-family:var(--font-m);font-size:.72rem;font-weight:700;letter-spacing:.1em;
     color:#3b0a63;border:1px solid #ff2e93;border-radius:999px;
     padding:.3rem .7rem;background:#ff2e93;text-transform:uppercase;flex:none;
+    /* IBM Plex Mono tops out at 600, so 700 alone renders thin — a whisper of
+       same-color stroke/shadow thickens the lettering one tasteful step. */
+    -webkit-text-stroke:.35px #3b0a63;
+    text-shadow:0 0 .5px #3b0a63;
   }
   .acc-chev{flex:none;color:#FF2E93;font-size:1.05rem;transition:transform .3s ease;line-height:1}
   .acc-item[open ] .acc-chev{transform:rotate(180deg)}
@@ -610,6 +613,15 @@
     font-family:var(--font-m);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--purple-soft);margin:0 0 .7rem;
   }
+  .kicker-row{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin:0 0 .7rem}
+  .kicker-row .sec-kicker{margin:0}
+  .kicker-btn{
+    display:inline-flex;align-items:center;min-height:30px;padding:.28rem .85rem;border-radius:999px;
+    font-family:var(--font-m);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--panel-brd);text-decoration:none;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .kicker-btn:hover{transform:translateY(-1px);border-color:rgba(183,148,255,.55);box-shadow:0 8px 22px rgba(104,38,190,.35)}
   .sec-head h2{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
     font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 .7rem;
@@ -1033,7 +1045,10 @@
   <!-- ================= SCOREBOARD ================= -->
   <section id="scoreboard" aria-labelledby="scoreboard-h">
     <div class="sec-head reveal">
-      <p class="sec-kicker">Proof before pitch</p>
+      <div class="kicker-row">
+        <p class="sec-kicker">Proof before pitch</p>
+        <a class="kicker-btn" href="#testimonials">Testimonials</a>
+      </div>
       <h2 id="scoreboard-h">AI Buddy Pattern Setups</h2>
       <p>Every setup posted to subscribers, tracked in the open. Entries, targets and outcomes — nothing hidden.</p>
     </div>
@@ -1097,10 +1112,6 @@
     <p class="score-note reveal">New setups are posted to X subscribers first. The record lives here.</p>
     <p class="edu-note reveal">Educational only — not financial advice.</p>
   </section>
-
-  <div class="testimonials-link reveal">
-    <a class="btn btn-ghost" href="#testimonials">Testimonials</a>
-  </div>
 
   <!-- ================= INCLUDES ================= -->
   <section id="includes" aria-labelledby="includes-h">
