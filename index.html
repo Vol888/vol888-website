@@ -918,6 +918,7 @@
   footer .pay a{color:var(--purple-soft);text-decoration:none;font-weight:700}
   footer .pay a:hover{text-decoration:underline}
   footer .disc{color:var(--ink-3);font-size:.82rem;max-width:72ch;margin:0 auto;line-height:1.65}
+  footer .edu{color:var(--ink-3);font-size:.82rem;max-width:72ch;margin:0 auto .8rem;line-height:1.65}
   footer .brandline{font-family:var(--font-m);font-size:.78rem;letter-spacing:.26em;color:var(--ink-3);margin-top:1.4rem}
 
   /* ---------- INTRO ---------- */
@@ -1053,51 +1054,61 @@
   .fx .quote-card{opacity:0;transform:translateY(-70px);transition:opacity 1.4s ease-out, transform 1.8s cubic-bezier(.55,.06,.35,1)}
   .fx .quote-card.in{opacity:1;transform:none}
 
-  /* VIP gold shimmer: a soft gold sweep crosses the VIP panel when it
-     scrolls into view, then again every 60 seconds while it stays in
-     view (the .shimmer class is toggled by the script to replay it). */
+  /* VIP gold shimmer: ONE self-running 62-second CSS cycle. The gold
+     sweep crosses the panel in the first ~1.8 seconds of the cycle
+     (0%–2.9%), then the layer parks invisible off-panel for the
+     remaining ~60 seconds and the cycle repeats — forever, on its own.
+     The script only adds the .shimmer class once, the first time the
+     panel scrolls into view, which starts the cycle with the entry
+     sweep. The old design re-triggered a one-shot animation from a
+     script interval gated on observer state, and the repeat was never
+     seen live; a pure CSS loop cannot silently stop, so while the
+     panel is on screen the sweep visibly re-runs every ~62 seconds. */
   .vip::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
     background:linear-gradient(105deg, transparent 32%, rgba(255,232,154,.10) 44%, rgba(255,232,154,.24) 50%, rgba(255,232,154,.10) 56%, transparent 68%);
     transform:translateX(-130%);
   }
-  .vip.shimmer::after{animation:vipShimmer 1.8s ease-in-out forwards}
+  .vip.shimmer::after{animation:vipShimmer 62s ease-in-out infinite}
   @keyframes vipShimmer{
     0%{transform:translateX(-130%);opacity:0}
-    12%{opacity:1}
-    88%{opacity:1}
-    100%{transform:translateX(130%);opacity:0}
+    0.35%{opacity:1}
+    2.55%{opacity:1}
+    2.9%,100%{transform:translateX(130%);opacity:0}
   }
 
-  /* Hero logo flicker: a gentle echo of the intro flicker, fired
-     occasionally by the script. The flickering itself spans the full
-     ~1.8s — a run of distinct brightness dips and surges spread across
-     the whole window, like a neon sign struggling, then settling back
-     to the resting glow. Brightness only, never a strobe. */
-  .hero .logo-img.flicker{animation:heroFlicker 1.8s linear}
-  @keyframes heroFlicker{
+  /* Hero logo: ONE single animation timeline carries BOTH the gentle
+     pulse and the stutter, so the two can never fight over the filter
+     property again (the old design ran a script-toggled .flicker class
+     animation on top of the resting state, and the stutter never
+     visibly played live). Pure CSS, always running, no script and no
+     class toggling involved. The cycle is 10s: a slow brightness swell
+     (~4s period, matching the halo) for the first ~78%, then a 1.8s
+     stutter window (80%–98%) of hard surges and DEEP dips down to
+     brightness .5 — a neon sign struggling — then it settles back to
+     the resting glow and the cycle repeats. Brightness only, never a
+     strobe. Deliberately NOT disabled under prefers-reduced-motion:
+     like the JS-driven ticker, this is an effect the owner explicitly
+     wants running on his own reduced-motion phone. */
+  .hero .logo-img{animation:heroPulseFlicker 10s linear infinite}
+  @keyframes heroPulseFlicker{
+    /* gentle pulse */
     0%,100%{filter:brightness(1) drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5))}
-    4%{filter:brightness(1.3) drop-shadow(0 0 32px rgba(183,148,255,.85)) drop-shadow(0 0 82px rgba(155,92,255,.75))}
-    7%{filter:brightness(.68) drop-shadow(0 0 10px rgba(155,92,255,.32)) drop-shadow(0 0 38px rgba(104,38,190,.3))}
-    11%{filter:brightness(1.18) drop-shadow(0 0 27px rgba(183,148,255,.74)) drop-shadow(0 0 70px rgba(155,92,255,.64))}
-    14%{filter:brightness(.84) drop-shadow(0 0 14px rgba(155,92,255,.42)) drop-shadow(0 0 46px rgba(104,38,190,.38))}
-    18%{filter:brightness(1.38) drop-shadow(0 0 36px rgba(183,148,255,.92)) drop-shadow(0 0 92px rgba(155,92,255,.82))}
-    22%{filter:brightness(.6) drop-shadow(0 0 8px rgba(155,92,255,.28)) drop-shadow(0 0 34px rgba(104,38,190,.26))}
-    26%{filter:brightness(1.24) drop-shadow(0 0 30px rgba(183,148,255,.8)) drop-shadow(0 0 78px rgba(155,92,255,.7))}
-    31%{filter:brightness(.9) drop-shadow(0 0 16px rgba(155,92,255,.46)) drop-shadow(0 0 50px rgba(104,38,190,.42))}
-    36%{filter:brightness(1.33) drop-shadow(0 0 34px rgba(183,148,255,.88)) drop-shadow(0 0 86px rgba(155,92,255,.78))}
-    41%{filter:brightness(.64) drop-shadow(0 0 9px rgba(155,92,255,.3)) drop-shadow(0 0 36px rgba(104,38,190,.28))}
-    46%{filter:brightness(1.15) drop-shadow(0 0 26px rgba(183,148,255,.72)) drop-shadow(0 0 68px rgba(155,92,255,.62))}
-    51%{filter:brightness(.78) drop-shadow(0 0 12px rgba(155,92,255,.38)) drop-shadow(0 0 42px rgba(104,38,190,.34))}
-    56%{filter:brightness(1.28) drop-shadow(0 0 31px rgba(183,148,255,.83)) drop-shadow(0 0 80px rgba(155,92,255,.73))}
-    61%{filter:brightness(.7) drop-shadow(0 0 10px rgba(155,92,255,.33)) drop-shadow(0 0 38px rgba(104,38,190,.3))}
-    66%{filter:brightness(1.2) drop-shadow(0 0 28px rgba(183,148,255,.76)) drop-shadow(0 0 72px rgba(155,92,255,.66))}
-    71%{filter:brightness(.88) drop-shadow(0 0 15px rgba(155,92,255,.44)) drop-shadow(0 0 48px rgba(104,38,190,.4))}
-    76%{filter:brightness(1.36) drop-shadow(0 0 35px rgba(183,148,255,.9)) drop-shadow(0 0 90px rgba(155,92,255,.8))}
-    81%{filter:brightness(.74) drop-shadow(0 0 11px rgba(155,92,255,.36)) drop-shadow(0 0 40px rgba(104,38,190,.32))}
-    86%{filter:brightness(1.16) drop-shadow(0 0 26px rgba(183,148,255,.73)) drop-shadow(0 0 69px rgba(155,92,255,.63))}
-    91%{filter:brightness(.92) drop-shadow(0 0 17px rgba(155,92,255,.48)) drop-shadow(0 0 52px rgba(104,38,190,.44))}
-    96%{filter:brightness(1.07) drop-shadow(0 0 23px rgba(155,92,255,.62)) drop-shadow(0 0 63px rgba(104,38,190,.54))}
+    20%{filter:brightness(1.12) drop-shadow(0 0 26px rgba(183,148,255,.7)) drop-shadow(0 0 70px rgba(155,92,255,.62))}
+    40%{filter:brightness(1) drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5))}
+    60%{filter:brightness(1.12) drop-shadow(0 0 26px rgba(183,148,255,.7)) drop-shadow(0 0 70px rgba(155,92,255,.62))}
+    78%{filter:brightness(1) drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5))}
+    /* stutter: 1.8s of hard surges and deep dips */
+    80%{filter:brightness(1.32) drop-shadow(0 0 33px rgba(183,148,255,.87)) drop-shadow(0 0 84px rgba(155,92,255,.77))}
+    82%{filter:brightness(.55) drop-shadow(0 0 7px rgba(155,92,255,.25)) drop-shadow(0 0 30px rgba(104,38,190,.22))}
+    84%{filter:brightness(1.24) drop-shadow(0 0 30px rgba(183,148,255,.8)) drop-shadow(0 0 78px rgba(155,92,255,.7))}
+    86%{filter:brightness(.68) drop-shadow(0 0 10px rgba(155,92,255,.32)) drop-shadow(0 0 38px rgba(104,38,190,.3))}
+    88%{filter:brightness(1.38) drop-shadow(0 0 36px rgba(183,148,255,.92)) drop-shadow(0 0 92px rgba(155,92,255,.82))}
+    90%{filter:brightness(.5) drop-shadow(0 0 6px rgba(155,92,255,.22)) drop-shadow(0 0 28px rgba(104,38,190,.2))}
+    92%{filter:brightness(1.2) drop-shadow(0 0 28px rgba(183,148,255,.76)) drop-shadow(0 0 72px rgba(155,92,255,.66))}
+    94%{filter:brightness(.74) drop-shadow(0 0 11px rgba(155,92,255,.36)) drop-shadow(0 0 40px rgba(104,38,190,.32))}
+    96%{filter:brightness(1.14) drop-shadow(0 0 25px rgba(183,148,255,.71)) drop-shadow(0 0 67px rgba(155,92,255,.61))}
+    98%{filter:brightness(.92) drop-shadow(0 0 17px rgba(155,92,255,.48)) drop-shadow(0 0 52px rgba(104,38,190,.44))}
   }
 
   /* ---------- REVEAL ---------- */
@@ -1714,6 +1725,7 @@
   <!-- ================= FOOTER ================= -->
   <footer>
     <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
+    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
     <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
@@ -1826,6 +1838,7 @@
 
   <footer>
     <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener" style="color:var(--gold-soft)">@Vol888</a></p>
+    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
     <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
@@ -1912,6 +1925,13 @@
       <blockquote><p>A comprehensive analysis thread! And easy understand.</p></blockquote>
     </figure>
   </div>
+
+  <footer>
+    <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
+    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
+    <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
+    <p class="brandline">Vol888 · TSLA with Vince</p>
+  </footer>
 </div>
 
 <!-- TA Basics lightbox: opened from the lesson grid in "Also available" -->
@@ -2484,8 +2504,8 @@
   }
 
   /* ---- Scroll / view effects: Slice count-up, testimonial cascade,
-     VIP gold shimmer, hero logo flicker. All IntersectionObserver-driven,
-     all skipped under reduced motion. ---- */
+     VIP gold shimmer start. IntersectionObserver-driven, skipped under
+     reduced motion. (The hero logo pulse/flicker is pure CSS now.) ---- */
 
   /* Slice receipts count-up: the ticker percentages tick from 0 to their
      final values the first time the Slice section scrolls into view.
@@ -2645,46 +2665,28 @@
     quoteCards.forEach(function(card){ card.classList.add("in"); });
   }
 
-  /* VIP gold shimmer: one soft sweep across each gold VIP panel the first
-     time it scrolls into view, then the sweep repeats every 60 seconds
-     for as long as the page stays open — but only while that panel is at
-     least partly in view, so the timer does no visible work off-screen. */
+  /* VIP gold shimmer: the script's only job is to add the .shimmer
+     class the first time each gold VIP panel scrolls into view. That
+     starts the panel's self-running 62-second CSS cycle (see
+     @keyframes vipShimmer): the entry sweep plays immediately, then
+     the sweep re-runs every ~62 seconds on its own — no interval, no
+     class re-toggling, nothing left that can silently stop. */
   if (!reduced && "IntersectionObserver" in window) {
     var vipPanels = document.querySelectorAll(".vip");
-    var vipInView = new WeakMap();
-    var vipSweep = function(el){
-      el.classList.remove("shimmer");
-      void el.offsetWidth; /* restart the CSS animation from the top */
-      el.classList.add("shimmer");
-    };
     var vo = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        vipInView.set(e.target, e.isIntersecting);
         if (e.isIntersecting && !e.target.__shimmerStarted) {
           e.target.__shimmerStarted = true;
-          vipSweep(e.target);
-          var panel = e.target;
-          setInterval(function(){
-            if (vipInView.get(panel)) vipSweep(panel);
-          }, 60000);
+          e.target.classList.add("shimmer");
+          vo.unobserve(e.target);
         }
       });
     }, { threshold: 0.18 });
     vipPanels.forEach(function(el){ vo.observe(el); });
   }
 
-  /* Hero logo flicker: a gentle echo of the intro flicker every
-     6–12 seconds, each flicker lasting about 1.8 seconds so it is
-     easy to catch — tasteful brightness steps, never a strobe. */
-  var heroLogo = document.querySelector(".hero .logo-img");
-  if (heroLogo && !reduced) {
-    var flickerLoop = function(){
-      heroLogo.classList.add("flicker");
-      setTimeout(function(){ heroLogo.classList.remove("flicker"); }, 1900);
-      setTimeout(flickerLoop, 6000 + Math.random() * 6000);
-    };
-    setTimeout(flickerLoop, 4500 + Math.random() * 3000);
-  }
+  /* Hero logo pulse + flicker: now a single pure-CSS animation on
+     .hero .logo-img (see @keyframes heroPulseFlicker) — no script. */
 
   /* ---- Target watermark: fades in behind the final CTA only once the
      reader has scrolled deep enough to reach it — same IntersectionObserver
