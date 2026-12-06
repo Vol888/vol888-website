@@ -839,7 +839,7 @@
   <p class="hero-eyebrow">Vol888 &middot; @Vol888 on X</p>
   <h1>Find your <span class="grad">edge.</span></h1>
   <p class="hero-identity"><strong>Tesla and <a class="spacex-neon" href="#spacex-panel" data-spacex-link>SpaceX</a> technical analysis</strong> — daily insights, swing setups &amp; mentoring for traders and investors. <strong>@Vol888 on X</strong></p>
-  <p class="hero-lead">I post the chart work <span class="neon-green">during live trading hours</span> - areas of confluence, high-probability setups with targets, key levels, momentum reads, and buy/sell signals. You trade them your way.</p>
+  <p class="hero-lead">I post the chart work <span class="neon-green">during live trading hours</span> - areas of confluence, high-probability setups with targets, key levels, momentum reads, and buy/sell signals. You trade them your way. The levels do double duty - they map the trade and sharpen your risk management.</p>
   <p class="hero-methods">Built on professional technical analysis — point and figure, candlestick patterns, Fibonacci, VWAP, momentum. Not one style. The edge is where they all agree.</p>
   <p class="hero-philosophy">Levels over narratives.</p>
 
@@ -1595,15 +1595,19 @@
   var W = 0, H = 0, candles = [], price = 0, progress = 0, running = true, lastShift = 0;
   var pathT = 0, DT = 0.02;
 
-  /* The chart traces the real scoreboard path: entry 399.63, through
-     Target 1 (407.14) and Target 2 (420.60), reaching toward Target 3 (437.73). */
+  /* The chart's path: price drifts down through the opening stretch,
+     bottoms just under the entry (399.63), then climbs the rest of the way
+     through Target 1 (407.14) and Target 2 (420.60), reaching toward
+     Target 3 (437.73) — a dip first, then the run, like a real chart. */
   var ANCHORS = [399.63, 407.14, 420.60, 437.73];
   var PMIN = 388, PMAX = 446;
   function norm(p){ return (p - PMIN) / (PMAX - PMIN); }
+  var BOTTOM_T = 0.36;
   var PATH = [
-    [0.00, 394.0], [0.10, 397.5], [0.20, 399.63], [0.32, 404.6],
-    [0.42, 407.14], [0.54, 413.8], [0.64, 420.60], [0.76, 427.9],
-    [0.88, 433.6], [1.00, 437.73]
+    [0.00, 428.5], [0.09, 421.0], [0.18, 413.5], [0.26, 406.0],
+    [0.33, 399.2], [0.36, 396.5], [0.46, 403.5], [0.54, 407.14],
+    [0.63, 414.5], [0.70, 420.60], [0.80, 427.9], [0.90, 433.6],
+    [1.00, 437.73]
   ];
   function pathPrice(t){
     for (var i = 1; i < PATH.length; i++) {
@@ -1617,12 +1621,12 @@
     return PATH[PATH.length - 1][1];
   }
 
-  /* Two candles in the run are forced red pullbacks — one dipping into the
-     C zone just before the entry anchor (path t≈0.15), one mid-run between
-     Targets 1 and 2 (t≈0.56) — so the climb reads like a real chart that
-     survived pullbacks instead of a straight moon line. Every other candle
-     is kept green, so the reds stay a deliberate pair. */
-  var PULLBACKS = [0.15, 0.56];
+  /* Two candles in the rising leg are forced red pullbacks — one mid-run
+     between Targets 1 and 2 (path t≈0.56), one later between Targets 2
+     and 3 (t≈0.82) — so the climb reads like a real chart that survived
+     pullbacks instead of a straight moon line. Every other rising-leg
+     candle is kept green, so the reds stay a deliberate pair. */
+  var PULLBACKS = [0.56, 0.82];
   var pullbackIdx = 0;
 
   function seed(){
@@ -1643,6 +1647,16 @@
     if (pullback) {
       pullbackIdx++;
       close = open - (1.5 + Math.random() * 0.9); /* a real dip, then the path resumes */
+    } else if (pathT < BOTTOM_T) {
+      /* Declining leg: red candles dominant as price drifts down toward
+         the bottom, with the odd green counter-candle so the slide reads
+         like a real chart instead of a straight drop. */
+      close = pathPrice(t1) + (Math.random() - 0.5) * 1.1;
+      if (Math.random() < 0.2) {
+        if (close < open + 0.15) close = open + 0.15 + Math.random() * 0.3; /* green pause in the slide */
+      } else if (close > open - 0.15) {
+        close = open - 0.15 - Math.random() * 0.3; /* keep the leg red */
+      }
     } else {
       close = pathPrice(t1) + (Math.random() - 0.5) * 1.1;
       if (close < open + 0.15) close = open + 0.15 + Math.random() * 0.3; /* keep the run green */
