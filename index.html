@@ -297,6 +297,15 @@
   .vip-row{
     display:flex;gap:1.1rem;align-items:flex-start;
     padding:1.15rem .4rem;border-top:1px solid rgba(242,214,124,.24);
+    background:linear-gradient(120deg, rgba(242,214,124,0), rgba(201,162,39,0));
+    transition:background .35s ease,box-shadow .35s ease,border-color .35s ease,border-radius .35s ease;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .vip-row:not(.vip-row--featured):hover{
+      background:linear-gradient(120deg, rgba(242,214,124,.16), rgba(201,162,39,.07));
+      border-color:rgba(242,214,124,0);border-radius:16px;
+      box-shadow:0 0 34px rgba(201,162,39,.22), inset 0 0 0 1px rgba(242,214,124,.5), inset 0 1px 0 rgba(255,232,154,.18);
+    }
   }
   .vip-row:last-child{border-bottom:1px solid rgba(242,214,124,.24)}
   .vip-row .dia{
@@ -1374,7 +1383,7 @@
         <div>
           <span class="vip-badge">Live monthly</span>
           <h3>Monthly Live VIP Webinar</h3>
-          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so every timezone gets a fair shot. Live with Vince, questions in the room, replays posted after.</p>
+          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so there's coverage for every time zone. Live with Vince, questions in the room, replays posted after.</p>
         </div>
       </div>
       <div class="vip-row">
@@ -1673,7 +1682,7 @@
         <div>
           <span class="vip-badge">Live monthly</span>
           <h3>Monthly Live VIP Webinar</h3>
-          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so every timezone gets a fair shot. The annual schedule is below.</p>
+          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so there's coverage for every time zone. The annual schedule is below.</p>
         </div>
       </div>
     </div>
