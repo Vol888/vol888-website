@@ -487,12 +487,24 @@
   }
   .acc-item summary .tag{
     font-family:var(--font-m);font-size:.72rem;font-weight:700;letter-spacing:.1em;
-    color:#3b0a63;border:1px solid #ff2e93;border-radius:999px;
-    padding:.3rem .7rem;background:#ff2e93;text-transform:uppercase;flex:none;
+    color:#3b0a63;border:1px solid #d64f89;border-radius:999px;
+    padding:.3rem .7rem;background:#d64f89;text-transform:uppercase;flex:none;
+    box-shadow:0 0 0 rgba(255,46,147,0);
+    transition:background .25s ease, border-color .25s ease, box-shadow .3s ease;
     /* IBM Plex Mono tops out at 600, so 700 alone renders thin — a whisper of
        same-color stroke/shadow thickens the lettering one tasteful step. */
     -webkit-text-stroke:.35px #3b0a63;
     text-shadow:0 0 .5px #3b0a63;
+  }
+  /* Pills only: on hover they glow up to the full hot pink with a soft
+     pink bloom, like the site's other glowing buttons. The chevron and
+     every other element are untouched. Hovering the row (the summary)
+     lights its pill too, since the pill itself is a small target. */
+  .acc-item summary .tag:hover,
+  .acc-item summary:hover .tag,
+  .acc-item summary:focus-visible .tag{
+    background:#FF2E93;border-color:#FF2E93;
+    box-shadow:0 0 16px rgba(255,46,147,.65), 0 0 38px rgba(255,46,147,.38), 0 8px 24px rgba(255,46,147,.35);
   }
   .acc-chev{flex:none;color:#FF2E93;font-size:1.05rem;transition:transform .3s ease;line-height:1}
   .acc-item[open ] .acc-chev{transform:rotate(180deg)}
@@ -974,9 +986,11 @@
   }
 
   /* Testimonial cascade: cards start hidden only when JS arms the effect
-     (the .fx class), then fade/slide in one after another as they scroll
-     into view. Without JS — or under reduced motion — they simply show. */
-  .fx .quote-card{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s cubic-bezier(.22,.9,.3,1)}
+     (the .fx class), then drop in one after another as they scroll into
+     view — a slow, clearly visible drop: ~0.95s ease-out per card,
+     starting 28px above its final position. Without JS — or under
+     reduced motion — they simply show. */
+  .fx .quote-card{opacity:0;transform:translateY(-28px);transition:opacity .95s ease-out, transform .95s ease-out}
   .fx .quote-card.in{opacity:1;transform:none}
 
   /* VIP gold shimmer: a soft gold sweep crosses the VIP panel once when it
@@ -2417,32 +2431,62 @@
     sliceIO.observe(sliceSection);
   }
 
-  /* Testimonial cascade: quote cards fade/slide in one after another as
-     they scroll into view. The .fx class arms the hidden start state.
-     Fail-safe by design — cards must NEVER remain hidden:
-     (1) cards already in/near the viewport on load reveal immediately,
-     (2) a hard timer reveals ALL cards ~1.2s after load regardless of
-         observer state, and (3) cards inside a hidden view reveal when
-         that view becomes visible. The observer keeps the staggered
-         cascade for cards reached by scrolling before the hard timer. */
+  /* Testimonial cascade: quote cards drop in one after another as they
+     scroll into view — slow enough to watch: ~0.95s ease-out per card
+     (see .fx .quote-card in CSS), staggered ~0.3s between successive
+     cards, starting 28px above the final position. The .fx class arms
+     the hidden start state.
+     Fail-safe by design — no card may stay invisible forever, but cards
+     far below the fold must stay hidden until the visitor scrolls near
+     them so the cascade is actually seen:
+     (1) the main IntersectionObserver reveals each card with the
+         staggered cascade as it scrolls into view;
+     (2) a PER-CARD watchdog — not a global timer: when a card first
+         enters the near-viewport zone (its top within about 1.5x the
+         viewport height), a ~2.5s timer starts for that card only; if
+         the observer has not revealed it by then, the watchdog
+         force-reveals that one card. There is deliberately NO global
+         reveal-all-on-load timer;
+     (3) cards inside a hidden view reveal when that view becomes
+         visible. */
   var quoteCards = document.querySelectorAll(".quote-card");
   if (quoteCards.length && !reduced && "IntersectionObserver" in window) {
     document.documentElement.classList.add("fx");
-    function revealQuoteCard(card){ card.classList.add("in"); }
-    function revealAllQuotes(){
-      quoteCards.forEach(function(card){
-        /* Hard fallback must land fast: drop any stagger delay still
-           pending so the transition starts immediately for every card. */
-        if (!card.classList.contains("in")) card.style.transitionDelay = "0s";
-        revealQuoteCard(card);
-      });
+    function clearQuoteWatchdog(card){
+      if (card.__quoteWatchdog) { clearTimeout(card.__quoteWatchdog); card.__quoteWatchdog = null; }
     }
-    function revealNearViewportQuotes(){
+    function revealQuoteCard(card){
+      clearQuoteWatchdog(card);
+      card.classList.add("in");
+      try { qo.unobserve(card); } catch (e) {}
+      try { nearQo.unobserve(card); } catch (e) {}
+    }
+    function forceRevealQuoteCard(card){
+      if (card.classList.contains("in")) { clearQuoteWatchdog(card); return; }
+      /* Watchdog path: drop any stagger delay still pending so the
+         forced reveal starts immediately for this card only. */
+      card.style.transitionDelay = "0s";
+      revealQuoteCard(card);
+    }
+    function armQuoteWatchdog(card){
+      if (card.classList.contains("in")) return;
+      if (card.__quoteWatchdogArmed) return;
+      if (card.closest && card.closest("[hidden]")) return;
+      card.__quoteWatchdogArmed = true;
+      card.__quoteWatchdog = setTimeout(function(){
+        card.__quoteWatchdog = null;
+        if (!card.classList.contains("in")) forceRevealQuoteCard(card);
+      }, 2500);
+    }
+    function checkNearViewportForWatchdogs(){
       quoteCards.forEach(function(card){
         if (card.classList.contains("in")) return;
-        if (card.closest("[hidden]")) return;
+        if (card.__quoteWatchdogArmed) return;
+        if (card.closest && card.closest("[hidden]")) return;
         var r = card.getBoundingClientRect();
-        if (r.bottom > -80 && r.top < window.innerHeight * 1.35) revealQuoteCard(card);
+        /* Near-viewport zone: within about 1.5x viewport height —
+           top above 1.5x viewport height and not far above the top. */
+        if (r.bottom > -window.innerHeight * 0.5 && r.top < window.innerHeight * 1.5) armQuoteWatchdog(card);
       });
     }
     function revealQuotesIn(container){
@@ -2451,33 +2495,39 @@
     }
     var qo = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add("in"); qo.unobserve(e.target); }
+        if (e.isIntersecting) revealQuoteCard(e.target);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px 8% 0px" });
+    /* Near-viewport observer for the watchdog: rootMargin expands the
+       bottom of the viewport by 50%, so a card "enters" when its top
+       is within about 1.5x the viewport height — that entry arms its
+       per-card 2.5s watchdog (it does not reveal the card itself). */
+    var nearQo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) armQuoteWatchdog(e.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px 50% 0px" });
     quoteCards.forEach(function(card, i){
-      card.style.transitionDelay = ((i % 3) * 0.12).toFixed(2) + "s";
+      card.style.transitionDelay = ((i % 3) * 0.3).toFixed(2) + "s";
       qo.observe(card);
+      nearQo.observe(card);
     });
-    /* (1) Immediate reveal for anything in or near the viewport now —
-       synchronously, on the next frame, and on load (fonts/layout shift). */
-    revealNearViewportQuotes();
-    requestAnimationFrame(revealNearViewportQuotes);
-    window.addEventListener("load", revealNearViewportQuotes);
-    window.addEventListener("scroll", revealNearViewportQuotes, { passive: true });
-    /* (2) Hard fallback: every quote card gets .in no later than ~1.2s
-       after this script runs, whatever the observer has or hasn't done.
-       This is unconditional — it includes cards below the fold and cards
-       inside hidden views, so a full-page capture or a late scroll can
-       never find a card still at opacity 0. */
-    setTimeout(revealAllQuotes, 1200);
-    /* (3) Hidden views: when a view that was [hidden] becomes visible,
-       reveal the quote cards inside it right away (covers opening the
-       feedback page before the hard timer, and returning to main). */
+    /* Arm watchdogs for anything already in the near-viewport zone now
+       — synchronously, on the next frame, on load (fonts/layout shift),
+       and as the visitor scrolls. Far-below-the-fold cards get no timer
+       until they enter that zone, so their cascade is still to come. */
+    checkNearViewportForWatchdogs();
+    requestAnimationFrame(checkNearViewportForWatchdogs);
+    window.addEventListener("load", checkNearViewportForWatchdogs);
+    window.addEventListener("scroll", checkNearViewportForWatchdogs, { passive: true });
+    window.addEventListener("resize", checkNearViewportForWatchdogs, { passive: true });
+    /* Hidden views: when a view that was [hidden] becomes visible,
+       reveal the quote cards inside it right away. */
     if ("MutationObserver" in window) {
       var quoteViewObserver = new MutationObserver(function(mutations){
         mutations.forEach(function(m){
           if (m.target && !m.target.hidden) {
-            requestAnimationFrame(function(){ revealQuotesIn(m.target); revealNearViewportQuotes(); });
+            requestAnimationFrame(function(){ revealQuotesIn(m.target); checkNearViewportForWatchdogs(); });
           }
         });
       });
@@ -2486,7 +2536,7 @@
       });
     }
     window.addEventListener("hashchange", function(){
-      setTimeout(function(){ revealQuotesIn(feedbackPage); revealQuotesIn(mainWrap); revealNearViewportQuotes(); }, 30);
+      setTimeout(function(){ revealQuotesIn(feedbackPage); revealQuotesIn(mainWrap); checkNearViewportForWatchdogs(); }, 30);
     });
   } else if (quoteCards.length) {
     /* Reduced motion or no IntersectionObserver: .fx was never added,
