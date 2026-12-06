@@ -853,6 +853,125 @@
     font-size:1rem;color:var(--ink-2);margin:0;
   }
 
+  /* ---------- CALL THE CLOSE CONTEST ---------- */
+  /* Dark panel in the family of the Slice / VIP panels: deep violet-black
+     ground, purple structure with a live green accent — the colour of a
+     price moving. The form and the live leaderboard stack inside it. */
+  .contest{
+    margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
+    padding:clamp(2rem,5.5vw,3.2rem) clamp(1.4rem,4.5vw,2.8rem);
+    background:
+      radial-gradient(720px 340px at 50% -12%, rgba(155,92,255,.30), transparent 62%),
+      radial-gradient(560px 280px at 92% 112%, rgba(47,214,138,.12), transparent 60%),
+      linear-gradient(165deg, #170b2e 0%, #0d0718 52%, #07040f 100%);
+    border:1px solid rgba(183,148,255,.42);
+    box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 60px rgba(104,38,190,.22);
+  }
+  .contest-inner{max-width:860px;margin:0 auto}
+  .contest-head{text-align:center;max-width:680px;margin:0 auto}
+  .contest-head h2{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
+    font-size:clamp(1.9rem,5.6vw,2.8rem);line-height:1.1;margin:0 0 .75rem;color:#fff;
+  }
+  .contest-head h2 .ctc-dot{color:var(--green)}
+  .contest-intro{color:var(--ink);margin:0;font-size:1.06rem;line-height:1.65}
+  .contest-intro strong{color:var(--green);font-weight:800}
+  .contest-rules{color:var(--ink-3);margin:.85rem 0 0;font-size:.86rem;line-height:1.6}
+  .contest-form{
+    display:grid;grid-template-columns:1fr 1fr auto;gap:.8rem;align-items:end;
+    margin-top:1.9rem;
+  }
+  .contest-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+  .contest-field label{
+    font-family:var(--font-m);font-size:.74rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--purple-soft);
+  }
+  .contest-field input{
+    width:100%;min-height:52px;padding:.75rem 1rem;border-radius:12px;
+    background:rgba(0,0,0,.38);border:1px solid rgba(183,148,255,.35);
+    color:#fff;font-family:var(--font-b);font-size:1rem;font-weight:600;
+    outline:none;transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .contest-field input::placeholder{color:var(--ink-3);font-weight:500}
+  .contest-field input:focus{
+    border-color:var(--purple-hi);
+    box-shadow:0 0 0 3px rgba(155,92,255,.28), 0 0 22px rgba(104,38,190,.35);
+  }
+  .contest-enter{white-space:nowrap}
+  .contest-enter[disabled]{opacity:.65;pointer-events:none}
+  .contest-msg{
+    margin:1rem 0 0;padding:.8rem 1.05rem;border-radius:12px;
+    font-size:.97rem;font-weight:600;line-height:1.55;text-align:center;
+  }
+  .contest-msg.ok{
+    color:#baffdf;background:rgba(47,214,138,.10);border:1px solid rgba(47,214,138,.45);
+  }
+  .contest-msg.err{
+    color:#ffc4cd;background:rgba(255,92,120,.10);border:1px solid rgba(255,92,120,.45);
+  }
+  .contest-board{
+    margin-top:2.1rem;border-top:1px solid rgba(183,148,255,.25);padding-top:1.5rem;
+  }
+  .contest-board-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    margin-bottom:.9rem;
+  }
+  .contest-board-head h3{
+    font-family:var(--font-d);font-weight:800;font-size:1.3rem;margin:0;color:#fff;
+    display:flex;align-items:center;gap:.6rem;
+  }
+  .contest-board-head h3::before{
+    content:"";width:10px;height:10px;flex:none;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--green),#1a9e63);
+    box-shadow:0 0 12px rgba(47,214,138,.85);
+  }
+  .contest-price{
+    font-family:var(--font-m);font-size:.9rem;font-weight:600;color:var(--ink-2);margin:0;
+  }
+  .contest-price b{color:var(--green);font-weight:600}
+  .contest-winner{
+    margin:0 0 1rem;padding:.85rem 1.1rem;border-radius:12px;text-align:center;
+    font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:#06281a;
+    background:linear-gradient(120deg,#baffdf,var(--green));
+    box-shadow:0 10px 30px rgba(47,214,138,.35);
+  }
+  .contest-note{
+    margin:0 0 1rem;padding:.8rem 1.05rem;border-radius:12px;text-align:center;
+    color:var(--ink-2);font-size:.95rem;
+    background:rgba(255,255,255,.04);border:1px dashed rgba(183,148,255,.35);
+  }
+  .contest-table{width:100%;border-collapse:collapse;font-size:.96rem}
+  .contest-table th{
+    font-family:var(--font-m);font-size:.7rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-3);text-align:left;
+    padding:.55rem .7rem;border-bottom:1px solid rgba(183,148,255,.3);
+  }
+  .contest-table th.num,.contest-table td.num{text-align:right}
+  .contest-table td{
+    padding:.62rem .7rem;border-bottom:1px solid rgba(255,255,255,.07);
+    color:var(--ink-2);vertical-align:middle;
+  }
+  .contest-table tbody tr:last-child td{border-bottom:none}
+  .contest-table td.rank{
+    font-family:var(--font-m);font-weight:600;color:var(--purple-soft);width:3.2rem;
+  }
+  .contest-table td.handle{color:#fff;font-weight:700;word-break:break-all}
+  .contest-table td.num{font-family:var(--font-m);font-weight:600;color:var(--ink)}
+  .contest-table td.dist{font-family:var(--font-m);font-weight:600;color:var(--green)}
+  .contest-table tbody tr:first-child td{background:rgba(47,214,138,.06)}
+  @media (max-width:700px){
+    .contest-form{grid-template-columns:1fr}
+    .contest-enter{width:100%}
+    .contest-table{font-size:.88rem}
+    .contest-table th,.contest-table td{padding:.55rem .45rem}
+  }
+
+  /* ---------- FAQ ---------- */
+  /* The FAQ reuses the .acc collapsible rows from "Also available"
+     verbatim; only the section spacing and answer width live here. */
+  .faq-head{margin-top:clamp(3rem,7vw,4.5rem)}
+  .faq .acc-body p{max-width:64ch}
+
   /* ---------- OFFERS ---------- */
   .featured{
     border-radius:22px;padding:clamp(1.5rem,4.5vw,2.4rem);margin-bottom:1rem;position:relative;overflow:hidden;
@@ -1348,6 +1467,47 @@
     </div>
   </section>
 
+  <!-- ================= CALL THE CLOSE ================= -->
+  <section class="contest reveal" id="contest" aria-labelledby="contest-h">
+    <div class="contest-inner">
+      <div class="contest-head">
+        <p class="sec-kicker">Monthly contest · Open to everyone</p>
+        <h2 id="contest-h">Call the Close<span class="ctc-dot">.</span></h2>
+        <p class="contest-intro">Guess where TSLA closes the month. Closest guess wins a <strong>guest seat at a VIP Club live webinar</strong> - they're held the first Sunday of every month, so pick the one that suits you. Sit in with the VIPs for one night, on me.</p>
+        <p class="contest-rules">One entry per X handle. Entries close on the 15th at 11:59 PM Alberta time. The winner is contacted by Vince on X.</p>
+      </div>
+
+      <form class="contest-form" id="contestForm" novalidate>
+        <div class="contest-field">
+          <label for="contestHandle">Your X handle</label>
+          <input id="contestHandle" name="handle" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" required />
+        </div>
+        <div class="contest-field">
+          <label for="contestGuess">Your TSLA month-end close guess ($)</label>
+          <input id="contestGuess" name="guess" type="number" inputmode="decimal" placeholder="e.g. 425.00" min="0" step="0.01" required />
+        </div>
+        <button class="btn btn-primary contest-enter" id="contestSubmit" type="submit">Enter</button>
+      </form>
+      <p class="contest-msg" id="contestMsg" role="status" aria-live="polite" hidden></p>
+
+      <div class="contest-board" id="contestBoard" hidden>
+        <div class="contest-board-head">
+          <h3>Leaderboard</h3>
+          <p class="contest-price" id="contestPrice" hidden>TSLA now <b id="contestPriceVal"></b></p>
+        </div>
+        <p class="contest-winner" id="contestWinner" hidden></p>
+        <p class="contest-note" id="contestClosed" hidden>Entries are closed for this month - the board is live until the close.</p>
+        <p class="contest-note" id="contestEmpty" hidden>No entries yet - be the first.</p>
+        <table class="contest-table" id="contestTable" hidden>
+          <thead>
+            <tr><th scope="col">Rank</th><th scope="col">Handle</th><th scope="col" class="num">Guess</th><th scope="col" class="num">Distance</th></tr>
+          </thead>
+          <tbody id="contestRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= INCLUDES ================= -->
   <section id="includes" aria-labelledby="includes-h">
     <div class="sec-head reveal">
@@ -1704,6 +1864,56 @@
               <span class="ta-cap"><span class="ta-num" aria-hidden="true">17</span>Why Do Traders Study Price Charts?</span>
             </button>
           </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- ================= FAQ ================= -->
+    <div class="sec-head reveal faq-head" id="faq">
+      <p class="sec-kicker">Before you ask</p>
+      <h2 id="faq-h">Questions</h2>
+    </div>
+
+    <div class="acc faq reveal">
+      <details class="acc-item">
+        <summary><h3>What do I get with the X subscription?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>The daily chart work: key levels, high-probability setups with targets, momentum reads, the Weekly Roadmap, pre-market and weekend videos, the Flow Board, and the Discord resource center.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Is it really month to month?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Yes - no contract, cancel anytime. I'd rather earn your renewal every month than lock you in.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>What's the difference between the X subscription, Slice, and VIP?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>The X subscription is the daily Tesla and SpaceX coverage. Slice is a standalone weekend swing club covering the whole market. VIP is the top tier - my full trade journal, the live monthly webinar, the private Discord - and it's open to X subscribers only.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Do I need a paid TradingView account?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>No. My free Signal indicator runs on a free TradingView account.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Is this financial advice?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>No. It's my chart work, shared for education. You make your own trading decisions.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>How do I join?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Subscribe to @Vol888 on X - everything else is linked from this page.</p>
         </div>
       </details>
     </div>
@@ -2760,6 +2970,177 @@
   }
   updateTslaLive();
   setInterval(updateTslaLive, 60000);
+})();
+</script>
+<script>
+/* ---- Call the Close contest: the entry form POSTs {handle, guess} to
+   the contest endpoint and shows the returned message in place (no page
+   reload). The leaderboard loads from the state endpoint on page load
+   and refreshes about every 60 seconds; if the state request fails the
+   board simply stays hidden and the rest of the section keeps working.
+   The state payload is read defensively — entries / leaderboard, price
+   under any of its likely names, an entries-closed flag in either
+   polarity, and a winner as a string or an object — so the board renders
+   whatever shape the endpoint settles on. ---- */
+(function(){
+  "use strict";
+  var form = document.getElementById("contestForm");
+  var board = document.getElementById("contestBoard");
+  if (!form || !board || typeof window.fetch !== "function") return;
+  var ENTER_URL = "https://vol888flow.com/contest/enter";
+  var STATE_URL = "https://vol888flow.com/contest/state";
+  var handleInput = document.getElementById("contestHandle");
+  var guessInput = document.getElementById("contestGuess");
+  var submitBtn = document.getElementById("contestSubmit");
+  var msg = document.getElementById("contestMsg");
+  var priceBox = document.getElementById("contestPrice");
+  var priceVal = document.getElementById("contestPriceVal");
+  var winnerEl = document.getElementById("contestWinner");
+  var closedEl = document.getElementById("contestClosed");
+  var emptyEl = document.getElementById("contestEmpty");
+  var table = document.getElementById("contestTable");
+  var rowsEl = document.getElementById("contestRows");
+
+  function money(n){
+    var v = Number(n);
+    if (!isFinite(v)) return "";
+    return "$" + v.toFixed(2);
+  }
+  function withAt(h){
+    h = String(h == null ? "" : h).replace(/^\s+|\s+$/g, "");
+    return h.charAt(0) === "@" ? h : "@" + h;
+  }
+  function showMsg(text, ok){
+    if (!msg) return;
+    msg.textContent = text;
+    msg.className = "contest-msg " + (ok ? "ok" : "err");
+    msg.hidden = false;
+  }
+
+  /* ---- Leaderboard ---- */
+  function renderState(data){
+    if (!data || typeof data !== "object") { board.hidden = true; return; }
+    var entries = data.entries || data.leaderboard || data.board || data.rows || [];
+    if (!Array.isArray(entries)) entries = [];
+    var price = data.currentPrice;
+    if (price == null) price = data.price;
+    if (price == null) price = data.tslaPrice;
+    if (price == null) price = data.current_price;
+    if (price == null) price = data.tsla_price;
+    price = Number(price);
+    var hasPrice = isFinite(price) && price > 0;
+
+    var closed = false;
+    if (data.entriesClosed != null) closed = !!data.entriesClosed;
+    else if (data.closed != null) closed = !!data.closed;
+    else if (data.entries_closed != null) closed = !!data.entries_closed;
+    else if (data.entriesOpen != null) closed = !data.entriesOpen;
+    else if (data.open != null) closed = !data.open;
+
+    var winner = data.winner;
+    var winnerHandle = "";
+    if (typeof winner === "string") winnerHandle = winner;
+    else if (winner && typeof winner === "object") winnerHandle = winner.handle || winner.xHandle || winner.name || "";
+
+    board.hidden = false;
+
+    if (hasPrice) {
+      priceVal.textContent = money(price);
+      priceBox.hidden = false;
+    } else {
+      priceBox.hidden = true;
+    }
+
+    if (winnerHandle) {
+      winnerEl.textContent = "Winner: " + withAt(winnerHandle) + " - guest seat at an upcoming VIP webinar.";
+      winnerEl.hidden = false;
+    } else {
+      winnerEl.hidden = true;
+    }
+
+    closedEl.hidden = !closed;
+    emptyEl.hidden = entries.length !== 0;
+
+    rowsEl.textContent = "";
+    entries.forEach(function(entry, i){
+      if (!entry || typeof entry !== "object") return;
+      var guess = Number(entry.guess != null ? entry.guess : entry.price);
+      var dist = entry.distance;
+      if (dist == null) dist = entry.dist;
+      if (dist == null && hasPrice && isFinite(guess)) dist = Math.abs(guess - price);
+      dist = Number(dist);
+      var tr = document.createElement("tr");
+      var tdRank = document.createElement("td");
+      tdRank.className = "rank";
+      tdRank.textContent = String(entry.rank != null ? entry.rank : i + 1);
+      var tdHandle = document.createElement("td");
+      tdHandle.className = "handle";
+      tdHandle.textContent = withAt(entry.handle || entry.xHandle || entry.name || "");
+      var tdGuess = document.createElement("td");
+      tdGuess.className = "num";
+      tdGuess.textContent = isFinite(guess) ? money(guess) : "";
+      var tdDist = document.createElement("td");
+      tdDist.className = "num dist";
+      tdDist.textContent = isFinite(dist) ? money(dist) : "";
+      tr.appendChild(tdRank);
+      tr.appendChild(tdHandle);
+      tr.appendChild(tdGuess);
+      tr.appendChild(tdDist);
+      rowsEl.appendChild(tr);
+    });
+    table.hidden = entries.length === 0;
+  }
+  function loadState(){
+    fetch(STATE_URL, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function(res){
+        if (!res.ok) throw new Error("Contest state request failed");
+        return res.json();
+      })
+      .then(renderState)
+      .catch(function(){
+        /* Hide the board gracefully; the form and the rest of the
+           section keep working. */
+        board.hidden = true;
+      });
+  }
+  loadState();
+  setInterval(loadState, 60000);
+
+  /* ---- Entry form ---- */
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var handle = handleInput.value.replace(/^\s+|\s+$/g, "");
+    var guess = parseFloat(guessInput.value);
+    if (!handle) { showMsg("Please enter your X handle.", false); handleInput.focus(); return; }
+    if (!isFinite(guess) || guess <= 0) { showMsg("Please enter your TSLA month-end close guess.", false); guessInput.focus(); return; }
+    submitBtn.disabled = true;
+    var originalLabel = submitBtn.textContent;
+    submitBtn.textContent = "Entering…";
+    fetch(ENTER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ handle: handle, guess: guess })
+    }).then(function(res){
+      return res.json().catch(function(){ return null; }).then(function(data){
+        return { ok: res.ok, data: data };
+      });
+    }).then(function(result){
+      var data = result.data || {};
+      var text = data.message || data.error || "";
+      if (result.ok) {
+        showMsg(text || "You're in! Your guess is on the board.", true);
+        form.reset();
+        loadState();
+      } else {
+        showMsg(text || "That entry didn't go through - please try again.", false);
+      }
+    }).catch(function(){
+      showMsg("That entry didn't go through - please check your connection and try again.", false);
+    }).then(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    });
+  });
 })();
 </script>
 <!-- Flow Board traffic counter (carried over from the old Carrd page) -->
