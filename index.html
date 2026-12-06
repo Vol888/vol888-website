@@ -611,6 +611,20 @@
     font-size:clamp(.88rem,2.4vw,1rem);color:var(--ink-2);
     margin:0 0 1.9rem;
   }
+  /* The name in the hero sign-off links to the About Vince section: at
+     rest it looks exactly like the rest of the sign-off; hovering it
+     brightens it, adds a soft underline, and the word itself grows with
+     a smooth scale-up that eases back when the mouse leaves. */
+  .hero-signoff a{
+    display:inline-block;color:inherit;text-decoration:none;
+    transition:color .25s ease, text-decoration-color .25s ease, transform .3s ease;
+  }
+  .hero-signoff a:hover{
+    color:var(--ink);text-decoration:underline;
+    text-decoration-color:rgba(183,148,255,.6);text-underline-offset:3px;
+    transform:scale(1.22);
+  }
+  .hero-signoff a:focus-visible{outline:2px solid var(--purple-hi);outline-offset:3px;border-radius:4px}
   .hero-sub{
     color:var(--ink-2);max-width:56ch;margin:0 auto 2rem;font-size:clamp(1rem,2.6vw,1.13rem);
   }
@@ -814,7 +828,8 @@
   .about-inner{max-width:760px;margin:0 auto}
   .about h2{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
-    font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 1.4rem;color:#fff;
+    font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 1.4rem;color:#FF2E93;
+    text-shadow:0 0 14px rgba(255,46,147,.55), 0 0 42px rgba(255,46,147,.35);
   }
   .about p{margin:0 0 1.3rem;font-size:1.05rem;line-height:1.7}
   .about .about-p1{color:#d3bfff}
@@ -1183,7 +1198,7 @@
   <p class="hero-lead">I post the chart work <span class="neon-green">during live trading hours</span> - areas of confluence, high-probability setups with targets, key levels, momentum reads, and buy/sell signals. You trade them your way. The levels do double duty - they map the trade and sharpen your risk management.</p>
   <p class="hero-methods">Built on professional technical analysis — point and figure, candlestick patterns, Fibonacci, VWAP, momentum. Not one style. The edge is where they all agree.</p>
   <p class="hero-philosophy">Levels over narratives.</p>
-  <p class="hero-signoff">- Vince</p>
+  <p class="hero-signoff">- <a href="#about">Vince</a></p>
 
   <div class="hero-cta">
     <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X</a>
