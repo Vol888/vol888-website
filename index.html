@@ -635,6 +635,47 @@
   .setup-meta .srow .v{font-family:var(--font-b);font-weight:700;font-size:.98rem;line-height:1.4}
   .setup-meta .srow .v em{font-style:normal;color:var(--ink-3);font-weight:600}
 
+  /* ---------- SCOREBOARD ARCHIVE ---------- */
+  /* Finished setups live here, newest first. Each .archive-row carries the
+     setup name, posted date, entry, targets with hit dates, stop, outcome
+     and resolved date. */
+  .archive{
+    max-width:860px;margin:1.4rem auto 0;border-radius:22px;
+    padding:clamp(1.2rem,3.6vw,1.8rem);
+    background:linear-gradient(160deg, rgba(104,38,190,.10), rgba(255,255,255,.03) 45%, rgba(255,255,255,.015));
+    border:1px solid var(--panel-brd);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  }
+  .archive h3{
+    font-family:var(--font-d);font-weight:700;font-size:1.25rem;margin:0 0 .35rem;
+    display:flex;align-items:center;gap:.65rem;
+  }
+  .archive h3::before{
+    content:"";width:11px;height:11px;flex:none;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--purple-hi),var(--purple));
+    box-shadow:0 0 12px rgba(155,92,255,.8);
+  }
+  .archive-sub{color:var(--ink-2);margin:0;font-size:.97rem;max-width:62ch}
+  .archive-list{display:flex;flex-direction:column;margin-top:1.1rem}
+  .archive-empty{
+    color:var(--ink-3);font-size:.93rem;margin:0;
+    border:1px dashed rgba(183,148,255,.28);border-radius:12px;
+    background:rgba(0,0,0,.22);padding:.95rem 1.1rem;text-align:center;
+  }
+  .archive-row{
+    border-top:1px solid rgba(255,255,255,.08);padding:1rem .1rem;
+    display:flex;flex-direction:column;gap:.3rem;
+  }
+  .archive-row:first-child{border-top:none;padding-top:.2rem}
+  .archive-row .ar-top{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:baseline;justify-content:space-between}
+  .archive-row .ar-name{font-family:var(--font-d);font-weight:700;font-size:1.02rem}
+  .archive-row .ar-outcome{
+    font-family:var(--font-m);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--purple-soft);
+  }
+  .archive-row .ar-meta{font-family:var(--font-m);font-size:.85rem;color:var(--ink-2);line-height:1.7}
+  .archive-row .ar-meta b{color:#fff;font-weight:600}
+
   /* ---------- OFFERS ---------- */
   .featured{
     border-radius:22px;padding:clamp(1.5rem,4.5vw,2.4rem);margin-bottom:1rem;position:relative;overflow:hidden;
@@ -973,6 +1014,16 @@
         <div class="srow"><div class="k">Stop</div><div class="v">391.06 <em>— trailed up as targets hit</em></div></div>
       </div>
     </article>
+
+    <div class="archive reveal d2" aria-labelledby="archive-h">
+      <h3 id="archive-h">The archive</h3>
+      <p class="archive-sub">Every setup that finishes moves here - targets hit or stopped out. The record stays.</p>
+      <!-- Finished setups are appended here as .archive-row entries, newest first:
+           setup name, posted date, entry, targets with hit dates, stop, outcome, resolved date. -->
+      <div class="archive-list">
+        <p class="archive-empty">The first setup is still live above. When it resolves, it lands here.</p>
+      </div>
+    </div>
 
     <p class="score-note reveal">New setups are posted to X subscribers first. The record lives here.</p>
     <p class="edu-note reveal">Educational only — not financial advice.</p>
