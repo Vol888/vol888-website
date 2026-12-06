@@ -800,6 +800,32 @@
   .archive-row .ar-meta{font-family:var(--font-m);font-size:.85rem;color:var(--ink-2);line-height:1.7}
   .archive-row .ar-meta b{color:#fff;font-weight:600}
 
+  /* ---------- ABOUT VINCE ---------- */
+  /* Pure black panel between the scoreboard and the subscription pitch:
+     one soft colour per chapter of the story, all light tints so the copy
+     stays easy to read on black. */
+  .about{
+    margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
+    padding:clamp(2rem,5.5vw,3.2rem) clamp(1.4rem,4.5vw,2.8rem);
+    background:#000;
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  .about-inner{max-width:760px;margin:0 auto}
+  .about h2{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
+    font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 1.4rem;color:#fff;
+  }
+  .about p{margin:0 0 1.3rem;font-size:1.05rem;line-height:1.7}
+  .about .about-p1{color:#d3bfff}
+  .about .about-p2{color:#f0d98c}
+  .about .about-p3{color:#93e6c0}
+  .about .about-p4{color:var(--ink)}
+  .about .about-signoff{
+    font-family:var(--font-d);font-weight:600;letter-spacing:.01em;
+    font-size:1rem;color:var(--ink-2);margin:0;
+  }
+
   /* ---------- OFFERS ---------- */
   .featured{
     border-radius:22px;padding:clamp(1.5rem,4.5vw,2.4rem);margin-bottom:1rem;position:relative;overflow:hidden;
@@ -1266,6 +1292,18 @@
 
     <p class="score-note reveal">New setups are posted to X subscribers first. The record lives here.</p>
     <p class="edu-note reveal">Educational only — not financial advice.</p>
+  </section>
+
+  <!-- ================= ABOUT VINCE ================= -->
+  <section class="about reveal" id="about" aria-labelledby="about-h">
+    <div class="about-inner">
+      <h2 id="about-h">About Vince</h2>
+      <p class="about-p1">I spent my whole career in financial services. Started as a part-time bank teller right out of college - the lowest rung on the ladder - and worked my way up: loans officer, investment advisor, bank manager, and finally senior financial planner - with a Hall of Fame distinction from the company I worked at. The whole time I was a swing trader on the side, obsessed with the markets and studying charts and technical analysis.</p>
+      <p class="about-p2">In 2019 my wife and I took a one-year sabbatical from our jobs. When COVID hit and our Disneyland family trip got cancelled, I did the opposite of panic - I bought call options in big tech, Tesla included. A few months later I was a multi-millionaire, and I retired.</p>
+      <p class="about-p3">Now I trade full time from the Rocky Mountains, doing what I always loved: charting, trading, and teaching it.</p>
+      <p class="about-p4">Oh, and by the way - if you're wondering whether we ever made it back to finish that Disneyland trip: yes, we did. It was fantastic.</p>
+      <p class="about-signoff">- Vince</p>
+    </div>
   </section>
 
   <!-- ================= INCLUDES ================= -->
