@@ -909,8 +909,12 @@
   .contest-msg.err{
     color:#ffc4cd;background:rgba(255,92,120,.10);border:1px solid rgba(255,92,120,.45);
   }
+  .contest-board-toggle{margin-top:1.6rem;text-align:center}
   .contest-board{
     margin-top:2.1rem;border-top:1px solid rgba(183,148,255,.25);padding-top:1.5rem;
+  }
+  .contest-update-note{
+    margin:-.35rem 0 1rem;font-size:.82rem;color:var(--ink-3);
   }
   .contest-board-head{
     display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
@@ -1474,8 +1478,8 @@
       <div class="contest-head">
         <p class="sec-kicker">Monthly contest · Open to everyone</p>
         <h2 id="contest-h">Call the Close<span class="ctc-dot">.</span></h2>
-        <p class="contest-intro">Guess where TSLA closes the month. Closest guess wins a <strong>guest seat at a VIP Club live webinar</strong> - they're held the first Sunday of every month, so pick the one that suits you. Sit in with the VIPs for one night, on me.</p>
-        <p class="contest-rules">One entry per X handle. Entries close on the 15th at 11:59 PM Alberta time. The winner is contacted by Vince on X.</p>
+        <p class="contest-intro">Tell me the price you think Tesla closes the month of December at. The closest call wins a <strong>guest seat at a VIP Club live webinar</strong> - they're held the first Sunday of every month, so pick the one that suits you. Sit in with the VIPs for one night, on me.</p>
+        <p class="contest-rules">One entry per X handle. Entries close December 15 at 11:59 PM Eastern Time. The winner is contacted by Vince on X.</p>
       </div>
 
       <form class="contest-form" id="contestForm" novalidate>
@@ -1484,24 +1488,29 @@
           <input id="contestHandle" name="handle" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" required />
         </div>
         <div class="contest-field">
-          <label for="contestGuess">Your TSLA month-end close guess ($)</label>
+          <label for="contestGuess">Your call for the Tesla month-end close ($)</label>
           <input id="contestGuess" name="guess" type="number" inputmode="decimal" placeholder="e.g. 425.00" min="0" step="0.01" required />
         </div>
         <button class="btn btn-primary contest-enter" id="contestSubmit" type="submit">Enter</button>
       </form>
       <p class="contest-msg" id="contestMsg" role="status" aria-live="polite" hidden></p>
 
+      <div class="contest-board-toggle">
+        <button class="btn btn-ghost" id="contestBoardToggle" type="button" aria-expanded="false" aria-controls="contestBoard">View Leaderboard</button>
+      </div>
+
       <div class="contest-board" id="contestBoard" hidden>
         <div class="contest-board-head">
           <h3>Leaderboard</h3>
           <p class="contest-price" id="contestPrice" hidden>TSLA now <b id="contestPriceVal"></b></p>
         </div>
+        <p class="contest-update-note">Standings update at the end of each day.</p>
         <p class="contest-winner" id="contestWinner" hidden></p>
         <p class="contest-note" id="contestClosed" hidden>Entries are closed for this month - the board is live until the close.</p>
         <p class="contest-note" id="contestEmpty" hidden>No entries yet - be the first.</p>
         <table class="contest-table" id="contestTable" hidden>
           <thead>
-            <tr><th scope="col">Rank</th><th scope="col">Handle</th><th scope="col" class="num">Guess</th><th scope="col" class="num">Distance</th></tr>
+            <tr><th scope="col">Rank</th><th scope="col">Handle</th><th scope="col" class="num">Call</th><th scope="col" class="num">Distance</th></tr>
           </thead>
           <tbody id="contestRows"></tbody>
         </table>
@@ -3001,6 +3010,19 @@
   var emptyEl = document.getElementById("contestEmpty");
   var table = document.getElementById("contestTable");
   var rowsEl = document.getElementById("contestRows");
+  var boardToggle = document.getElementById("contestBoardToggle");
+
+  /* The leaderboard stays hidden until the visitor opens it with the
+     "View Leaderboard" button; clicking again closes it. State loads
+     render into the board either way, but never force it open. */
+  var boardOpen = false;
+  if (boardToggle) {
+    boardToggle.addEventListener("click", function(){
+      boardOpen = !boardOpen;
+      board.hidden = !boardOpen;
+      boardToggle.setAttribute("aria-expanded", boardOpen ? "true" : "false");
+    });
+  }
 
   function money(n){
     var v = Number(n);
@@ -3020,7 +3042,7 @@
 
   /* ---- Leaderboard ---- */
   function renderState(data){
-    if (!data || typeof data !== "object") { board.hidden = true; return; }
+    if (!data || typeof data !== "object") { board.hidden = !boardOpen; return; }
     var entries = data.entries || data.leaderboard || data.board || data.rows || [];
     if (!Array.isArray(entries)) entries = [];
     var price = data.currentPrice;
@@ -3043,7 +3065,7 @@
     if (typeof winner === "string") winnerHandle = winner;
     else if (winner && typeof winner === "object") winnerHandle = winner.handle || winner.xHandle || winner.name || "";
 
-    board.hidden = false;
+    board.hidden = !boardOpen;
 
     if (hasPrice) {
       priceVal.textContent = money(price);
@@ -3063,7 +3085,8 @@
     emptyEl.hidden = entries.length !== 0;
 
     rowsEl.textContent = "";
-    entries.forEach(function(entry, i){
+    /* The board shows the top 10 only, however many entries exist. */
+    entries.slice(0, 10).forEach(function(entry, i){
       if (!entry || typeof entry !== "object") return;
       var guess = Number(entry.guess != null ? entry.guess : entry.price);
       var dist = entry.distance;
@@ -3099,9 +3122,9 @@
       })
       .then(renderState)
       .catch(function(){
-        /* Hide the board gracefully; the form and the rest of the
-           section keep working. */
-        board.hidden = true;
+        /* Leave the board's visibility to the toggle; the form and the
+           rest of the section keep working. */
+        board.hidden = !boardOpen;
       });
   }
   loadState();
@@ -3113,7 +3136,7 @@
     var handle = handleInput.value.replace(/^\s+|\s+$/g, "");
     var guess = parseFloat(guessInput.value);
     if (!handle) { showMsg("Please enter your X handle.", false); handleInput.focus(); return; }
-    if (!isFinite(guess) || guess <= 0) { showMsg("Please enter your TSLA month-end close guess.", false); guessInput.focus(); return; }
+    if (!isFinite(guess) || guess <= 0) { showMsg("Please enter your call for the Tesla month-end close.", false); guessInput.focus(); return; }
     submitBtn.disabled = true;
     var originalLabel = submitBtn.textContent;
     submitBtn.textContent = "Entering…";
@@ -3129,7 +3152,7 @@
       var data = result.data || {};
       var text = data.message || data.error || "";
       if (result.ok) {
-        showMsg(text || "You're in! Your guess is on the board.", true);
+        showMsg(text || "You're in! Your call is on the board.", true);
         form.reset();
         loadState();
       } else {
