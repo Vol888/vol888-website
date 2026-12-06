@@ -940,6 +940,71 @@
     76%,100%{transform:scale(1);opacity:.85}
   }
 
+  /* ---------- SCROLL / VIEW EFFECTS ---------- */
+  /* Scoreboard progress bar: Entry 399.63 → Target 3 437.73, filled to the
+     latest close 410.52 — (410.52 − 399.63) / (437.73 − 399.63) ≈ 28.6%. */
+  .progress{margin:1.7rem 0 .1rem;padding-bottom:1.55rem;position:relative}
+  .progress-head{
+    display:flex;justify-content:space-between;gap:.6rem;margin-bottom:.55rem;
+    font-family:var(--font-m);font-size:.74rem;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-3);
+  }
+  .progress-head b{color:var(--ink-2);font-weight:600}
+  .progress-rail{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.09)}
+  .progress-fill{
+    position:absolute;left:0;top:0;bottom:0;width:28.6%;border-radius:999px;
+    background:linear-gradient(90deg,var(--purple-hi),var(--green));
+    box-shadow:0 0 12px rgba(47,214,138,.5);
+    transform-origin:left;animation:fillIn 1.6s cubic-bezier(.22,.9,.3,1) both .3s;
+  }
+  .progress-marker{
+    position:absolute;top:50%;left:28.6%;width:16px;height:16px;border-radius:50%;
+    transform:translate(-50%,-50%);
+    background:var(--green);border:2px solid #baffdf;
+    animation:markerPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes markerPulse{
+    0%,100%{box-shadow:0 0 10px rgba(47,214,138,.6), 0 0 0 0 rgba(47,214,138,.45)}
+    50%{box-shadow:0 0 18px rgba(47,214,138,.95), 0 0 0 7px rgba(47,214,138,0)}
+  }
+  .progress-tag{
+    position:absolute;top:22px;left:28.6%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--font-m);font-size:.74rem;font-weight:600;letter-spacing:.08em;color:var(--green);
+    background:rgba(0,0,0,.35);border:1px solid rgba(47,214,138,.4);border-radius:999px;padding:.22rem .6rem;
+  }
+
+  /* Testimonial cascade: cards start hidden only when JS arms the effect
+     (the .fx class), then fade/slide in one after another as they scroll
+     into view. Without JS — or under reduced motion — they simply show. */
+  .fx .quote-card{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s cubic-bezier(.22,.9,.3,1)}
+  .fx .quote-card.in{opacity:1;transform:none}
+
+  /* VIP gold shimmer: a soft gold sweep crosses the VIP panel once when it
+     scrolls into view (the .shimmer class is added by the observer). */
+  .vip::after{
+    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg, transparent 32%, rgba(255,232,154,.10) 44%, rgba(255,232,154,.24) 50%, rgba(255,232,154,.10) 56%, transparent 68%);
+    transform:translateX(-130%);
+  }
+  .vip.shimmer::after{animation:vipShimmer 1.8s ease-in-out forwards}
+  @keyframes vipShimmer{
+    0%{transform:translateX(-130%);opacity:0}
+    12%{opacity:1}
+    88%{opacity:1}
+    100%{transform:translateX(130%);opacity:0}
+  }
+
+  /* Hero logo flicker: a brief, gentle echo of the intro flicker, fired
+     occasionally by the script — subtle brightness steps, never a strobe. */
+  .hero .logo-img.flicker{animation:heroFlicker .55s linear}
+  @keyframes heroFlicker{
+    0%,100%{filter:brightness(1) drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5))}
+    16%{filter:brightness(1.22) drop-shadow(0 0 30px rgba(183,148,255,.8)) drop-shadow(0 0 76px rgba(155,92,255,.7))}
+    28%{filter:brightness(.93) drop-shadow(0 0 15px rgba(155,92,255,.45)) drop-shadow(0 0 48px rgba(104,38,190,.42))}
+    44%{filter:brightness(1.14) drop-shadow(0 0 26px rgba(183,148,255,.72)) drop-shadow(0 0 70px rgba(155,92,255,.64))}
+    62%{filter:brightness(1.03) drop-shadow(0 0 21px rgba(155,92,255,.57)) drop-shadow(0 0 60px rgba(104,38,190,.5))}
+  }
+
   /* ---------- REVEAL ---------- */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.22,.9,.3,1)}
   .reveal.in{opacity:1;transform:none}
@@ -971,7 +1036,8 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .v-halo,.status-dot,.track-fill{animation:none !important}
+    .v-halo,.status-dot,.track-fill,.progress-fill,.progress-marker{animation:none !important}
+    .fx .quote-card{opacity:1;transform:none;transition:none}
     .reveal{opacity:1;transform:none;transition:none}
     .target-wm{transition:none}
     .card,.btn{transition:none}
@@ -1107,6 +1173,15 @@
           <div class="tlabel"><div class="tp">407.14</div><div class="tn">Target 1</div><div class="ts hit">HIT ✓</div></div>
           <div class="tlabel"><div class="tp">420.60</div><div class="tn">Target 2</div><div class="ts hit">HIT ✓</div></div>
           <div class="tlabel"><div class="tp">437.73</div><div class="tn">Target 3</div><div class="ts open">ACTIVE</div></div>
+        </div>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress-head"><span>Entry <b>399.63</b></span><span>Target 3 · <b>437.73</b></span></div>
+        <div class="progress-rail">
+          <div class="progress-fill"></div>
+          <span class="progress-marker"></span>
+          <span class="progress-tag">410.52 · ACTIVE</span>
         </div>
       </div>
 
@@ -2164,6 +2239,36 @@
       var top = yOf(Math.max(cd.o, cd.c)), bot = yOf(Math.min(cd.o, cd.c));
       ctx.fillRect(cx, top, bw, Math.max(2, bot - top));
     }
+    /* Glowing live tip: a soft pulsing glow on the newest candle's close,
+       with a short trail through the recent closes fading out behind it. */
+    if (upto > 0) {
+      var tipI = upto - 1, tipC = candles[tipI];
+      var tipX = tipI * step + 6 + bw / 2, tipY = yOf(tipC.c);
+      var tipUp = tipC.c >= tipC.o;
+      var glowRGB = tipUp ? "47,214,138" : "255,92,120";
+      ctx.save();
+      ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      var trailFrom = Math.max(0, upto - 9);
+      for (var ti = trailFrom + 1; ti < upto; ti++) {
+        var ta2 = (ti - trailFrom) / Math.max(1, upto - trailFrom);
+        ctx.strokeStyle = "rgba(" + glowRGB + "," + (ta2 * 0.55).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.moveTo((ti - 1) * step + 6 + bw / 2, yOf(candles[ti - 1].c));
+        ctx.lineTo(ti * step + 6 + bw / 2, yOf(candles[ti].c));
+        ctx.stroke();
+      }
+      var pulse = reduced ? 0.8 : 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(performance.now() / 280));
+      var grad = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, 26);
+      grad.addColorStop(0, "rgba(" + glowRGB + "," + (0.75 * pulse).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(" + glowRGB + ",0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(tipX, tipY, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(" + glowRGB + ",.95)";
+      ctx.beginPath(); ctx.arc(tipX, tipY, 4.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.arc(tipX, tipY, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
   }
   function drawStatic(){ drawBase(); }
   function frame(ts){
@@ -2269,6 +2374,147 @@
       else if (e.key === "ArrowLeft") taShow(taIndex - 1);
       else if (e.key === "ArrowRight") taShow(taIndex + 1);
     });
+  }
+
+  /* ---- Scroll / view effects: Slice count-up, testimonial cascade,
+     VIP gold shimmer, hero logo flicker. All IntersectionObserver-driven,
+     all skipped under reduced motion. ---- */
+
+  /* Slice receipts count-up: the ticker percentages tick from 0 to their
+     final values the first time the Slice section scrolls into view.
+     The HTML already carries the final values, so no-JS and reduced-motion
+     visitors see them exactly as written. */
+  var sliceSection = document.getElementById("slice");
+  var slicePcts = sliceTrack ? sliceTrack.querySelectorAll(".tick-up") : [];
+  if (sliceSection && slicePcts.length && !reduced && "IntersectionObserver" in window) {
+    var sliceCounted = false;
+    var sliceIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting || sliceCounted) return;
+        sliceCounted = true;
+        sliceIO.disconnect();
+        var targets = [];
+        slicePcts.forEach(function(el){
+          var m = /([\d.]+)%/.exec(el.textContent);
+          targets.push(m ? parseFloat(m[1]) : 0);
+        });
+        var dur = 1300, ct0 = null;
+        function cStep(ts){
+          if (!ct0) ct0 = ts;
+          var p = Math.min((ts - ct0) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          slicePcts.forEach(function(el, i){
+            var v = targets[i] * eased;
+            /* zero-padded mid-animation so the moving tape never changes width */
+            el.textContent = "+" + (v < 10 ? "0" : "") + v.toFixed(2) + "%";
+          });
+          if (p < 1) requestAnimationFrame(cStep);
+          else slicePcts.forEach(function(el, i){ el.textContent = "+" + targets[i].toFixed(2) + "%"; });
+        }
+        requestAnimationFrame(cStep);
+      });
+    }, { threshold: 0.25 });
+    sliceIO.observe(sliceSection);
+  }
+
+  /* Testimonial cascade: quote cards fade/slide in one after another as
+     they scroll into view. The .fx class arms the hidden start state.
+     Fail-safe by design — cards must NEVER remain hidden:
+     (1) cards already in/near the viewport on load reveal immediately,
+     (2) a hard timer reveals ALL cards ~1.2s after load regardless of
+         observer state, and (3) cards inside a hidden view reveal when
+         that view becomes visible. The observer keeps the staggered
+         cascade for cards reached by scrolling before the hard timer. */
+  var quoteCards = document.querySelectorAll(".quote-card");
+  if (quoteCards.length && !reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("fx");
+    function revealQuoteCard(card){ card.classList.add("in"); }
+    function revealAllQuotes(){
+      quoteCards.forEach(function(card){
+        /* Hard fallback must land fast: drop any stagger delay still
+           pending so the transition starts immediately for every card. */
+        if (!card.classList.contains("in")) card.style.transitionDelay = "0s";
+        revealQuoteCard(card);
+      });
+    }
+    function revealNearViewportQuotes(){
+      quoteCards.forEach(function(card){
+        if (card.classList.contains("in")) return;
+        if (card.closest("[hidden]")) return;
+        var r = card.getBoundingClientRect();
+        if (r.bottom > -80 && r.top < window.innerHeight * 1.35) revealQuoteCard(card);
+      });
+    }
+    function revealQuotesIn(container){
+      if (!container) return;
+      container.querySelectorAll(".quote-card").forEach(revealQuoteCard);
+    }
+    var qo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); qo.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px 8% 0px" });
+    quoteCards.forEach(function(card, i){
+      card.style.transitionDelay = ((i % 3) * 0.12).toFixed(2) + "s";
+      qo.observe(card);
+    });
+    /* (1) Immediate reveal for anything in or near the viewport now —
+       synchronously, on the next frame, and on load (fonts/layout shift). */
+    revealNearViewportQuotes();
+    requestAnimationFrame(revealNearViewportQuotes);
+    window.addEventListener("load", revealNearViewportQuotes);
+    window.addEventListener("scroll", revealNearViewportQuotes, { passive: true });
+    /* (2) Hard fallback: every quote card gets .in no later than ~1.2s
+       after this script runs, whatever the observer has or hasn't done.
+       This is unconditional — it includes cards below the fold and cards
+       inside hidden views, so a full-page capture or a late scroll can
+       never find a card still at opacity 0. */
+    setTimeout(revealAllQuotes, 1200);
+    /* (3) Hidden views: when a view that was [hidden] becomes visible,
+       reveal the quote cards inside it right away (covers opening the
+       feedback page before the hard timer, and returning to main). */
+    if ("MutationObserver" in window) {
+      var quoteViewObserver = new MutationObserver(function(mutations){
+        mutations.forEach(function(m){
+          if (m.target && !m.target.hidden) {
+            requestAnimationFrame(function(){ revealQuotesIn(m.target); revealNearViewportQuotes(); });
+          }
+        });
+      });
+      [feedbackPage, vipPage, mainWrap].forEach(function(el){
+        if (el) quoteViewObserver.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+      });
+    }
+    window.addEventListener("hashchange", function(){
+      setTimeout(function(){ revealQuotesIn(feedbackPage); revealQuotesIn(mainWrap); revealNearViewportQuotes(); }, 30);
+    });
+  } else if (quoteCards.length) {
+    /* Reduced motion or no IntersectionObserver: .fx was never added,
+       so cards are visible by default — nothing to reveal. */
+    quoteCards.forEach(function(card){ card.classList.add("in"); });
+  }
+
+  /* VIP gold shimmer: one soft sweep across each gold VIP panel the first
+     time it scrolls into view. */
+  if (!reduced && "IntersectionObserver" in window) {
+    var vo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("shimmer"); vo.unobserve(e.target); }
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll(".vip").forEach(function(el){ vo.observe(el); });
+  }
+
+  /* Hero logo flicker: a brief, gentle echo of the intro flicker every
+     6–12 seconds — tasteful and infrequent by design. */
+  var heroLogo = document.querySelector(".hero .logo-img");
+  if (heroLogo && !reduced) {
+    var flickerLoop = function(){
+      heroLogo.classList.add("flicker");
+      setTimeout(function(){ heroLogo.classList.remove("flicker"); }, 620);
+      setTimeout(flickerLoop, 6000 + Math.random() * 6000);
+    };
+    setTimeout(flickerLoop, 4500 + Math.random() * 3000);
   }
 
   /* ---- Target watermark: fades in behind the final CTA only once the
