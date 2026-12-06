@@ -1589,7 +1589,7 @@
     }, { passive: true });
   }
 
-  /* ---- Animated candlestick / chart-line canvas ---- */
+  /* ---- Animated candlestick canvas ---- */
   var canvas = document.getElementById("chartCanvas");
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, candles = [], price = 0, progress = 0, running = true, lastShift = 0;
@@ -1642,15 +1642,26 @@
     var close;
     if (pullback) {
       pullbackIdx++;
-      close = open - (1.5 + Math.random() * 0.9); /* a real dip, then the path resumes */
+      close = open - (1.5 + Math.random() * 1.6); /* a real dip, then the path resumes */
     } else {
-      close = pathPrice(t1) + (Math.random() - 0.5) * 1.1;
-      if (close < open + 0.15) close = open + 0.15 + Math.random() * 0.3; /* keep the run green */
+      /* Varied green bodies, like real prints: mostly ordinary climbs,
+         some near-doji pauses, some strong expansion candles — the path
+         still rises overall, but no two bodies are the same size. */
+      var drift = Math.max(pathPrice(t1) - open, 0.35);
+      var roll = Math.random(), move;
+      if (roll < 0.14) move = drift * (0.08 + Math.random() * 0.25);
+      else if (roll < 0.30) move = drift * (1.6 + Math.random() * 0.9);
+      else move = drift * (0.55 + Math.random() * 0.8);
+      close = open + move;
     }
     close = Math.max(PMIN + 4, Math.min(PMAX - 3, close));
-    var high = Math.max(open, close) + Math.random() * 0.9;
-    var low = Math.min(open, close) - Math.random() * 0.9 - (pullback ? 0.6 : 0);
-    candles.push({ o: norm(open), c: norm(close), h: norm(high), l: norm(low) });
+    /* Wicks drawn independently, top and bottom: usually short, sometimes
+       a long rejection wick, occasionally almost none at all. */
+    var upWick = Math.random() < 0.2 ? 0.8 + Math.random() * 1.7 : Math.random() * 0.7;
+    var dnWick = Math.random() < 0.2 ? 0.8 + Math.random() * 1.7 : Math.random() * 0.7;
+    var high = Math.max(open, close) + upWick;
+    var low = Math.min(open, close) - dnWick - (pullback ? 0.5 : 0);
+    candles.push({ o: norm(open), c: norm(close), h: norm(high), l: norm(low), w: 9 + Math.random() * 4 });
     price = close;
     pathT = t1;
   }
@@ -1681,47 +1692,18 @@
     ANCHORS.forEach(function(p){ var ly = yOf(norm(p)); ctx.moveTo(0, ly); ctx.lineTo(W, ly); });
     ctx.stroke();
     ctx.restore();
-    /* candles */
-    var step = 26, bw = 11;
+    /* candles only — no line running through them */
+    var step = 26;
     var total = candles.length;
     var upto = reduced ? total : Math.floor(total * Math.min(progress, 1));
     for (var i = 0; i < upto; i++) {
-      var cd = candles[i], cx = i * step + 6;
+      var cd = candles[i], cx = i * step + 6, bw = cd.w;
       var up = cd.c >= cd.o;
       ctx.strokeStyle = up ? "rgba(47,214,138,0.5)" : "rgba(255,92,120,0.45)";
       ctx.fillStyle = up ? "rgba(47,214,138,0.55)" : "rgba(255,92,120,0.5)";
       ctx.beginPath(); ctx.moveTo(cx + bw / 2, yOf(cd.h)); ctx.lineTo(cx + bw / 2, yOf(cd.l)); ctx.stroke();
       var top = yOf(Math.max(cd.o, cd.c)), bot = yOf(Math.min(cd.o, cd.c));
       ctx.fillRect(cx, top, bw, Math.max(2, bot - top));
-    }
-    /* line */
-    ctx.beginPath();
-    for (var j = 0; j < upto; j++) {
-      var px = j * step + 11, py = yOf(candles[j].c);
-      if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.strokeStyle = "rgba(183,148,255,0.9)";
-    ctx.lineWidth = 2;
-    ctx.shadowColor = "rgba(155,92,255,0.8)";
-    ctx.shadowBlur = 12;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-    /* fill under line */
-    if (upto > 1) {
-      ctx.lineTo((upto - 1) * step + 11, H); ctx.lineTo(11, H); ctx.closePath();
-      var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, "rgba(104,38,190,0.22)");
-      g.addColorStop(1, "rgba(104,38,190,0)");
-      ctx.fillStyle = g; ctx.fill();
-    }
-    /* live dot */
-    if (upto > 0) {
-      var last = candles[upto - 1];
-      ctx.beginPath();
-      ctx.arc((upto - 1) * step + 11, yOf(last.c), 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#d9c6ff";
-      ctx.shadowColor = "rgba(183,148,255,1)"; ctx.shadowBlur = 14;
-      ctx.fill(); ctx.shadowBlur = 0;
     }
   }
   function drawStatic(){ drawBase(); }
