@@ -301,7 +301,7 @@
     transition:background .35s ease,box-shadow .35s ease,border-color .35s ease,border-radius .35s ease;
   }
   @media (hover:hover) and (pointer:fine){
-    .vip-row:not(.vip-row--featured):hover{
+    .vip-row:hover{
       background:linear-gradient(120deg, rgba(242,214,124,.16), rgba(201,162,39,.07));
       border-color:rgba(242,214,124,0);border-radius:16px;
       box-shadow:0 0 34px rgba(201,162,39,.22), inset 0 0 0 1px rgba(242,214,124,.5), inset 0 1px 0 rgba(255,232,154,.18);
@@ -316,14 +316,6 @@
   .vip-row h3{font-family:var(--font-d);font-weight:700;font-size:1.12rem;margin:0 0 .25rem;color:#fff8dc}
   .vip-row p{color:#ddd0a3;margin:0;font-size:.98rem;line-height:1.6}
   .vip-row p strong{color:#fff}
-  .vip-row--featured{
-    background:linear-gradient(120deg, rgba(242,214,124,.16), rgba(201,162,39,.07));
-    border:1px solid rgba(242,214,124,.5) !important;border-radius:16px;
-    padding:1.35rem 1.1rem;margin:.55rem 0;
-    box-shadow:0 0 34px rgba(201,162,39,.22), inset 0 1px 0 rgba(255,232,154,.18);
-  }
-  .vip-row--featured h3{font-size:1.28rem;color:var(--gold-bright)}
-  .vip-row--featured p{color:#f0e3b6;font-size:1.02rem}
   .vip-badge{
     display:inline-flex;font-family:var(--font-m);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     color:#1c1505;background:linear-gradient(135deg,var(--gold-bright),var(--gold-hi));
@@ -995,15 +987,19 @@
   }
 
   /* Testimonial cascade: cards start hidden only when JS arms the effect
-     (the .fx class), then drop in one after another as they scroll into
-     view — a slow, clearly visible drop: ~0.95s ease-out per card,
-     starting 28px above its final position. Without JS — or under
-     reduced motion — they simply show. */
-  .fx .quote-card{opacity:0;transform:translateY(-28px);transition:opacity .95s ease-out, transform .95s ease-out}
+     (the .fx class), then FALL in one after another as they scroll into
+     view — a big, slow, clearly visible drop: each card starts ~70px
+     above its final position and falls for ~1.8s on a gravity ease
+     (cubic-bezier(.55,.06,.35,1): gentle start, accelerates downward,
+     settles softly at the end — no bounce), with opacity fading in over
+     the first part of the fall. Without JS — or under reduced motion —
+     they simply show. */
+  .fx .quote-card{opacity:0;transform:translateY(-70px);transition:opacity 1.4s ease-out, transform 1.8s cubic-bezier(.55,.06,.35,1)}
   .fx .quote-card.in{opacity:1;transform:none}
 
-  /* VIP gold shimmer: a soft gold sweep crosses the VIP panel once when it
-     scrolls into view (the .shimmer class is added by the observer). */
+  /* VIP gold shimmer: a soft gold sweep crosses the VIP panel when it
+     scrolls into view, then again every 60 seconds while it stays in
+     view (the .shimmer class is toggled by the script to replay it). */
   .vip::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
     background:linear-gradient(105deg, transparent 32%, rgba(255,232,154,.10) 44%, rgba(255,232,154,.24) 50%, rgba(255,232,154,.10) 56%, transparent 68%);
@@ -1017,15 +1013,20 @@
     100%{transform:translateX(130%);opacity:0}
   }
 
-  /* Hero logo flicker: a brief, gentle echo of the intro flicker, fired
-     occasionally by the script — subtle brightness steps, never a strobe. */
-  .hero .logo-img.flicker{animation:heroFlicker .55s linear}
+  /* Hero logo flicker: a gentle echo of the intro flicker, fired
+     occasionally by the script — about 1.8s of subtle brightness steps
+     each time, never a strobe. */
+  .hero .logo-img.flicker{animation:heroFlicker 1.8s linear}
   @keyframes heroFlicker{
     0%,100%{filter:brightness(1) drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5))}
-    16%{filter:brightness(1.22) drop-shadow(0 0 30px rgba(183,148,255,.8)) drop-shadow(0 0 76px rgba(155,92,255,.7))}
-    28%{filter:brightness(.93) drop-shadow(0 0 15px rgba(155,92,255,.45)) drop-shadow(0 0 48px rgba(104,38,190,.42))}
-    44%{filter:brightness(1.14) drop-shadow(0 0 26px rgba(183,148,255,.72)) drop-shadow(0 0 70px rgba(155,92,255,.64))}
-    62%{filter:brightness(1.03) drop-shadow(0 0 21px rgba(155,92,255,.57)) drop-shadow(0 0 60px rgba(104,38,190,.5))}
+    8%{filter:brightness(1.22) drop-shadow(0 0 30px rgba(183,148,255,.8)) drop-shadow(0 0 76px rgba(155,92,255,.7))}
+    15%{filter:brightness(.93) drop-shadow(0 0 15px rgba(155,92,255,.45)) drop-shadow(0 0 48px rgba(104,38,190,.42))}
+    24%{filter:brightness(1.14) drop-shadow(0 0 26px rgba(183,148,255,.72)) drop-shadow(0 0 70px rgba(155,92,255,.64))}
+    33%{filter:brightness(1.03) drop-shadow(0 0 21px rgba(155,92,255,.57)) drop-shadow(0 0 60px rgba(104,38,190,.5))}
+    45%{filter:brightness(1.18) drop-shadow(0 0 28px rgba(183,148,255,.76)) drop-shadow(0 0 72px rgba(155,92,255,.66))}
+    56%{filter:brightness(.96) drop-shadow(0 0 17px rgba(155,92,255,.48)) drop-shadow(0 0 52px rgba(104,38,190,.44))}
+    68%{filter:brightness(1.1) drop-shadow(0 0 24px rgba(183,148,255,.68)) drop-shadow(0 0 66px rgba(155,92,255,.6))}
+    82%{filter:brightness(1.02) drop-shadow(0 0 20px rgba(155,92,255,.56)) drop-shadow(0 0 59px rgba(104,38,190,.5))}
   }
 
   /* ---------- REVEAL ---------- */
@@ -1378,7 +1379,7 @@
           <p>All of Vince's swing trades documented and discussed in the VIP Discord chat.</p>
         </div>
       </div>
-      <div class="vip-row vip-row--featured">
+      <div class="vip-row">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <span class="vip-badge">Live monthly</span>
@@ -1677,7 +1678,7 @@
           <p>Four indicators built for the way Vince works: <strong>Fusion, Levels, Diamond Momentum and Vince Bands</strong>. A free TradingView account is enough to run them.</p>
         </div>
       </div>
-      <div class="vip-row vip-row--featured">
+      <div class="vip-row">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <span class="vip-badge">Live monthly</span>
@@ -2440,11 +2441,12 @@
     sliceIO.observe(sliceSection);
   }
 
-  /* Testimonial cascade: quote cards drop in one after another as they
-     scroll into view — slow enough to watch: ~0.95s ease-out per card
-     (see .fx .quote-card in CSS), staggered ~0.3s between successive
-     cards, starting 28px above the final position. The .fx class arms
-     the hidden start state.
+  /* Testimonial cascade: quote cards FALL in one after another as they
+     scroll into view — slow enough to watch: ~1.8s gravity-eased fall
+     per card (see .fx .quote-card in CSS), staggered ~0.45s between
+     successive cards in page order within each grid, starting ~70px
+     above the final position. The .fx class arms the hidden start
+     state.
      Fail-safe by design — no card may stay invisible forever, but cards
      far below the fold must stay hidden until the visitor scrolls near
      them so the cascade is actually seen:
@@ -2516,8 +2518,15 @@
         if (e.isIntersecting) armQuoteWatchdog(e.target);
       });
     }, { threshold: 0, rootMargin: "0px 0px 50% 0px" });
-    quoteCards.forEach(function(card, i){
-      card.style.transitionDelay = ((i % 3) * 0.3).toFixed(2) + "s";
+    /* Sequential stagger: each card waits ~0.45s longer than the card
+       before it IN PAGE ORDER within its own grid (main page grid, then
+       the feedback page grid restarts its own sequence) — cards fall
+       strictly one after another, never a whole row at once. */
+    quoteCards.forEach(function(card){
+      var grid = card.parentElement;
+      var idx = grid && grid.__quoteSeq ? grid.__quoteSeq : 0;
+      if (grid) grid.__quoteSeq = idx + 1;
+      card.style.transitionDelay = (idx * 0.45).toFixed(2) + "s";
       qo.observe(card);
       nearQo.observe(card);
     });
@@ -2554,23 +2563,41 @@
   }
 
   /* VIP gold shimmer: one soft sweep across each gold VIP panel the first
-     time it scrolls into view. */
+     time it scrolls into view, then the sweep repeats every 60 seconds
+     for as long as the page stays open — but only while that panel is at
+     least partly in view, so the timer does no visible work off-screen. */
   if (!reduced && "IntersectionObserver" in window) {
+    var vipPanels = document.querySelectorAll(".vip");
+    var vipInView = new WeakMap();
+    var vipSweep = function(el){
+      el.classList.remove("shimmer");
+      void el.offsetWidth; /* restart the CSS animation from the top */
+      el.classList.add("shimmer");
+    };
     var vo = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add("shimmer"); vo.unobserve(e.target); }
+        vipInView.set(e.target, e.isIntersecting);
+        if (e.isIntersecting && !e.target.__shimmerStarted) {
+          e.target.__shimmerStarted = true;
+          vipSweep(e.target);
+          var panel = e.target;
+          setInterval(function(){
+            if (vipInView.get(panel)) vipSweep(panel);
+          }, 60000);
+        }
       });
     }, { threshold: 0.18 });
-    document.querySelectorAll(".vip").forEach(function(el){ vo.observe(el); });
+    vipPanels.forEach(function(el){ vo.observe(el); });
   }
 
-  /* Hero logo flicker: a brief, gentle echo of the intro flicker every
-     6–12 seconds — tasteful and infrequent by design. */
+  /* Hero logo flicker: a gentle echo of the intro flicker every
+     6–12 seconds, each flicker lasting about 1.8 seconds so it is
+     easy to catch — tasteful brightness steps, never a strobe. */
   var heroLogo = document.querySelector(".hero .logo-img");
   if (heroLogo && !reduced) {
     var flickerLoop = function(){
       heroLogo.classList.add("flicker");
-      setTimeout(function(){ heroLogo.classList.remove("flicker"); }, 620);
+      setTimeout(function(){ heroLogo.classList.remove("flicker"); }, 1900);
       setTimeout(flickerLoop, 6000 + Math.random() * 6000);
     };
     setTimeout(flickerLoop, 4500 + Math.random() * 3000);
