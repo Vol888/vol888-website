@@ -413,6 +413,29 @@
     .vip-actions .btn{width:100%}
   }
 
+  /* ---------- MEMBER FEEDBACK PAGE (separate view) ---------- */
+  .feedback-page{max-width:1120px;margin:0 auto;padding:0 1.25rem 1rem}
+  .feedback-page-hero{
+    text-align:center;padding:clamp(2.6rem,7vw,4.5rem) 1.25rem clamp(2rem,5vw,3rem);
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(104,38,190,.34), transparent 62%),
+      linear-gradient(180deg,#0d0718 0%, var(--bg) 90%);
+    border-bottom:1px solid rgba(183,148,255,.28);margin:0 -1.25rem;
+  }
+  .feedback-page-hero h1{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.08;margin:0 auto .9rem;max-width:18ch;
+  }
+  .feedback-page-sub{color:var(--ink-2);max-width:58ch;margin:0 auto;font-size:clamp(1.02rem,2.8vw,1.2rem);line-height:1.6}
+  .feedback-back{
+    display:inline-flex;align-items:center;gap:.45rem;color:var(--purple-soft);text-decoration:none;
+    font-family:var(--font-m);font-size:.84rem;font-weight:600;letter-spacing:.05em;
+    border:1px solid rgba(183,148,255,.35);border-radius:999px;padding:.55rem 1rem;background:rgba(104,38,190,.10);
+  }
+  .feedback-back:hover{border-color:rgba(183,148,255,.7);color:#fff}
+  .feedback-page .quotes-grid{margin-top:clamp(2rem,6vw,3.5rem)}
+  .feedback-more{max-width:1000px;margin:1.8rem auto 0;text-align:center}
+
   /* ---------- SLICE SECTION ---------- */
   .slice{
     margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
@@ -617,11 +640,11 @@
   .kicker-row .sec-kicker{margin:0}
   .kicker-btn{
     display:inline-flex;align-items:center;min-height:30px;padding:.28rem .85rem;border-radius:999px;
-    font-family:var(--font-m);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--panel-brd);text-decoration:none;
+    font-family:var(--font-m);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:#ffe600;background:#000;border:1px solid #ffe600;text-decoration:none;
     transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
-  .kicker-btn:hover{transform:translateY(-1px);border-color:rgba(183,148,255,.55);box-shadow:0 8px 22px rgba(104,38,190,.35)}
+  .kicker-btn:hover{transform:translateY(-1px);border-color:#ffe600;box-shadow:0 8px 22px rgba(255,230,0,.35)}
   .sec-head h2{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
     font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 .7rem;
@@ -1044,10 +1067,10 @@
 
   <!-- ================= SCOREBOARD ================= -->
   <section id="scoreboard" aria-labelledby="scoreboard-h">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <div class="kicker-row">
         <p class="sec-kicker">Proof before pitch</p>
-        <a class="kicker-btn" href="#testimonials">Testimonials</a>
+        <a class="kicker-btn" href="#feedback" data-feedback-link>Testimonials</a>
       </div>
       <h2 id="scoreboard-h">AI Buddy Pattern Setups</h2>
       <p>Every setup posted to subscribers, tracked in the open. Entries, targets and outcomes — nothing hidden.</p>
@@ -1476,7 +1499,21 @@
       <p>Shared with permission from the members who wrote them.</p>
     </div>
     <div class="quotes-grid reveal">
-      <!-- Member quotes are added here as .quote-card entries. -->
+      <figure class="quote-card">
+        <blockquote><p>Thanks Vince for showing the levels everyday and reminding to hold when sometimes the stock moves against you. I would have been -70% but thanks to your messages and videos, I'm up 50% and took profit in the morning. *If I had still held those, those calls would have been at 400%.</p></blockquote>
+        <figcaption>— Subscriber</figcaption>
+      </figure>
+      <figure class="quote-card">
+        <blockquote><p>Your work is immensely helpful. I just undid all the damage from overthinking and overtrading from before I subscribed here. 64% gain in a day, and I pivoted out of calls (to shares) to manage risk into this resistance level after a mega day. Thanks again!</p></blockquote>
+        <figcaption>— Subscriber</figcaption>
+      </figure>
+      <figure class="quote-card">
+        <blockquote><p>You have been instrumental and very reliable!! I'm now up 48% on my entire portfolio from 2 weeks ago.</p></blockquote>
+        <figcaption>— Cyrkaur (@cyrkaur)</figcaption>
+      </figure>
+    </div>
+    <div class="feedback-more reveal">
+      <a class="btn btn-ghost" href="#feedback" data-feedback-link>Read all member feedback</a>
     </div>
   </section>
 
@@ -1600,6 +1637,114 @@
   </footer>
 </div>
 
+<!-- ================= MEMBER FEEDBACK PAGE (separate view, linked from the Testimonials button) ================= -->
+<div id="feedbackPage" class="feedback-page" hidden>
+  <div class="feedback-page-hero">
+    <p style="margin:0 0 1.4rem"><a class="feedback-back" href="#testimonials" data-feedback-back>← Back to main page</a></p>
+    <h1>What members say</h1>
+    <p class="feedback-page-sub">Shared with permission from the members who wrote them.</p>
+  </div>
+
+  <div class="quotes-grid">
+    <figure class="quote-card">
+      <blockquote><p>Thanks Vince for showing the levels everyday and reminding to hold when sometimes the stock moves against you. I would have been -70% but thanks to your messages and videos, I'm up 50% and took profit in the morning. *If I had still held those, those calls would have been at 400%.</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Your work is immensely helpful. I just undid all the damage from overthinking and overtrading from before I subscribed here. 64% gain in a day, and I pivoted out of calls (to shares) to manage risk into this resistance level after a mega day. Thanks again!</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>You have been instrumental and very reliable!! I'm now up 48% on my entire portfolio from 2 weeks ago.</p></blockquote>
+      <figcaption>— Cyrkaur (@cyrkaur)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>I also want to thank you again. Your charting has helped me make informed decisions with calculated risks and my profits are fueling my children's investment account.</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Love the diamond momentum charts, please keep em going. Worked like a diamond for the last few days. Again sub has been paid easily. Love the content.</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>I waste $12 every day on tons of stuff. Your subscription is the best $12 I ever spend every time I pay. Thanks for all you do and helping all with your insight/knowledge. Happy Sunday!</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>I'm presently 18% ahead of the timeline for my projected goalposts thanks mostly to your hard work.</p></blockquote>
+      <figcaption>— Cyrkaur (@cyrkaur)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Thank you so much. Based on last week alone, I already took the profit for lifetime subscription.</p></blockquote>
+      <figcaption>— samurai (@samurice0)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Helping more than you know! I was scared to even dip my hands into selling to open contracts on Tesla. But with your TA it leads to confidence in executing trades and managing risk appropriately.</p></blockquote>
+      <figcaption>— Mike (@CyberTruck_Mike)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Followed your indicator and Ta, Sold everything on the top and waiting to get back in next week...</p></blockquote>
+      <figcaption>— Barbietrader (@Weinaatx)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>And it's definitely worth it!! Vince provides tons of value on Discord!</p></blockquote>
+      <figcaption>— Carlos HMG (@Carlos_HMG)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>It's greatly appreciated! I use it every morning to brief me on how or if I'm going to trade that day</p></blockquote>
+      <figcaption>— Caleb Tice (@CalebT90217032)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Very grateful for the frequent updated guidance during this phase of worrying uncertainty. Thank you</p></blockquote>
+      <figcaption>— Hawkeye1745 (@Hawkeye17447873)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>These posts are great providing a solid summary of currently strength/risk, thank you</p></blockquote>
+      <figcaption>— Phil (@PDM_EvInvest)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Love this discord, great way to review information quickly as opposed to scrolling your x profile. Nice and clean too with the constant updated each week clearing out old ones. Thanks</p></blockquote>
+      <figcaption>— Stew Murray (@stewmurraymusic)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Stand up and give this man a round of applause!!! Well f***in done Vol! Thank you</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>I have followed alot of Tsla guys but u speak facts is why I like ur charts</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>I agree. I'm long. You give a great day to day, week to week, heartbeat. Keeps my emotions in Check up and down. Patience is the hardest lesson To teach and to learn.</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Great job I sold at open now waiting for next position to start thank you. That was like witchcraft how u did that lol</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Great analysis and easily understood</p></blockquote>
+      <figcaption>— Cylon Model Y (@TeslaCylon)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Really helpful..straight to the point no BS</p></blockquote>
+      <figcaption>— Red Eye (@bradhal9k)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>A comprehensive analysis thread! And easy understand.</p></blockquote>
+      <figcaption>— Atif Khan (@Atif_Khan_M)</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Good content!! Learning alot!</p></blockquote>
+      <figcaption>— Subscriber</figcaption>
+    </figure>
+    <figure class="quote-card">
+      <blockquote><p>Provide exceptional value to your followers, X will reward you without making your account a platform to pine for subs.</p></blockquote>
+      <figcaption>— Caldera68 (@Caldera_68)</figcaption>
+    </figure>
+  </div>
+</div>
+
 <!-- TA Basics lightbox: opened from the lesson grid in "Also available" -->
 <div class="ta-lightbox" id="taLightbox" role="dialog" aria-modal="true" aria-label="TA Basics lesson viewer" hidden>
   <button type="button" class="ta-lb-btn ta-lb-close" id="taLbClose" aria-label="Close lesson viewer">✕</button>
@@ -1711,20 +1856,31 @@
 
   /* ---- VIP landing page routing: #vip-page shows the separate VIP view ---- */
   var vipPage = document.getElementById("vipPage");
+  var feedbackPage = document.getElementById("feedbackPage");
   var mainWrap = document.querySelector("main.wrap");
   var heroEl = document.getElementById("hero");
   var tickerEl = document.querySelector(".ticker");
   function showVipPage(){
     if (!vipPage) return;
     vipPage.hidden = false;
+    if (feedbackPage) feedbackPage.hidden = true;
+    if (mainWrap) mainWrap.hidden = true;
+    if (heroEl) heroEl.hidden = true;
+    if (tickerEl) tickerEl.hidden = true;
+    window.scrollTo(0, 0);
+  }
+  function showFeedbackPage(){
+    if (!feedbackPage) return;
+    feedbackPage.hidden = false;
+    if (vipPage) vipPage.hidden = true;
     if (mainWrap) mainWrap.hidden = true;
     if (heroEl) heroEl.hidden = true;
     if (tickerEl) tickerEl.hidden = true;
     window.scrollTo(0, 0);
   }
   function showMainPage(){
-    if (!vipPage) return;
-    vipPage.hidden = true;
+    if (vipPage) vipPage.hidden = true;
+    if (feedbackPage) feedbackPage.hidden = true;
     if (mainWrap) mainWrap.hidden = false;
     if (heroEl) heroEl.hidden = false;
     if (tickerEl) tickerEl.hidden = false;
@@ -1732,7 +1888,8 @@
   }
   function routeVip(){
     if (window.location.hash === "#vip-page") { showVipPage(); }
-    else if (vipPage && !vipPage.hidden) {
+    else if (window.location.hash === "#feedback") { showFeedbackPage(); }
+    else if ((vipPage && !vipPage.hidden) || (feedbackPage && !feedbackPage.hidden)) {
       showMainPage();
       if (window.location.hash) {
         var target = document.querySelector(window.location.hash);
@@ -1742,11 +1899,28 @@
   }
   window.addEventListener("hashchange", routeVip);
   if (window.location.hash === "#vip-page") showVipPage();
+  if (window.location.hash === "#feedback") showFeedbackPage();
   document.querySelectorAll("[data-vip-page-link]").forEach(function(a){
     a.addEventListener("click", function(e){
       e.preventDefault();
       history.pushState(null, "", "#vip-page");
       showVipPage();
+    });
+  });
+  document.querySelectorAll("[data-feedback-link]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      history.pushState(null, "", "#feedback");
+      showFeedbackPage();
+    });
+  });
+  document.querySelectorAll("[data-feedback-back]").forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      history.pushState(null, "", "#testimonials");
+      showMainPage();
+      var t = document.getElementById("testimonials");
+      if (t) setTimeout(function(){ t.scrollIntoView(); }, 30);
     });
   });
   document.querySelectorAll("[data-main-link]").forEach(function(a){
@@ -1761,7 +1935,7 @@
   /* Jumpbar links also return from the VIP page to the main page */
   document.querySelectorAll(".jumpbar nav a, .jumpbar-brand").forEach(function(a){
     a.addEventListener("click", function(){
-      if (vipPage && !vipPage.hidden) showMainPage();
+      if ((vipPage && !vipPage.hidden) || (feedbackPage && !feedbackPage.hidden)) showMainPage();
     });
   });
 
@@ -1772,7 +1946,7 @@
     el.addEventListener("click", function(e){
       e.preventDefault();
       if (!spacexPanel) return;
-      if (vipPage && !vipPage.hidden) showMainPage();
+      if ((vipPage && !vipPage.hidden) || (feedbackPage && !feedbackPage.hidden)) showMainPage();
       spacexPanel.open = true;
       try { history.pushState(null, "", "#spacex-panel"); } catch (err) {}
       requestAnimationFrame(function(){
