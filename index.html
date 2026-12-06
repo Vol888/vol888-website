@@ -989,6 +989,14 @@
   }
   .faq-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
   .faq-link-x{color:var(--purple-soft)}
+  .faq-inline-link{
+    color:var(--purple-soft);font-weight:700;text-decoration:none;
+    transition:color .2s ease, filter .2s ease, text-decoration-color .2s ease;
+  }
+  .faq-inline-link:hover,.faq-inline-link:focus-visible{
+    text-decoration:underline;text-underline-offset:4px;filter:brightness(1.22);
+  }
+  .faq-inline-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
   .faq-link-spacex{color:#ff2438}
   .faq-link-slice{color:#61FFD0}
 
@@ -1858,7 +1866,7 @@
       <details class="acc-item">
         <summary><h3>What do I get with the X subscription?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
-          <p>The daily chart work: key levels, high-probability setups with targets, momentum reads, the Weekly Roadmap, pre-market and weekend videos, the Flow Board, and the Discord resource center.</p>
+          <p>The daily chart work, posted during live trading hours: key levels, high-probability setups with targets, momentum reads, the Weekly Roadmap, pre-market and weekend videos, the Flow Board, and the Discord resource center.</p>
         </div>
       </details>
 
@@ -1884,7 +1892,7 @@
       <details class="acc-item">
         <summary><h3>Do I need a paid TradingView account?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
-          <p>No - TradingView's free plan lets you run three indicators for free, and my free Signal indicator runs on it. No paid account needed.</p>
+          <p>No - TradingView's free plan lets you run three indicators for free, and my free Signal indicator as well as my premium indicators run on it. No paid account needed.</p>
         </div>
       </details>
 
@@ -1898,7 +1906,7 @@
       <details class="acc-item">
         <summary><h3>How do I join?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
-          <p>Subscribe to @Vol888 on X - everything else is linked from this page.</p>
+          <p>Subscribe to <a class="faq-inline-link" href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a> on X - everything else is linked from this page.</p>
         </div>
       </details>
     </div>
