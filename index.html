@@ -1642,26 +1642,15 @@
     var close;
     if (pullback) {
       pullbackIdx++;
-      close = open - (1.5 + Math.random() * 1.6); /* a real dip, then the path resumes */
+      close = open - (1.5 + Math.random() * 0.9); /* a real dip, then the path resumes */
     } else {
-      /* Varied green bodies, like real prints: mostly ordinary climbs,
-         some near-doji pauses, some strong expansion candles — the path
-         still rises overall, but no two bodies are the same size. */
-      var drift = Math.max(pathPrice(t1) - open, 0.35);
-      var roll = Math.random(), move;
-      if (roll < 0.14) move = drift * (0.08 + Math.random() * 0.25);
-      else if (roll < 0.30) move = drift * (1.6 + Math.random() * 0.9);
-      else move = drift * (0.55 + Math.random() * 0.8);
-      close = open + move;
+      close = pathPrice(t1) + (Math.random() - 0.5) * 1.1;
+      if (close < open + 0.15) close = open + 0.15 + Math.random() * 0.3; /* keep the run green */
     }
     close = Math.max(PMIN + 4, Math.min(PMAX - 3, close));
-    /* Wicks drawn independently, top and bottom: usually short, sometimes
-       a long rejection wick, occasionally almost none at all. */
-    var upWick = Math.random() < 0.2 ? 0.8 + Math.random() * 1.7 : Math.random() * 0.7;
-    var dnWick = Math.random() < 0.2 ? 0.8 + Math.random() * 1.7 : Math.random() * 0.7;
-    var high = Math.max(open, close) + upWick;
-    var low = Math.min(open, close) - dnWick - (pullback ? 0.5 : 0);
-    candles.push({ o: norm(open), c: norm(close), h: norm(high), l: norm(low), w: 9 + Math.random() * 4 });
+    var high = Math.max(open, close) + Math.random() * 0.9;
+    var low = Math.min(open, close) - Math.random() * 0.9 - (pullback ? 0.6 : 0);
+    candles.push({ o: norm(open), c: norm(close), h: norm(high), l: norm(low) });
     price = close;
     pathT = t1;
   }
@@ -1693,11 +1682,11 @@
     ctx.stroke();
     ctx.restore();
     /* candles only — no line running through them */
-    var step = 26;
+    var step = 26, bw = 11;
     var total = candles.length;
     var upto = reduced ? total : Math.floor(total * Math.min(progress, 1));
     for (var i = 0; i < upto; i++) {
-      var cd = candles[i], cx = i * step + 6, bw = cd.w;
+      var cd = candles[i], cx = i * step + 6;
       var up = cd.c >= cd.o;
       ctx.strokeStyle = up ? "rgba(47,214,138,0.5)" : "rgba(255,92,120,0.45)";
       ctx.fillStyle = up ? "rgba(47,214,138,0.55)" : "rgba(255,92,120,0.5)";
