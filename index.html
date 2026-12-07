@@ -521,6 +521,13 @@
     background:#FF2E93;border-color:#FF2E93;
     box-shadow:0 0 16px rgba(255,46,147,.65), 0 0 38px rgba(255,46,147,.38), 0 8px 24px rgba(255,46,147,.35);
   }
+  /* Phones: the Live Sessions pill is too wide for one line and clipped at
+     the panel's right edge — stack "yearly" on its own second line,
+     centered, so the whole pill stays inside the panel. Desktop unchanged. */
+  @media (max-width:560px){
+    .acc-item summary .tag-stack{flex:0 1 auto;white-space:normal;text-align:center;line-height:1.5;padding:.45rem .8rem}
+    .acc-item summary .tag-stack .tag-l2{display:block}
+  }
   .acc-chev{flex:none;color:#FF2E93;font-size:1.05rem;transition:transform .3s ease;line-height:1}
   .acc-item[open ] .acc-chev{transform:rotate(180deg)}
   .acc-body{padding:0 1.2rem 1.25rem}
@@ -1747,7 +1754,7 @@
       </details>
 
       <details class="acc-item">
-        <summary><h3>Live Trading Sessions with Vince</h3><span class="tag">$149 · Offered twice yearly</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><h3>Live Trading Sessions with Vince</h3><span class="tag tag-stack">$149 · Offered twice <span class="tag-l2">yearly</span></span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
           <p>Trade live with Vince as he works his favorite setups for the day. Held twice a year — next live event in 2027. VIP members attend for $88.</p>
           <a class="btn btn-card" href="https://buy.stripe.com/14AeVe5sV57b8rwfttfUQ0g" target="_blank" rel="noopener">Trade Live with Vince</a>
@@ -2543,16 +2550,32 @@
     [0.63, 414.5], [0.70, 420.60], [0.80, 427.9], [0.90, 433.6],
     [1.00, 437.73]
   ];
+  /* Mobile variant of the path: on a narrow screen the desktop path's long
+     opening slide fills the whole first screen and reads as a major crash
+     with a dead-cat bounce. The phone path keeps the same story in
+     miniature — a shallow pullback early (423 → 413.8, not a plunge to
+     396.5), bottoming sooner, with the climb to Target 3 carrying most of
+     the frame. Desktop uses PATH exactly as before. */
+  var BOTTOM_T_M = 0.28;
+  var PATH_M = [
+    [0.00, 423.0], [0.10, 419.5], [0.20, 416.0], [0.28, 413.8],
+    [0.36, 416.2], [0.46, 419.6], [0.56, 423.4], [0.66, 427.6],
+    [0.76, 431.2], [0.86, 434.6], [1.00, 437.73]
+  ];
+  function isMobileChart(){ return W > 0 && W <= 640; }
+  function activePath(){ return isMobileChart() ? PATH_M : PATH; }
+  function activeBottom(){ return isMobileChart() ? BOTTOM_T_M : BOTTOM_T; }
   function pathPrice(t){
-    for (var i = 1; i < PATH.length; i++) {
-      if (t <= PATH[i][0]) {
-        var a = PATH[i - 1], b = PATH[i];
+    var P = activePath();
+    for (var i = 1; i < P.length; i++) {
+      if (t <= P[i][0]) {
+        var a = P[i - 1], b = P[i];
         var f = (t - a[0]) / (b[0] - a[0]);
         var e = f * f * (3 - 2 * f);
         return a[1] + (b[1] - a[1]) * e;
       }
     }
-    return PATH[PATH.length - 1][1];
+    return P[P.length - 1][1];
   }
 
   /* Two candles in the rising leg are forced red pullbacks — one mid-run
@@ -2581,7 +2604,7 @@
     if (pullback) {
       pullbackIdx++;
       close = open - (1.5 + Math.random() * 0.9); /* a real dip, then the path resumes */
-    } else if (pathT < BOTTOM_T) {
+    } else if (pathT < activeBottom()) {
       /* Declining leg: red candles dominant as price drifts down toward
          the bottom, with the odd green counter-candle so the slide reads
          like a real chart instead of a straight drop. */
