@@ -522,11 +522,12 @@
     box-shadow:0 0 16px rgba(255,46,147,.65), 0 0 38px rgba(255,46,147,.38), 0 8px 24px rgba(255,46,147,.35);
   }
   /* Phones: the Live Sessions pill is too wide for one line and clipped at
-     the panel's right edge — stack "yearly" on its own second line,
-     centered, so the whole pill stays inside the panel. Desktop unchanged. */
+     the panel's right edge — stack "twice yearly" together on a second line,
+     centered, and keep the pill wide enough that neither line wraps further,
+     so the whole pill stays inside the panel. Desktop unchanged. */
   @media (max-width:560px){
-    .acc-item summary .tag-stack{flex:0 1 auto;white-space:normal;text-align:center;line-height:1.5;padding:.45rem .8rem}
-    .acc-item summary .tag-stack .tag-l2{display:block}
+    .acc-item summary .tag-stack{flex:none;white-space:normal;text-align:center;line-height:1.5;padding:.45rem .8rem}
+    .acc-item summary .tag-stack .tag-l2{display:block;white-space:nowrap}
   }
   .acc-chev{flex:none;color:#FF2E93;font-size:1.05rem;transition:transform .3s ease;line-height:1}
   .acc-item[open ] .acc-chev{transform:rotate(180deg)}
@@ -1754,7 +1755,7 @@
       </details>
 
       <details class="acc-item">
-        <summary><h3>Live Trading Sessions with Vince</h3><span class="tag tag-stack">$149 · Offered twice <span class="tag-l2">yearly</span></span><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <summary><h3>Live Trading Sessions with Vince</h3><span class="tag tag-stack">$149 · Offered <span class="tag-l2">twice yearly</span></span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
           <p>Trade live with Vince as he works his favorite setups for the day. Held twice a year — next live event in 2027. VIP members attend for $88.</p>
           <a class="btn btn-card" href="https://buy.stripe.com/14AeVe5sV57b8rwfttfUQ0g" target="_blank" rel="noopener">Trade Live with Vince</a>
