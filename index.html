@@ -389,25 +389,13 @@
   }
   .vip-back:hover{border-color:rgba(242,214,124,.7);color:var(--gold-bright)}
   .vip-page .vip{margin-top:clamp(2rem,6vw,3.5rem)}
-  .schedule{max-width:860px;margin:1.6rem auto 0}
-  .schedule h4{font-family:var(--font-d);font-weight:800;font-size:1.15rem;color:#fff8dc;margin:0 0 .4rem;text-align:center}
-  .schedule > p{color:#ddd0a3;text-align:center;margin:0 0 1.1rem;font-size:.96rem}
-  .schedule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
-  .sched-item{
-    background:rgba(0,0,0,.3);border:1px solid rgba(242,214,124,.28);border-radius:12px;
-    padding:.85rem .95rem;text-align:center;
-  }
-  .sched-item .m{font-family:var(--font-m);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-  .sched-item .d{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:#fff;margin:.2rem 0 .1rem}
-  .sched-item .t{font-family:var(--font-m);font-size:.86rem;color:var(--gold-bright);font-weight:600}
+  .next-webinar{max-width:860px;margin:1.1rem auto 0;color:#ddd0a3;text-align:center;font-size:.96rem}
   .coupon{
     font-family:var(--font-m);font-weight:700;color:#1c1505;
     background:linear-gradient(135deg,var(--gold-bright),var(--gold-hi));
     border-radius:8px;padding:.18rem .55rem;letter-spacing:.06em;white-space:nowrap;
   }
-  @media (max-width:900px){.schedule-grid{grid-template-columns:repeat(2,1fr)}}
   @media (max-width:560px){
-    .schedule-grid{grid-template-columns:1fr 1fr}
     .vip-actions .btn{width:100%}
   }
 
@@ -2033,29 +2021,12 @@
         <div>
           <span class="vip-badge">Live monthly</span>
           <h3>Monthly Live VIP Webinar</h3>
-          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so there's coverage for every time zone. The annual schedule is below.</p>
+          <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so there's coverage for every time zone.</p>
         </div>
       </div>
     </div>
 
-    <div class="schedule" aria-label="2027 Monthly Live VIP Webinar schedule">
-      <h4>2027 Webinar Schedule — First Sunday of Every Month</h4>
-      <p>Rotating start times: 12 PM / 3 PM / 6 PM ET, cycling through the year.</p>
-      <div class="schedule-grid">
-        <div class="sched-item"><div class="m">January</div><div class="d">Sun, Jan 3, 2027</div><div class="t">12 PM ET</div></div>
-        <div class="sched-item"><div class="m">February</div><div class="d">Sun, Feb 7, 2027</div><div class="t">3 PM ET</div></div>
-        <div class="sched-item"><div class="m">March</div><div class="d">Sun, Mar 7, 2027</div><div class="t">6 PM ET</div></div>
-        <div class="sched-item"><div class="m">April</div><div class="d">Sun, Apr 4, 2027</div><div class="t">12 PM ET</div></div>
-        <div class="sched-item"><div class="m">May</div><div class="d">Sun, May 2, 2027</div><div class="t">3 PM ET</div></div>
-        <div class="sched-item"><div class="m">June</div><div class="d">Sun, Jun 6, 2027</div><div class="t">6 PM ET</div></div>
-        <div class="sched-item"><div class="m">July</div><div class="d">Sun, Jul 4, 2027</div><div class="t">12 PM ET</div></div>
-        <div class="sched-item"><div class="m">August</div><div class="d">Sun, Aug 1, 2027</div><div class="t">3 PM ET</div></div>
-        <div class="sched-item"><div class="m">September</div><div class="d">Sun, Sep 5, 2027</div><div class="t">6 PM ET</div></div>
-        <div class="sched-item"><div class="m">October</div><div class="d">Sun, Oct 3, 2027</div><div class="t">12 PM ET</div></div>
-        <div class="sched-item"><div class="m">November</div><div class="d">Sun, Nov 7, 2027</div><div class="t">3 PM ET</div></div>
-        <div class="sched-item"><div class="m">December</div><div class="d">Sun, Dec 5, 2027</div><div class="t">6 PM ET</div></div>
-      </div>
-    </div>
+    <p class="next-webinar" id="nextWebinar">Next webinar: first Sunday of every month</p>
 
     <div class="vip-rows" style="margin-top:1.6rem">
       <div class="vip-row">
@@ -2391,6 +2362,64 @@
       if ((vipPage && !vipPage.hidden) || (feedbackPage && !feedbackPage.hidden)) showMainPage();
     });
   });
+
+  /* ---- VIP page: next live webinar line. Webinars fall on the first
+     Sunday of every month; start times rotate 12 PM / 3 PM / 6 PM ET,
+     anchored at January 2027 = 12 PM and cycling every three months in
+     both directions. Computed from the visitor's clock on every load, so
+     the line always names the first webinar whose ET start time has not
+     yet passed — it can never show a past date. ---- */
+  var nextWebinarEl = document.getElementById("nextWebinar");
+  if (nextWebinarEl) {
+    try {
+      var WEBINAR_HOURS = [12, 15, 18];
+      var MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"];
+      var etFmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", hour12: false,
+        year: "numeric", month: "numeric", day: "numeric",
+        hour: "numeric", minute: "numeric", second: "numeric"
+      });
+      function etParts(date) {
+        var out = {};
+        etFmt.formatToParts(date).forEach(function (p) { out[p.type] = p.value; });
+        return {
+          year: +out.year, month: +out.month, day: +out.day,
+          hour: (+out.hour) % 24, minute: +out.minute, second: +out.second
+        };
+      }
+      /* UTC timestamp (ms) for a wall-clock time in ET; month is 1-based. */
+      function etToUtcMs(year, month, day, hour) {
+        var target = Date.UTC(year, month - 1, day, hour, 0, 0);
+        var guess = target;
+        for (var i = 0; i < 3; i++) {
+          var p = etParts(new Date(guess));
+          var wallAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+          var delta = target - wallAsUtc;
+          guess += delta;
+          if (delta === 0) break;
+        }
+        return guess;
+      }
+      var nowMs = Date.now();
+      var nowEt = etParts(new Date(nowMs));
+      for (var k = 0; k < 24; k++) {
+        var totalMonths = nowEt.year * 12 + (nowEt.month - 1) + k;
+        var y = Math.floor(totalMonths / 12);
+        var m = totalMonths % 12; /* 0-based month */
+        var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+        var firstSunday = 1 + ((7 - firstDow) % 7);
+        var anchorIdx = (y - 2027) * 12 + m; /* months since January 2027 */
+        var hourEt = WEBINAR_HOURS[((anchorIdx % 3) + 3) % 3];
+        if (etToUtcMs(y, m + 1, firstSunday, hourEt) > nowMs) {
+          var timeLabel = hourEt === 12 ? "12 PM" : (hourEt === 15 ? "3 PM" : "6 PM");
+          nextWebinarEl.textContent = "Next webinar: Sunday, " + MONTH_NAMES[m] + " " +
+            firstSunday + ", " + y + " · " + timeLabel + " ET";
+          break;
+        }
+      }
+    } catch (e) { /* keep the static fallback text */ }
+  }
 
   /* ---- SpaceX neon links: scroll to the SpaceX panel in "Also available"
      and open it on arrival, so visitors land on the offer itself ---- */
