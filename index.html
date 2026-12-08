@@ -1685,14 +1685,14 @@
     </div>
 
     <div class="vip-rows">
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="swing">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>Live Swing Trades &amp; Journal</h3>
           <p>All of Vince's swing trades documented and discussed in the VIP Discord chat.</p>
         </div>
       </div>
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="webinar">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <span class="vip-badge">Live monthly</span>
@@ -1700,35 +1700,35 @@
           <p><strong>First Sunday of every month</strong>, at rotating times — <strong>12 PM / 3 PM / 6 PM ET</strong> — so there's coverage for every time zone. Live with Vince, questions in the room, replays posted after.</p>
         </div>
       </div>
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="discord">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>Private VIP Discord + Ask Buddy</h3>
           <p>A 24/7 private community of VIP members — and you can ask Buddy anytime.</p>
         </div>
       </div>
-      <div class="vip-row dm-highlight" data-vip-page-link>
+      <div class="vip-row dm-highlight" data-vip-page-link data-vip-perk="diamond">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>💎 Diamond Momentum Trading System</h3>
           <p>Exclusive to VIP Club members - plus complimentary access to the Fusion and Levels indicators. A free TradingView account is enough to run them.</p>
         </div>
       </div>
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="replays">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>Webinar Replays &amp; Videos</h3>
           <p>The full archive of past webinars and videos, there whenever you want to go back through the work.</p>
         </div>
       </div>
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="perks">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>VIP Perks</h3>
           <p>Members save 20% on the Slice Weekend Chart Club annual plan with the coupon <strong>VIP20YR</strong></p>
         </div>
       </div>
-      <div class="vip-row" data-vip-page-link>
+      <div class="vip-row" data-vip-page-link data-vip-perk="contest">
         <span class="dia" aria-hidden="true"></span>
         <div>
           <h3>Quarterly VIP Contest</h3>
@@ -1742,7 +1742,7 @@
       <p class="vip-only">Available to X subscribers only.</p>
       <div class="vip-actions">
         <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Purchase VIP membership</a>
-        <a class="btn btn-gold-ghost" href="#vip-page" data-vip-page-link>Exclusive benefits →</a>
+        <a class="btn btn-gold-ghost" href="#vip-page" data-vip-page-link data-vip-perk="benefits">Exclusive benefits →</a>
       </div>
     </div>
   </section>
@@ -2415,8 +2415,13 @@
   var mainWrap = document.querySelector("main.wrap");
   var heroEl = document.getElementById("hero");
   var tickerEl = document.querySelector(".ticker");
+  var vipPageTracked = false;
   function showVipPage(){
     if (!vipPage) return;
+    if (!vipPageTracked) {
+      vipPageTracked = true;
+      new Image().src = "https://vol888flow.com/internal/pixel?site=vol888-vip";
+    }
     vipPage.hidden = false;
     if (feedbackPage) feedbackPage.hidden = true;
     if (mainWrap) mainWrap.hidden = true;
@@ -2458,6 +2463,10 @@
   document.querySelectorAll("[data-vip-page-link]").forEach(function(a){
     a.addEventListener("click", function(e){
       e.preventDefault();
+      var perk = a.getAttribute("data-vip-perk");
+      if (perk) {
+        new Image().src = "https://vol888flow.com/internal/pixel?site=vip-" + perk;
+      }
       history.pushState(null, "", "#vip-page");
       showVipPage();
     });
