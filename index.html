@@ -317,10 +317,6 @@
   .vip-row h3{font-family:var(--font-d);font-weight:700;font-size:1.12rem;margin:0 0 .25rem;color:#fff8dc}
   .vip-row p{color:#ddd0a3;margin:0;font-size:.98rem;line-height:1.6}
   .vip-row p strong{color:#fff}
-  .vip-row.dm-highlight .dia{
-    background:linear-gradient(135deg,#a8ddff,#6ec6ff);
-    box-shadow:0 0 12px rgba(110,198,255,.9);
-  }
   .vip-row.dm-highlight h3{color:#6ec6ff}
   .vip-badge{
     display:inline-flex;font-family:var(--font-m);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
@@ -835,9 +831,11 @@
   .setup-meta .srow .v em{font-style:normal;color:var(--ink-3);font-weight:600}
 
   /* ---------- SCOREBOARD ARCHIVE ---------- */
-  /* Finished setups live here, newest first. Each .archive-row carries the
-     setup name, posted date, entry, targets with hit dates, stop, outcome
-     and resolved date. */
+  /* Finished setups live here, newest first. Each .archive-row is a
+     collapsible <details>: collapsed it shows one summary line (setup name,
+     outcome label, gain booked); expanded it lists entry, target hit dates,
+     stop and resolved date, one per line. New finished setups reuse the same
+     .archive-row markup. */
   .archive{
     max-width:860px;margin:1.4rem auto 0;border-radius:22px;
     padding:clamp(1.2rem,3.6vw,1.8rem);
@@ -861,19 +859,32 @@
     border:1px dashed rgba(183,148,255,.28);border-radius:12px;
     background:rgba(0,0,0,.22);padding:.95rem 1.1rem;text-align:center;
   }
-  .archive-row{
-    border-top:1px solid rgba(255,255,255,.08);padding:1rem .1rem;
-    display:flex;flex-direction:column;gap:.3rem;
+  .archive-row{border-top:1px solid rgba(255,255,255,.08)}
+  .archive-row:first-child{border-top:none}
+  .archive-row summary{
+    list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:.45rem .9rem;
+    align-items:baseline;padding:1rem .1rem;border-radius:8px;
+    transition:background .2s ease;
   }
-  .archive-row:first-child{border-top:none;padding-top:.2rem}
-  .archive-row .ar-top{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:baseline;justify-content:space-between}
+  .archive-row:first-child summary{padding-top:.55rem}
+  .archive-row summary::-webkit-details-marker{display:none}
+  .archive-row summary:hover{background:rgba(255,255,255,.03)}
+  .archive-row summary:focus-visible{outline:2px solid var(--purple-hi);outline-offset:2px}
   .archive-row .ar-name{font-family:var(--font-d);font-weight:700;font-size:1.02rem}
+  .archive-row .ar-gain{font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:var(--green)}
+  .archive-row .ar-side{margin-left:auto;display:inline-flex;align-items:center;gap:.6rem}
   .archive-row .ar-outcome{
-    font-family:var(--font-m);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    font-family:var(--font-m);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
     color:var(--purple-soft);
   }
-  .archive-row .ar-meta{font-family:var(--font-m);font-size:.85rem;color:var(--ink-2);line-height:1.7}
-  .archive-row .ar-meta b{color:#fff;font-weight:600}
+  .archive-row .ar-chev{
+    color:var(--purple-soft);font-size:.8rem;line-height:1;display:inline-block;
+    transition:transform .25s ease;
+  }
+  .archive-row[open ] .ar-chev{transform:rotate(180deg)}
+  .archive-row .ar-details{padding:0 .1rem 1.05rem}
+  .archive-row .ar-line{font-family:var(--font-m);font-size:.85rem;color:var(--ink-2);line-height:1.9;margin:0}
+  .archive-row .ar-line b{color:#fff;font-weight:600}
 
   /* ---------- ABOUT VINCE ---------- */
   /* Pure black panel between the scoreboard and the subscription pitch:
@@ -1481,16 +1492,24 @@
     <div class="archive reveal d2" aria-labelledby="archive-h">
       <h3 id="archive-h">The archive</h3>
       <p class="archive-sub">Every setup that finishes moves here - targets hit or stopped out. The record stays.</p>
-      <!-- Finished setups are appended here as .archive-row entries, newest first:
-           setup name, posted date, entry, targets with hit dates, stop, outcome, resolved date. -->
+      <!-- Finished setups are appended here as .archive-row entries, newest first.
+           Each entry is collapsible: the <summary> line carries the setup name,
+           the gain booked and the outcome label; the details (entry, target hit
+           dates, stop, closed date) go one per line inside .ar-details. -->
       <div class="archive-list">
-        <div class="archive-row">
-          <div class="ar-top">
-            <span class="ar-name">TSLA — ABC continuation (4-hour)</span>
-            <span class="ar-outcome">Closed</span>
+        <details class="archive-row">
+          <summary>
+            <span><span class="ar-name">TSLA — ABC continuation (4-hour)</span> · <span class="ar-gain">+5.25%</span></span>
+            <span class="ar-side"><span class="ar-outcome">Closed</span><span class="ar-chev" aria-hidden="true">▾</span></span>
+          </summary>
+          <div class="ar-details">
+            <p class="ar-line">Entry <b>399.63</b></p>
+            <p class="ar-line">Target 1 hit <b>Nov 30, 2026</b></p>
+            <p class="ar-line">Target 2 hit <b>Dec 1, 2026</b></p>
+            <p class="ar-line">Stop <b>391.06</b> — trailed up as targets hit</p>
+            <p class="ar-line">Closed <b>Dec 7, 2026</b></p>
           </div>
-          <div class="ar-meta">Entry <b>399.63</b> · Target 1 hit <b>Nov 30, 2026</b> · Target 2 hit <b>Dec 1, 2026</b> · Stop <b>391.06</b> — trailed up as targets hit · Closed <b>Dec 7, 2026</b></div>
-        </div>
+        </details>
       </div>
     </div>
 
@@ -2402,6 +2421,15 @@
         if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
       });
     }, { threshold: 0.08, rootMargin: "0px 0px 12% 0px" });
+    /* Containers holding a disclosure control (a <summary>: the
+       archive's expand row, the About panel, the offer/FAQ accordions)
+       are revealed immediately, not on scroll — a tappable control must
+       never sit inside an opacity-0 container waiting for a reveal,
+       least of all on a phone, where there is no hover to find it.
+       Pure display containers keep the scroll-triggered fade. */
+    revealEls.forEach(function(el){
+      if (el.querySelector("summary")) el.classList.add("in");
+    });
     revealEls.forEach(function(el){ ro.observe(el); });
     /* Fallback: anything still hidden after 1.4s (slow scroll, capture tools,
        odd webviews) is revealed outright — content first, effect second. */
@@ -2844,8 +2872,10 @@
   }
 
   /* ---- Scroll / view effects: Slice count-up, testimonial cascade,
-     VIP gold shimmer start. IntersectionObserver-driven, skipped under
-     reduced motion. (The hero logo pulse/flicker is pure CSS now.) ---- */
+     VIP gold shimmer start. IntersectionObserver-driven; the count-up
+     and the cascade are skipped under reduced motion, the shimmer is
+     not (see its note below). (The hero logo pulse/flicker is pure
+     CSS now.) ---- */
 
   /* Slice receipts count-up: the ticker percentages tick from 0 to their
      final values the first time the Slice section scrolls into view.
@@ -3010,8 +3040,13 @@
      starts the panel's self-running 62-second CSS cycle (see
      @keyframes vipShimmer): the entry sweep plays immediately, then
      the sweep re-runs every ~62 seconds on its own — no interval, no
-     class re-toggling, nothing left that can silently stop. */
-  if (!reduced && "IntersectionObserver" in window) {
+     class re-toggling, nothing left that can silently stop.
+     Deliberately NOT gated on `reduced`: like the hero logo flicker
+     and the JS-driven ticker, this is an effect the owner explicitly
+     wants running on his own reduced-motion phone — gating it on
+     `!reduced` was exactly why the shimmer played on desktop but
+     never on mobile. */
+  if ("IntersectionObserver" in window) {
     var vipPanels = document.querySelectorAll(".vip");
     var vo = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
