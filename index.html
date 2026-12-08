@@ -1893,10 +1893,10 @@
         <p class="contest-msg" id="contestMsg" role="status" aria-live="polite" hidden></p>
 
         <div class="contest-board-toggle">
-          <button class="btn btn-ghost" id="contestBoardToggle" type="button" aria-expanded="false" aria-controls="contestBoard">View Leaderboard</button>
+          <button class="btn btn-ghost" id="contestBoardToggle" type="button" aria-expanded="true" aria-controls="contestBoard">Hide Leaderboard</button>
         </div>
 
-        <div class="contest-board" id="contestBoard" hidden>
+        <div class="contest-board" id="contestBoard">
           <div class="contest-board-head">
             <h3>Leaderboard</h3>
             <p class="contest-price" id="contestPrice" hidden>TSLA now <b id="contestPriceVal"></b></p>
@@ -3097,15 +3097,16 @@
   var rowsEl = document.getElementById("contestRows");
   var boardToggle = document.getElementById("contestBoardToggle");
 
-  /* The leaderboard stays hidden until the visitor opens it with the
-     "View Leaderboard" button; clicking again closes it. State loads
-     render into the board either way, but never force it open. */
-  var boardOpen = false;
+  /* The leaderboard opens by default; the "Hide Leaderboard" button
+     collapses it and clicking again re-opens it. State loads render
+     into the board either way, but never force it open or closed. */
+  var boardOpen = true;
   if (boardToggle) {
     boardToggle.addEventListener("click", function(){
       boardOpen = !boardOpen;
       board.hidden = !boardOpen;
       boardToggle.setAttribute("aria-expanded", boardOpen ? "true" : "false");
+      boardToggle.textContent = boardOpen ? "Hide Leaderboard" : "View Leaderboard";
     });
   }
 
