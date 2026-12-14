@@ -3750,5 +3750,142 @@
 </script>
 <!-- Flow Board traffic counter (carried over from the old Carrd page) -->
 <img src="https://vol888flow.com/internal/pixel?site=vol888" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none" />
+<!-- Quiet aggregate engagement tracking: visible time, scroll depth, X subscribe clicks -->
+<script>
+(function () {
+  "use strict";
+  try {
+    var ENDPOINT = "https://vol888flow.com/internal/engagement";
+
+    function randomId() {
+      try {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return Array.prototype.map.call(bytes, function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      } catch (err) {
+        return (Date.now().toString(36) + Math.random().toString(36).slice(2) +
+                Math.random().toString(36).slice(2)).slice(0, 32);
+      }
+    }
+
+    var sessionId = randomId();
+    var visitorId = sessionId;
+    try {
+      visitorId = window.localStorage.getItem("vol888_visitor_id") || "";
+      if (!/^[A-Za-z0-9_-]{16,64}$/.test(visitorId)) {
+        visitorId = randomId();
+        window.localStorage.setItem("vol888_visitor_id", visitorId);
+      }
+    } catch (err) {
+      visitorId = sessionId;
+    }
+
+    var visibleMs = 0;
+    var visibleSince = document.visibilityState === "hidden" ? 0 : Date.now();
+    var maxScrollPct = 0;
+    var subscribeClicked = false;
+    var scrollQueued = false;
+
+    function engagedSeconds() {
+      var total = visibleMs + (visibleSince ? Date.now() - visibleSince : 0);
+      return Math.max(0, Math.min(3600, Math.round(total / 1000)));
+    }
+
+    function measureScroll() {
+      scrollQueued = false;
+      var doc = document.documentElement;
+      var body = document.body;
+      var height = Math.max(
+        doc ? doc.scrollHeight : 0, doc ? doc.offsetHeight : 0,
+        body ? body.scrollHeight : 0, body ? body.offsetHeight : 0);
+      if (!height) return;
+      var seen = (window.pageYOffset || (doc && doc.scrollTop) || 0) +
+                 (window.innerHeight || (doc && doc.clientHeight) || 0);
+      var pct = Math.max(0, Math.min(100, Math.round((seen / height) * 100)));
+      if (pct > maxScrollPct) maxScrollPct = pct;
+    }
+
+    function queueScroll() {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      if (window.requestAnimationFrame) window.requestAnimationFrame(measureScroll);
+      else window.setTimeout(measureScroll, 100);
+    }
+
+    function send() {
+      try {
+        measureScroll();
+        var body = JSON.stringify({
+          visitor: visitorId,
+          session: sessionId,
+          engaged_seconds: engagedSeconds(),
+          max_scroll_pct: maxScrollPct,
+          subscribe_clicked: subscribeClicked
+        });
+        if (navigator.sendBeacon &&
+            navigator.sendBeacon(ENDPOINT, new Blob([body], {type: "text/plain"}))) {
+          return;
+        }
+        if (window.fetch) {
+          window.fetch(ENDPOINT, {
+            method: "POST",
+            headers: {"Content-Type": "text/plain"},
+            body: body,
+            keepalive: true,
+            credentials: "omit"
+          }).catch(function () {});
+        }
+      } catch (err) {}
+    }
+
+    function isSubscribeLink(a) {
+      if (!a || !a.href) return false;
+      var url;
+      try { url = new URL(a.href, window.location.href); } catch (err) { return false; }
+      var host = url.hostname.toLowerCase();
+      var path = url.pathname.replace(/\/+$/, "").toLowerCase();
+      if ((host !== "x.com" && host !== "www.x.com") || path !== "/vol888") return false;
+
+      var label = ((a.textContent || "") + " " + (a.getAttribute("aria-label") || "") +
+                   " " + (a.getAttribute("title") || "")).replace(/\s+/g, " ");
+      if (/subscribe|subscription/i.test(label)) return true;
+      if (a.classList && a.classList.contains("faq-link-x")) return true;
+      // The FAQ sentence is "Subscribe to @Vol888 on X"; only the handle is linked.
+      return !!(a.classList && a.classList.contains("faq-inline-link") &&
+                a.parentElement && /subscribe/i.test(a.parentElement.textContent || ""));
+    }
+
+    document.addEventListener("click", function (event) {
+      var el = event.target;
+      var a = el && el.closest ? el.closest("a") : null;
+      if (isSubscribeLink(a)) {
+        subscribeClicked = true;
+        send();
+      }
+    }, true);
+
+    window.addEventListener("scroll", queueScroll, {passive: true});
+    window.addEventListener("resize", queueScroll, {passive: true});
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") {
+        if (visibleSince) visibleMs += Date.now() - visibleSince;
+        visibleSince = 0;
+        send();
+      } else if (!visibleSince) {
+        visibleSince = Date.now();
+      }
+    });
+    window.addEventListener("pagehide", send);
+
+    measureScroll();
+    window.setTimeout(send, 5000);
+    window.setInterval(function () {
+      if (document.visibilityState !== "hidden") send();
+    }, 30000);
+  } catch (err) {}
+})();
+</script>
 </body>
 </html>
