@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VIP Suspenders Contest - Vol888</title>
+<meta name="robots" content="noindex" />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#0b0616;color:#f4efff}
+  main{max-width:640px;margin:0 auto;padding:2rem 1.25rem 3rem}
+  .kicker{color:#e8c96a;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;text-align:center;margin:0 0 .5rem}
+  h1{text-align:center;margin:0 0 1rem;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15}
+  h1 em{font-style:normal;color:#b794ff}
+  img.prize{display:block;width:100%;border-radius:18px;border:1px solid rgba(183,148,255,.42)}
+  .lead{text-align:center;line-height:1.6;color:#ddd2f7;margin:1.2rem 0}
+  .card{background:rgba(104,38,190,.14);border:1px solid rgba(183,148,255,.42);border-radius:18px;padding:1.4rem}
+  label{display:block;font-size:.9rem;color:#e8dcff;margin:0 0 .35rem}
+  input{width:100%;padding:.85rem 1rem;margin:0 0 1rem;border-radius:12px;border:1px solid rgba(183,148,255,.5);background:#140a28;color:#fff;font-size:1.05rem}
+  button{width:100%;padding:1rem;border:0;border-radius:12px;background:linear-gradient(180deg,#f0d47a,#c9a13c);color:#241a02;font-size:1.05rem;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.55;cursor:default}
+  .msg{text-align:center;line-height:1.55;margin:1rem 0 0;min-height:1.5em}
+  .msg.err{color:#ffb3b3}.msg.ok{color:#9be8b0}
+  .fine{text-align:center;color:#a99bc9;font-size:.85rem;line-height:1.6;margin-top:1.2rem}
+  a{color:#e8c96a}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">The VIP Club</p>
+  <h1>The Purple <em>V</em> Suspenders</h1>
+  <img class="prize" src="/vip-suspenders-prize.webp" alt="Custom purple V suspenders in a black gift box" />
+  <p class="lead">Call Tesla's closing price on <strong>Wednesday, March 31, 2027</strong> - the last trading day of Q1.  Closest VIP wins the suspenders, shipped worldwide.  Seriously.</p>
+  <div class="card">
+    <p class="msg" id="stateMsg">Checking the contest&hellip;</p>
+    <form id="entryForm" hidden>
+      <label for="code">Contest code (from VIP Discord)</label>
+      <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required />
+      <label for="name">Your exact Discord display name</label>
+      <input id="name" type="text" autocomplete="off" spellcheck="false" required />
+      <label for="price">Your call for the March 31 close ($)</label>
+      <input id="price" type="text" inputmode="decimal" placeholder="412.50" autocomplete="off" required />
+      <button type="submit" id="submitBtn">Lock in my entry</button>
+    </form>
+    <p class="msg" id="msg" role="alert"></p>
+  </div>
+  <p class="fine">VIP Club members only.  Entries run January 1-15, 2027.  One entry each, and it's locked once it's in - no changes.  <a href="/">Back to vol888.com</a></p>
+</main>
+<script>
+(function(){
+  var API = "https://vol888flow.com/vip-contest";
+  var stateMsg = document.getElementById("stateMsg");
+  var form = document.getElementById("entryForm");
+  var msg = document.getElementById("msg");
+  var btn = document.getElementById("submitBtn");
+  fetch(API + "/state").then(function(r){ return r.json(); }).then(function(d){
+    if (d.state === "open") { stateMsg.textContent = "Entries are open until January 15."; form.hidden = false; }
+    else if (d.state === "before") { stateMsg.textContent = "Entries open January 1, 2027. The contest code will be posted in VIP Discord."; }
+    else { stateMsg.textContent = "Entries are closed. Winner decided March 31, 2027."; }
+  }).catch(function(){ stateMsg.textContent = "Couldn't reach the contest - please try again in a minute."; });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending…";
+    fetch(API + "/enter", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        code: document.getElementById("code").value,
+        name: document.getElementById("name").value,
+        price: document.getElementById("price").value
+      })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d.ok) {
+        form.hidden = true; stateMsg.textContent = "";
+        msg.className = "msg ok";
+        msg.textContent = "You're in, " + d.name + " - $" + Number(d.price).toFixed(2) + " locked. Good luck.";
+      } else {
+        msg.className = "msg err";
+        msg.textContent = d.error || "Something went wrong - please try again.";
+        btn.disabled = false;
+      }
+    }).catch(function(){
+      msg.className = "msg err";
+      msg.textContent = "Couldn't reach the contest - please try again in a minute.";
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
