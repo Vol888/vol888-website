@@ -806,6 +806,11 @@
   .tick-up{color:var(--green)}
   .tick-dot{width:6px;height:6px;border-radius:50%;background:var(--purple-hi);box-shadow:0 0 8px var(--purple-hi);flex:none}
   .tick-live-quote{color:#4db8ff;text-shadow:0 0 6px rgba(77,184,255,.55), 0 0 14px rgba(77,184,255,.28)}
+  /* Roadmap target values on the tape: the label stays readable, the value
+     is blurred out, and "Subscribe today" rides beside it. The blurred
+     digits are placeholders only — the real levels never appear in source. */
+  .tick-blur{filter:blur(6px);-webkit-filter:blur(6px);user-select:none;padding:0 .12em}
+  .tick-sub{color:var(--purple-soft);font-weight:700;letter-spacing:.02em}
 
   /* ---------- LAYOUT ---------- */
   .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
@@ -1572,14 +1577,18 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Wed Dec 16 close <b>363.56</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b>381.11</b></span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
+    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
+    <span class="tick-item"><span class="tick-dot"></span>Downside Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>408.57</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Last trade <b class="tick-up">+5.25%</b> profit booked Dec 7</span>
     <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX: $99/yr</span></span>
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Wed Dec 16 close <b>363.56</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b>381.11</b></span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
+    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
+    <span class="tick-item"><span class="tick-dot"></span>Downside Target <b class="tick-blur">000.00</b> <span class="tick-sub">Subscribe today</span></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>408.57</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Last trade <b class="tick-up">+5.25%</b> profit booked Dec 7</span>
     <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
