@@ -821,6 +821,7 @@
   .tick-up{color:var(--green)}
   .tick-dot{width:6px;height:6px;border-radius:50%;background:var(--purple-hi);box-shadow:0 0 8px var(--purple-hi);flex:none}
   .tick-live-quote{color:#4db8ff;text-shadow:0 0 6px rgba(77,184,255,.55), 0 0 14px rgba(77,184,255,.28)}
+  .tick-blur{filter:blur(5px);user-select:none}
 
   /* ---------- LAYOUT ---------- */
   .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
@@ -1596,14 +1597,18 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b>381.11</b></span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Downside Target <b class="tick-blur">000.00</b> Subscribe today</span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>408.57</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Last trade <b class="tick-up">+5.25%</b> profit booked Dec 7</span>
     <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX: $99/yr</span></span>
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b>381.11</b></span>
+    <span class="tick-item"><span class="tick-dot"></span>Weekly Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Downside Target <b class="tick-blur">000.00</b> Subscribe today</span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>408.57</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Last trade <b class="tick-up">+5.25%</b> profit booked Dec 7</span>
     <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
@@ -1698,7 +1703,7 @@
       <article class="tile reveal">
         <div class="dia" aria-hidden="true"></div>
         <h3>Weekly Roadmap</h3>
-        <p>Key Pivot. Upside Target. Downside Target. Key Resistance. Key Support. One level runs free on the ticker above — the other four are in the subscribers feed every Friday.</p>
+        <p>Key Pivot. Upside Target. Downside Target. Key Resistance. Key Support. The targets scroll blurred on the ticker above — the levels are in the subscribers feed every Friday.</p>
       </article>
       <article class="tile tile-signal reveal d1">
         <span class="signal-new">NEW</span>
