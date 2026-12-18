@@ -72,7 +72,7 @@
   /* ---------- HERO ---------- */
   .hero{
     position:relative;overflow:hidden;isolation:isolate;
-    padding:clamp(3.2rem,9vw,6.5rem) 1.25rem clamp(2.6rem,7vw,4.5rem);
+    padding:clamp(1.5rem,3.5vw,2.4rem) 1.25rem clamp(1.3rem,3vw,2rem);
     text-align:center;
     background:
       radial-gradient(1100px 520px at 50% -12%, rgba(104,38,190,.38), transparent 62%),
@@ -92,7 +92,7 @@
     background:radial-gradient(circle, rgba(155,92,255,.30) 0%, rgba(104,38,190,.14) 42%, transparent 68%);
     filter:blur(10px);will-change:transform;
   }
-  .v-wrap{position:relative;width:184px;height:184px;margin:0 auto 1.4rem}
+  .v-wrap{position:relative;width:126px;height:126px;margin:0 auto .75rem}
   .v-halo{
     position:absolute;inset:-30px;border-radius:50%;
     background:radial-gradient(circle, rgba(155,92,255,.45) 0%, rgba(104,38,190,.16) 55%, transparent 72%);
@@ -107,21 +107,21 @@
     filter:drop-shadow(0 0 20px rgba(155,92,255,.55)) drop-shadow(0 0 58px rgba(104,38,190,.5));
   }
   .hero-eyebrow{
-    font-family:var(--font-m);font-size:.78rem;letter-spacing:.32em;
-    color:var(--purple-soft);margin:0 0 .9rem;
+    font-family:var(--font-b);font-size:.78rem;letter-spacing:.32em;
+    color:var(--purple-soft);margin:0 0 .55rem;
   }
   .hero-identity{
-    color:var(--ink-2);max-width:58ch;margin:0 auto 1.1rem;
+    color:var(--ink-2);max-width:58ch;margin:0 auto .65rem;
     font-size:clamp(1rem,2.7vw,1.16rem);line-height:1.55;
   }
   .hero-identity strong{color:var(--ink);font-weight:700}
   .hero-lead{
-    color:var(--ink);max-width:60ch;margin:0 auto 1.15rem;
+    color:var(--ink);max-width:60ch;margin:0 auto .65rem;
     font-family:var(--font-d);font-weight:600;
     font-size:clamp(1.08rem,3vw,1.32rem);line-height:1.5;letter-spacing:.005em;
   }
   .hero-methods{
-    color:var(--ink-2);max-width:58ch;margin:0 auto 1.15rem;
+    color:var(--ink-2);max-width:58ch;margin:0 auto .65rem;
     font-size:clamp(.95rem,2.5vw,1.05rem);line-height:1.6;
   }
 
@@ -137,9 +137,9 @@
   .jumpbar-brand img{width:30px;height:30px;object-fit:contain;display:block;
     filter:drop-shadow(0 0 8px rgba(155,92,255,.7))}
   .jumpbar-brand span{font-family:var(--font-d);font-weight:800;font-size:.95rem;letter-spacing:.02em;color:#fff}
-  .jumpbar nav{display:flex;gap:.25rem;flex-wrap:wrap;justify-content:flex-end}
+  .jumpbar nav{display:flex;gap:.25rem;flex-wrap:nowrap;justify-content:flex-end}
   .jumpbar nav a{
-    font-family:var(--font-m);font-size:.8rem;font-weight:600;letter-spacing:.06em;
+    font-family:var(--font-b);font-size:.8rem;font-weight:600;letter-spacing:.06em;
     color:var(--ink-2);text-decoration:none;padding:.45rem .8rem;border-radius:999px;
     transition:color .2s ease, background .2s ease;
   }
@@ -160,7 +160,7 @@
     color:#dfe6f2;line-height:1;padding-top:.1em;
   }
   .tf-badge{
-    font-family:var(--font-m);font-size:.64rem;font-weight:600;letter-spacing:.22em;
+    font-family:var(--font-b);font-size:.64rem;font-weight:600;letter-spacing:.22em;
     text-transform:uppercase;color:var(--purple-soft);white-space:nowrap;line-height:1;
     border:1px solid rgba(183,148,255,.45);border-radius:999px;padding:.34rem .62rem .3rem;
     background:rgba(104,38,190,.14);
@@ -173,9 +173,11 @@
     .jumpbar-left{gap:0}
   }
   @media (max-width:560px){
-    .jumpbar{padding:.4rem .8rem;gap:.5rem}
+    .jumpbar{padding:.35rem .7rem;gap:.4rem;flex-wrap:nowrap}
     .jumpbar-brand span{display:none}
-    .jumpbar nav a{padding:.45rem .55rem;font-size:.76rem}
+    .jumpbar-brand img{width:26px;height:26px}
+    .jumpbar nav{flex-wrap:nowrap;min-width:0}
+    .jumpbar nav a{padding:.4rem .42rem;font-size:.72rem;letter-spacing:.02em;white-space:nowrap}
   }
 
   /* ---------- VALUE BLOCK ---------- */
@@ -213,7 +215,9 @@
     max-width:720px;margin:1.8rem auto 0;text-align:center;
     font-family:var(--font-d);font-weight:700;font-size:clamp(1.05rem,3vw,1.25rem);color:var(--ink);
   }
-  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:2.2rem}
+  .tile{grid-column:span 2}
+  .tile:nth-child(n+4){grid-column:span 3}
   .tile{
     background:var(--panel);border:1px solid var(--panel-brd);border-radius:var(--radius);
     padding:1.6rem 1.3rem 1.4rem;text-align:center;
@@ -234,18 +238,12 @@
      one system — same family as the 🎯 watermark behind the final CTA.
      Decorative only; tile text always sits above them. */
   .tile{position:relative;overflow:hidden}
-  .tile-art{
-    position:absolute;right:-34px;bottom:-34px;width:190px;height:190px;z-index:0;
-    opacity:.12;pointer-events:none;user-select:none;
-  }
-  .tile > *:not(.tile-art){position:relative;z-index:1}
   /* Vince's 8% TSLA Move Signal tile: the same feature tile, picked out
      with the neon green outline, purple NEW badge and target rings from
      the introduction card it opens. */
   .tile.tile-signal{border-color:rgba(0,217,165,.8)}
   .tile.tile-signal:hover{border-color:#00e6b0;
     box-shadow:0 18px 42px rgba(0,0,0,.5), 0 0 38px rgba(0,217,165,.28)}
-  .tile.tile-signal .tile-art{opacity:.6}
   .tile.tile-signal .signal-new{
     position:absolute;top:1rem;left:1rem;z-index:2;
     font-family:var(--font-d);font-weight:800;font-size:.78rem;letter-spacing:.1em;
@@ -375,7 +373,7 @@
   .vip-row.dm-highlight h3{color:#6ec6ff}
   .vip-row .dm-lead{color:#6ec6ff;font-weight:700;margin:0 0 .2rem}
   .vip-badge{
-    display:inline-flex;font-family:var(--font-m);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    display:inline-flex;font-family:var(--font-b);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
     color:#1c1505;background:linear-gradient(135deg,var(--gold-bright),var(--gold-hi));
     border-radius:999px;padding:.32rem .7rem;margin-bottom:.55rem;
   }
@@ -449,12 +447,12 @@
   }
   .slice-vip-note::before{content:"◆";color:var(--gold-hi);font-size:.8rem}
   .slice-ticker{
-    border:1px solid rgba(140,220,205,.3);border-radius:14px;
+    border:1px solid rgba(127,184,173,.26);border-radius:14px;
     background:rgba(0,0,0,.28);overflow:hidden;position:relative;margin:0 0 1.6rem;
   }
   .slice-ticker-label{
     font-family:var(--font-m);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:#8ce3cf;padding:.65rem 1rem .1rem;
+    color:#8fbdb2;padding:.65rem 1rem .1rem;
   }
   .slice-ticker-track{
     display:flex;width:max-content;will-change:transform;
@@ -522,7 +520,7 @@
   .feedback-page .quotes-grid{margin-top:clamp(2rem,6vw,3.5rem)}
   .feedback-more{max-width:1000px;margin:1.8rem auto 0;text-align:center}
   /* "Read all member feedback" button: always glowing — a soft purple
-     halo at rest that swaps to a bright yellow (#ffe600) halo on hover,
+     halo at rest that brightens to a stronger purple halo on hover,
      with the glow cross-fading smoothly between the two. */
   .feedback-more .btn-feedback{
     border-color:rgba(183,148,255,.65);
@@ -531,8 +529,8 @@
   }
   .feedback-more .btn-feedback:hover,
   .feedback-more .btn-feedback:focus-visible{
-    border-color:#ffe600;
-    box-shadow:0 0 16px rgba(255,230,0,.7), 0 0 42px rgba(255,230,0,.5), 0 0 84px rgba(255,230,0,.3);
+    border-color:rgba(183,148,255,.9);
+    box-shadow:0 0 16px rgba(155,92,255,.75), 0 0 42px rgba(104,38,190,.6), 0 0 84px rgba(104,38,190,.35);
   }
 
   /* ---------- SLICE SECTION ---------- */
@@ -540,13 +538,13 @@
     margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
     padding:clamp(2rem,5.5vw,3.2rem) clamp(1.4rem,4.5vw,2.8rem);
     background:
-      radial-gradient(700px 340px at 12% -10%, rgba(64,196,178,.20), transparent 60%),
+      radial-gradient(700px 340px at 12% -10%, rgba(96,158,146,.13), transparent 60%),
       radial-gradient(700px 340px at 88% -10%, rgba(150,110,255,.18), transparent 60%),
       linear-gradient(165deg, #10182e 0%, #0a0f22 55%, #070a18 100%);
-    border:1px solid rgba(140,220,205,.32);
+    border:1px solid rgba(127,184,173,.26);
     box-shadow:0 30px 70px rgba(0,0,0,.55);
   }
-  .slice-inner{max-width:860px;margin:0 auto}
+  .slice-inner{max-width:1040px;margin:0 auto}
   .slice-head{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap;margin-bottom:1.3rem}
   .slice-logo{
     width:92px;height:92px;border-radius:22px;flex:none;display:block;
@@ -558,13 +556,15 @@
     font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;margin:0;color:#fff;
   }
   .slice-price{
-    font-family:var(--font-m);font-weight:600;font-size:1rem;color:#8ce3cf;
-    margin:.35rem 0 0;letter-spacing:.04em;
+    display:inline-block;font-family:var(--font-m);font-weight:600;font-size:.85rem;color:#8fbdb2;
+    margin:.45rem 0 0;letter-spacing:.04em;
+    border:1px solid rgba(127,184,173,.4);border-radius:999px;padding:.3rem .7rem;
+    background:rgba(96,158,146,.12);
   }
-  .slice-desc{color:var(--ink-2);margin:0 0 1.3rem;font-size:1.03rem;line-height:1.65;max-width:64ch}
+  .slice-desc{color:var(--ink-2);margin:0 0 1.3rem;font-size:1.03rem;line-height:1.65}
   .slice-receipt{
     display:flex;gap:.7rem;align-items:baseline;flex-wrap:wrap;
-    background:rgba(64,196,178,.09);border:1px solid rgba(140,220,205,.35);
+    background:rgba(96,158,146,.08);border:1px solid rgba(127,184,173,.3);
     border-radius:14px;padding:.95rem 1.15rem;margin:0 0 1.6rem;
     font-size:.99rem;color:var(--ink);
   }
@@ -591,14 +591,9 @@
   }
   .acc-item summary .tag{
     font-family:var(--font-m);font-size:.72rem;font-weight:700;letter-spacing:.1em;
-    color:#3b0a63;border:1px solid #d64f89;border-radius:999px;
-    padding:.3rem .7rem;background:#d64f89;text-transform:uppercase;flex:none;
-    box-shadow:0 0 0 rgba(255,46,147,0);
-    transition:background .25s ease, border-color .25s ease, box-shadow .3s ease;
-    /* IBM Plex Mono tops out at 600, so 700 alone renders thin — a whisper of
-       same-color stroke/shadow thickens the lettering one tasteful step. */
-    -webkit-text-stroke:.35px #3b0a63;
-    text-shadow:0 0 .5px #3b0a63;
+    color:var(--purple-soft);border:1px solid rgba(183,148,255,.4);border-radius:999px;
+    padding:.3rem .7rem;background:rgba(104,38,190,.16);text-transform:uppercase;flex:none;
+    transition:background .25s ease, border-color .25s ease, box-shadow .3s ease, color .25s ease;
   }
   /* Pills only: on hover they glow up to the full hot pink with a soft
      pink bloom, like the site's other glowing buttons. The chevron and
@@ -607,8 +602,8 @@
   .acc-item summary .tag:hover,
   .acc-item summary:hover .tag,
   .acc-item summary:focus-visible .tag{
-    background:#FF2E93;border-color:#FF2E93;
-    box-shadow:0 0 16px rgba(255,46,147,.65), 0 0 38px rgba(255,46,147,.38), 0 8px 24px rgba(255,46,147,.35);
+    background:var(--purple);border-color:rgba(183,148,255,.6);color:#fff;
+    box-shadow:0 0 16px rgba(104,38,190,.5), 0 8px 24px rgba(104,38,190,.35);
   }
   /* Phones: the Live Sessions pill is too wide for one line and clipped at
      the panel's right edge — stack "twice yearly" together on a second line,
@@ -623,25 +618,16 @@
   .acc-item summary.has-new h3{flex:none}
   .tag-new{
     flex:none;margin:0 auto;
-    font-family:var(--font-d);font-weight:800;font-size:1rem;letter-spacing:.14em;
-    text-transform:uppercase;color:#1a1400;background:#FFD400;
-    border:2px solid #FFD400;border-radius:999px;padding:.5rem 1.35rem;
-    box-shadow:0 0 18px rgba(255,212,0,.55), 0 0 44px rgba(255,212,0,.3);
-    animation:new-pulse 1.8s ease-in-out infinite;
-  }
-  @keyframes new-pulse{
-    0%,100%{box-shadow:0 0 14px rgba(255,212,0,.45), 0 0 34px rgba(255,212,0,.22)}
-    50%{box-shadow:0 0 26px rgba(255,212,0,.8), 0 0 60px rgba(255,212,0,.45)}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .tag-new{animation:none}
+    font-family:var(--font-m);font-weight:600;font-size:.72rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--purple-soft);background:rgba(104,38,190,.16);
+    border:1px solid rgba(183,148,255,.4);border-radius:999px;padding:.3rem .7rem;
   }
   @media (max-width:560px){
-    .tag-new{font-size:.85rem;padding:.42rem .95rem}
+    .tag-new{font-size:.72rem;padding:.3rem .7rem}
     .acc-item summary.has-new{flex-wrap:wrap;row-gap:.6rem}
     .acc-item summary.has-new h3{flex:1 1 100%}
   }
-  .acc-chev{flex:none;color:#FF2E93;font-size:1.05rem;transition:transform .3s ease;line-height:1}
+  .acc-chev{flex:none;color:var(--purple-soft);font-size:1.05rem;transition:transform .3s ease;line-height:1}
   .acc-item[open ] .acc-chev{transform:rotate(180deg)}
   .acc-body{padding:0 1.2rem 1.25rem}
   .acc-body p{color:var(--ink-2);margin:0 0 1rem;font-size:.97rem;max-width:62ch}
@@ -655,7 +641,7 @@
      TA_LESSONS data array in the script, so a future lesson is added by
      appending one data entry. */
   .ta-picker-label{
-    display:block;font-family:var(--font-m);font-size:.74rem;font-weight:600;
+    display:block;font-family:var(--font-b);font-size:.74rem;font-weight:600;
     letter-spacing:.14em;text-transform:uppercase;color:var(--purple-soft);
     margin:0 0 .5rem;
   }
@@ -747,7 +733,7 @@
   body.ta-locked{overflow:hidden}
   .hero h1{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;
-    font-size:clamp(2.6rem,8.5vw,4.9rem);line-height:1.04;margin:0 auto .55rem;max-width:14ch;
+    font-size:clamp(2.2rem,6.2vw,3.8rem);line-height:1.04;margin:0 auto .4rem;max-width:14ch;
   }
   .hero h1 .grad{
     background:linear-gradient(92deg,#fff 10%, var(--purple-soft) 55%, var(--purple-hi) 90%);
@@ -778,7 +764,7 @@
   .hero-signoff{
     font-family:var(--font-d);font-weight:600;letter-spacing:.01em;
     font-size:clamp(.88rem,2.4vw,1rem);color:var(--ink-2);
-    margin:0 0 1.9rem;
+    margin:0 0 1rem;
   }
   /* The name in the hero sign-off links to the About Vince section: at
      rest it looks exactly like the rest of the sign-off; hovering it
@@ -816,7 +802,7 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(183,148,255,.55);box-shadow:0 10px 30px rgba(104,38,190,.35)}
-  .hero-note{margin:1.15rem 0 0;color:var(--ink-3);font-size:.9rem}
+  .hero-note{margin:.8rem 0 0;color:var(--ink-3);font-size:.9rem}
   .hero-note strong{color:var(--ink-2);font-weight:700}
 
   /* ---------- TICKER ---------- */
@@ -841,18 +827,18 @@
   section{padding:clamp(3.2rem,8vw,5.5rem) 0 0}
   .sec-head{max-width:720px;margin:0 auto 2.2rem;text-align:center}
   .sec-kicker{
-    font-family:var(--font-m);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;
+    font-family:var(--font-b);font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;
     color:var(--purple-soft);margin:0 0 .7rem;
   }
   .kicker-row{display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;margin:0 0 .7rem}
   .kicker-row .sec-kicker{margin:0}
   .kicker-btn{
     display:inline-flex;align-items:center;min-height:30px;padding:.28rem .85rem;border-radius:999px;
-    font-family:var(--font-m);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-    color:#ffe600;background:#000;border:1px solid #ffe600;text-decoration:none;
+    font-family:var(--font-b);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--purple-soft);background:rgba(104,38,190,.14);border:1px solid rgba(183,148,255,.5);text-decoration:none;
     transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
   }
-  .kicker-btn:hover{transform:translateY(-1px);border-color:#ffe600;box-shadow:0 8px 22px rgba(255,230,0,.35)}
+  .kicker-btn:hover{transform:translateY(-1px);border-color:rgba(183,148,255,.8);box-shadow:0 8px 22px rgba(104,38,190,.4)}
   .sec-head h2{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
     font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0 0 .7rem;
@@ -886,13 +872,13 @@
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
   .setup-waiting{
-    max-width:860px;margin:0 auto;border-radius:22px;text-align:center;
-    padding:clamp(2.2rem,6vw,3.4rem) clamp(1.3rem,4vw,2.1rem);
+    max-width:860px;margin:0 auto;border-radius:14px;text-align:center;
+    padding:.85rem 1.2rem;
     background:linear-gradient(160deg, rgba(104,38,190,.14), rgba(255,255,255,.03) 45%, rgba(255,255,255,.015));
     border:1px dashed rgba(183,148,255,.4);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   }
-  .setup-waiting p{font-family:var(--font-d);font-weight:700;font-size:clamp(1.25rem,3.6vw,1.7rem);color:#fff;margin:0}
+  .setup-waiting p{font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:#fff;margin:0}
   .setup-top{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
   .setup-title{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
   .ticker-badge{
@@ -903,7 +889,7 @@
   .setup-name{font-family:var(--font-d);font-weight:700;font-size:1.08rem}
   .setup-name span{color:var(--ink-3);font-weight:600;font-family:var(--font-m);font-size:.85rem;margin-left:.4rem}
   .status-pill{
-    display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-m);font-size:.78rem;
+    display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-b);font-size:.78rem;
     letter-spacing:.1em;text-transform:uppercase;color:var(--amber);
     border:1px solid rgba(255,182,72,.45);border-radius:999px;padding:.42rem .85rem;background:rgba(255,182,72,.08);
   }
@@ -1026,19 +1012,19 @@
     min-height:2.75rem;border-radius:8px;
   }
   .about summary::-webkit-details-marker{display:none}
-  .about summary:focus-visible{outline:2px solid #FF2E93;outline-offset:4px}
+  .about summary:focus-visible{outline:2px solid var(--purple-hi);outline-offset:4px}
   .about h2{
     font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
-    font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0;flex:1;color:#FF2E93;
-    text-shadow:0 0 14px rgba(255,46,147,.55), 0 0 42px rgba(255,46,147,.35);
+    font-size:clamp(1.8rem,5.4vw,2.7rem);line-height:1.12;margin:0;flex:1;color:var(--purple-soft);
+    text-shadow:0 0 14px rgba(155,92,255,.4), 0 0 42px rgba(104,38,190,.28);
   }
-  .about-chev{flex:none;color:#FF2E93;font-size:1.5rem;line-height:1;transition:transform .3s ease}
+  .about-chev{flex:none;color:var(--purple-soft);font-size:1.5rem;line-height:1;transition:transform .3s ease}
   .about details[open] .about-chev{transform:rotate(180deg)}
   .about-body{padding-top:1.4rem}
   .about p{margin:0 0 1.3rem;font-size:1.05rem;line-height:1.7}
   .about .about-p1{color:#d3bfff}
-  .about .about-p2{color:#f0d98c}
-  .about .about-p3{color:#93e6c0}
+  .about .about-p2{color:#b9a5ec}
+  .about .about-p3{color:#9fb8ff}
   .about .about-p4{color:var(--ink)}
   .about .about-signoff{
     font-family:var(--font-d);font-weight:600;letter-spacing:.01em;
@@ -1075,7 +1061,7 @@
   }
   .contest-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
   .contest-field label{
-    font-family:var(--font-m);font-size:.74rem;font-weight:600;letter-spacing:.1em;
+    font-family:var(--font-b);font-size:.74rem;font-weight:600;letter-spacing:.1em;
     text-transform:uppercase;color:var(--purple-soft);
   }
   .contest-field input{
@@ -1217,7 +1203,7 @@
   }
   .faq-inline-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
   .faq-link-spacex{color:#ff2438}
-  .faq-link-slice{color:#61FFD0}
+  .faq-link-slice{color:#8fbdb2}
 
   /* ---------- OFFERS ---------- */
   .featured{
@@ -1297,7 +1283,7 @@
   footer .pay a:hover{text-decoration:underline}
   footer .disc{color:var(--ink-3);font-size:.82rem;max-width:72ch;margin:0 auto;line-height:1.65}
   footer .edu{color:var(--ink-3);font-size:.82rem;max-width:72ch;margin:0 auto .8rem;line-height:1.65}
-  footer .brandline{font-family:var(--font-m);font-size:.78rem;letter-spacing:.26em;color:var(--ink-3);margin-top:1.4rem}
+  footer .brandline{font-family:var(--font-b);font-size:.78rem;letter-spacing:.26em;color:var(--ink-3);margin-top:1.4rem}
 
   /* ---------- INTRO ---------- */
   #intro{
@@ -1429,7 +1415,7 @@
      settles softly at the end — no bounce), with opacity fading in over
      the first part of the fall. Without JS — or under reduced motion —
      they simply show. */
-  .fx .quote-card{opacity:0;transform:translateY(-70px);transition:opacity 1.4s ease-out, transform 1.8s cubic-bezier(.55,.06,.35,1)}
+  .fx .quote-card{opacity:1;transform:none;transition:none}
   .fx .quote-card.in{opacity:1;transform:none}
 
   /* VIP gold shimmer: ONE self-running 62-second CSS cycle. The gold
@@ -1497,6 +1483,8 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:900px){
     .tiles{grid-template-columns:repeat(2,1fr)}
+    .tile,.tile:nth-child(n+4){grid-column:auto}
+    .tile:last-child{grid-column:1 / -1}
     .grid{grid-template-columns:repeat(2,1fr)}
     .featured{grid-template-columns:1fr}
     .featured-side .btn{width:auto}
@@ -1507,13 +1495,20 @@
   }
   @media (max-width:560px){
     .tiles{grid-template-columns:1fr}
+    .tile:last-child{grid-column:auto}
     .free-strip{flex-direction:column;align-items:stretch;text-align:center}
     .free-strip .btn{width:100%}
     .grid{grid-template-columns:1fr}
     .card-wide{flex-direction:column;align-items:stretch}
     .card-wide .btn{margin-top:.8rem}
     .record-stamp{justify-content:center}
-    .v-wrap{width:150px;height:150px}
+    .hero{padding:1.1rem 1rem 1.2rem}
+    .hero h1{font-size:2.15rem}
+    .hero-identity{font-size:.96rem;margin-bottom:.5rem}
+    .hero-lead{font-size:1.02rem;margin-bottom:.5rem}
+    .hero-methods{font-size:.92rem;margin-bottom:.5rem}
+    .hero-signoff{margin-bottom:.7rem}
+    .v-wrap{width:88px;height:88px}
     .intro-v{width:128px;height:128px}
     .hero-cta .btn{width:100%}
     .track-labels .tn{display:none}
@@ -1701,26 +1696,11 @@
 
     <div class="tiles">
       <article class="tile reveal">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="100" cy="100" r="86" stroke="#c9a227" stroke-width="5"/>
-          <circle cx="100" cy="100" r="62" stroke="#c9a227" stroke-width="2.5"/>
-          <path d="M100 8v16M100 176v16M8 100h16M176 100h16" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
-          <path d="M100 34 L118 100 L100 166 L82 100 Z" stroke="#f2d67c" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M34 100 L100 82 L166 100 L100 118 Z" stroke="#c9a227" stroke-width="3" stroke-linejoin="round" opacity=".7"/>
-          <circle cx="100" cy="100" r="7" fill="#f2d67c"/>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>Weekly Roadmap</h3>
         <p>Key Pivot. Upside Target. Downside Target. Key Resistance. Key Support. One level runs free on the ticker above — the other four are in the subscribers feed every Friday.</p>
       </article>
       <article class="tile tile-signal reveal d1">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <path d="M100 0v200M0 100h200" stroke="#0a4a3a" stroke-width="1.5"/>
-          <circle cx="100" cy="100" r="88" stroke="#0a5c46" stroke-width="4"/>
-          <circle cx="100" cy="100" r="64" stroke="#3d1a6e" stroke-width="4"/>
-          <circle cx="100" cy="100" r="41" stroke="#0a5c46" stroke-width="4"/>
-          <circle cx="100" cy="100" r="16" stroke="#4a2182" stroke-width="4"/>
-        </svg>
         <span class="signal-new">NEW</span>
         <div class="dia" aria-hidden="true"></div>
         <h3>Vince's 8% TSLA Move Signal</h3>
@@ -1729,61 +1709,31 @@
         <button type="button" class="signal-btn" id="signalOpen" aria-haspopup="dialog">See how it works <span aria-hidden="true">&gt;</span></button>
       </article>
       <article class="tile reveal d1">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="100" cy="100" r="86" stroke="#2fd68a" stroke-width="5"/>
-          <path d="M82 62 L148 100 L82 138 Z" stroke="#7fe8bb" stroke-width="5" stroke-linejoin="round"/>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>Pre-Market &amp; Weekend Video</h3>
         <p>Before the bell I walk you through the top setups, and on the weekend I get you focused before the weekly open.</p>
       </article>
       <article class="tile reveal d2">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <path d="M62 40v18M62 142v18" stroke="#2fd68a" stroke-width="5" stroke-linecap="round"/>
-          <rect x="38" y="58" width="48" height="84" rx="5" fill="#2fd68a" stroke="#2fd68a" stroke-width="5"/>
-          <path d="M138 24v16M138 116v16" stroke="#ff5a5a" stroke-width="5" stroke-linecap="round"/>
-          <rect x="114" y="40" width="48" height="76" rx="5" fill="#ff5a5a" stroke="#ff5a5a" stroke-width="5"/>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>Daily Structure &amp; Levels</h3>
         <p>The morning post: the day's map before it starts, on multiple timeframes from short-term trading to long-term investing.</p>
       </article>
       <article class="tile">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <path d="M14 14v172h172" stroke="#a79cc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M14 96h172M14 150h172" stroke="#a79cc4" stroke-width="2" opacity=".55"/>
-          <polyline points="26,158 62,128 92,140 122,92 150,104 182,44" stroke="#2fd68a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="182" cy="44" r="7" fill="#2fd68a"/>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>The Flow Board</h3>
         <p>Levels and momentum, live — included with your X subscription.</p>
         <p style="margin-top:.7rem"><a href="https://vol888flow.com" target="_blank" rel="noopener" style="color:var(--purple-soft);font-weight:700;text-decoration:none">Open the Flow Board →</a></p>
       </article>
       <article class="tile reveal">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="100" cy="100" r="86" stroke="#5ea2f7" stroke-width="5"/>
-          <ellipse cx="100" cy="100" rx="40" ry="86" stroke="#5ea2f7" stroke-width="3"/>
-          <path d="M100 14v172" stroke="#8fc1ff" stroke-width="3"/>
-          <path d="M14 100h172" stroke="#8fc1ff" stroke-width="3"/>
-          <path d="M26 62h148M26 138h148" stroke="#5ea2f7" stroke-width="2.5" opacity=".7"/>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>Broader Market Analysis</h3>
         <p>Beyond Tesla and SpaceX — the Mag 7, the major indices, and the names moving the tape, covered in the same daily work.</p>
       </article>
       <article class="tile reveal d1">
-        <svg class="tile-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
-          <g transform="translate(20,20) scale(6.667)">
-            <path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 00.031.056 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z" stroke="#7ea6ff" stroke-width=".75" stroke-linejoin="round"/>
-            <circle cx="8.02" cy="12.91" r="1.1" fill="#7ea6ff"/>
-            <circle cx="15.995" cy="12.91" r="1.1" fill="#7ea6ff"/>
-          </g>
-        </svg>
         <div class="dia" aria-hidden="true"></div>
         <h3>Discord Resource Center</h3>
         <p>The desk library - merger odds, short interest, key narratives and the full resource center, included with your X subscription.</p>
-        <p style="margin-top:.7rem"><span style="color:#ffe600;font-weight:700">Live chat for VIP traders</span></p>
+        <p style="margin-top:.7rem"><span style="color:#b794ff;font-weight:700">Live chat for VIP traders</span></p>
       </article>
     </div>
 
@@ -1865,7 +1815,7 @@
       <div class="vip-row dm-highlight" data-vip-page-link data-vip-perk="diamond">
         <span class="dia" aria-hidden="true"></span>
         <div>
-          <h3>💎 Diamond Momentum Trading System</h3>
+          <h3>Diamond Momentum Trading System</h3>
           <p class="dm-lead">24/7 access to my Diamond Momentum indicator on TradingView - use it on any chart.</p>
           <p>Exclusive to VIP Club members - plus complimentary access to the Fusion and Levels indicators. A free TradingView account is enough to run them.</p>
         </div>
@@ -1919,17 +1869,6 @@
 
   <!-- ================= X SUBSCRIPTION + ALSO AVAILABLE ================= -->
   <section aria-label="X Subscription and more offers">
-    <div class="featured reveal">
-      <div>
-        <h3>X Subscription <span class="price-tag">— $12/mo</span></h3>
-        <p>Live daily updates on X, monthly Spaces, full Discord access, the VOL888 Flow Board &amp; real-time momentum alerts.</p>
-      </div>
-      <div class="featured-side">
-        <div class="featured-price">$12<span>/mo</span></div>
-        <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X</a>
-      </div>
-    </div>
-
     <!-- ================= FREE INDICATOR STRIP ================= -->
     <div class="free-strip">
       <div>
@@ -2118,61 +2057,6 @@
       </details>
     </div>
 
-    <!-- ================= FAQ ================= -->
-    <div class="sec-head reveal faq-head" id="faq">
-      <p class="sec-kicker">Before you ask</p>
-      <h2 id="faq-h">Questions</h2>
-    </div>
-
-    <div class="acc faq reveal">
-      <details class="acc-item">
-        <summary><h3>What do I get with the X subscription?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>The daily chart work, posted during live trading hours: key levels, high-probability setups with targets, momentum reads, the Weekly Roadmap, pre-market and weekend videos, the Flow Board, and the Discord resource center.</p>
-        </div>
-      </details>
-
-      <details class="acc-item">
-        <summary><h3>Is the X subscription really month to month?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>Yes - the Tesla X subscription, my flagship offering, is month to month. No contract, cancel anytime. I'd rather earn your renewal every month than lock you in. The others run differently: SpaceX is annual, Slice is monthly with an annual option, and VIP is quarterly.</p>
-        </div>
-      </details>
-
-      <details class="acc-item">
-        <summary><h3>What's the difference between the X subscription, Slice, and VIP?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>The X subscription is my daily Tesla coverage. SpaceX has its own separate subscription on X, covering that ticker. Slice is a standalone weekend swing club covering tickers from across the whole market. VIP is the top Tesla tier - my full trade journal, the live monthly webinar, the private Discord - and it's open to X subscribers only.</p>
-          <div class="faq-links">
-            <a class="faq-link faq-link-x" href="https://x.com/Vol888" target="_blank" rel="noopener">X subscription →</a>
-            <a class="faq-link faq-link-spacex" href="https://vol888spacex.carrd.co" target="_blank" rel="noopener">SpaceX subscription →</a>
-            <a class="faq-link faq-link-slice" href="https://vol888-slice.carrd.co" target="_blank" rel="noopener">Slice Weekend Chart Club →</a>
-          </div>
-        </div>
-      </details>
-
-      <details class="acc-item">
-        <summary><h3>Do I need a paid TradingView account?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>No - TradingView's free plan lets you run three indicators for free, and my free Signal indicator as well as my premium indicators run on it. No paid account needed.</p>
-        </div>
-      </details>
-
-      <details class="acc-item">
-        <summary><h3>Is this financial advice?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>No. It's my chart work, shared for education. You make your own trading decisions.</p>
-        </div>
-      </details>
-
-      <details class="acc-item">
-        <summary><h3>How do I join?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
-        <div class="acc-body">
-          <p>Subscribe to <a class="faq-inline-link" href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a> on X - everything else is linked from this page.</p>
-        </div>
-      </details>
-    </div>
-
     <!-- ================= CALL THE CLOSE ================= -->
     <section class="contest reveal" id="contest" aria-labelledby="contest-h">
       <div class="contest-inner">
@@ -2238,18 +2122,9 @@
       <a href="/crossword.html" style="display:block;text-decoration:none;text-align:center;background:rgba(104,38,190,.16);border:1px solid rgba(183,148,255,.42);border-radius:18px;padding:2rem 1.5rem;box-shadow:0 18px 50px rgba(0,0,0,.35)">
         <p class="sec-kicker">Vince's Crossword</p>
         <h2 id="crossword-h" style="margin:.4rem 0 .6rem">How's your technical analysis knowledge?</h2>
-        <p style="margin:0;color:#f2d67c;font-weight:800">Play the crossword →</p>
+        <p style="margin:0;color:#b794ff;font-weight:800">Play the crossword →</p>
       </a>
     </section>
-
-    <!-- ================= FINAL CTA ================= -->
-    <div class="final reveal">
-      <div class="target-wm" id="targetWm" aria-hidden="true">🎯</div>
-      <h2>The levels are the levels.</h2>
-      <p>Daily structure, posted setups, and a public record that keeps score. Join on X and watch it work.</p>
-      <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X — $12/mo</a>
-    </div>
-  </section>
 
   <!-- ================= TESTIMONIALS ================= -->
   <section id="testimonials" aria-labelledby="testimonials-h">
@@ -2272,12 +2147,74 @@
     </div>
   </section>
 
+    <!-- ================= FAQ ================= -->
+    <div class="sec-head reveal faq-head" id="faq">
+      <p class="sec-kicker">Before you ask</p>
+      <h2 id="faq-h">Questions</h2>
+    </div>
+
+    <div class="acc faq reveal">
+      <details class="acc-item">
+        <summary><h3>What do I get with the X subscription?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>The daily chart work, posted during live trading hours: key levels, high-probability setups with targets, momentum reads, the Weekly Roadmap, pre-market and weekend videos, the Flow Board, and the Discord resource center.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Is the X subscription really month to month?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Yes - the Tesla X subscription, my flagship offering, is month to month. No contract, cancel anytime. I'd rather earn your renewal every month than lock you in. The others run differently: SpaceX is annual, Slice is monthly with an annual option, and VIP is quarterly.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>What's the difference between the X subscription, Slice, and VIP?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>The X subscription is my daily Tesla coverage. SpaceX has its own separate subscription on X, covering that ticker. Slice is a standalone weekend swing club covering tickers from across the whole market. VIP is the top Tesla tier - my full trade journal, the live monthly webinar, the private Discord - and it's open to X subscribers only.</p>
+          <div class="faq-links">
+            <a class="faq-link faq-link-x" href="https://x.com/Vol888" target="_blank" rel="noopener">X subscription →</a>
+            <a class="faq-link faq-link-spacex" href="https://vol888spacex.carrd.co" target="_blank" rel="noopener">SpaceX subscription →</a>
+            <a class="faq-link faq-link-slice" href="https://vol888-slice.carrd.co" target="_blank" rel="noopener">Slice Weekend Chart Club →</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Do I need a paid TradingView account?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>No - TradingView's free plan lets you run three indicators for free, and my free Signal indicator as well as my premium indicators run on it. No paid account needed.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Is this financial advice?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>No. It's my chart work, shared for education. You make your own trading decisions.</p>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>How do I join?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Subscribe to <a class="faq-inline-link" href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a> on X - everything else is linked from this page.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ================= FINAL CTA ================= -->
+    <div class="final reveal">
+      <div class="target-wm" id="targetWm" aria-hidden="true">🎯</div>
+      <h2>The levels are the levels.</h2>
+      <p>Daily structure, posted setups, and a public record that keeps score. Join on X and watch it work.</p>
+      <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X — $12/mo</a>
+    </div>
+  </section>
+
   <!-- ================= FOOTER ================= -->
   <footer>
     <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
-    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
-    <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
-    <p class="disc">Your privacy matters here. Your information is never sold or shared.</p>
+    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal. Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions. Your privacy matters here. Your information is never sold or shared.</p>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </main>
@@ -2327,7 +2264,7 @@
       <div class="vip-row dm-highlight">
         <span class="dia" aria-hidden="true"></span>
         <div>
-          <h3>💎 Diamond Momentum Trading System</h3>
+          <h3>Diamond Momentum Trading System</h3>
           <p class="dm-lead">24/7 access to my Diamond Momentum indicator on TradingView - use it on any chart.</p>
           <p>Exclusive to VIP Club members - plus complimentary access to the Fusion and Levels indicators. A free TradingView account is enough to run them.</p>
         </div>
@@ -2387,9 +2324,7 @@
 
   <footer>
     <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener" style="color:var(--gold-soft)">@Vol888</a></p>
-    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
-    <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
-    <p class="disc">Your privacy matters here. Your information is never sold or shared.</p>
+    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal. Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions. Your privacy matters here. Your information is never sold or shared.</p>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
@@ -2478,9 +2413,7 @@
 
   <footer>
     <p class="pay">Payments securely processed by Stripe or X. No refunds. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
-    <p class="edu">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal.</p>
-    <p class="disc">Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions.</p>
-    <p class="disc">Your privacy matters here. Your information is never sold or shared.</p>
+    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal. Disclaimer: All content is for educational and informational purposes only and does not constitute financial or investment advice. Everyone should do their own research or consult a licensed adviser before making trading decisions. Your privacy matters here. Your information is never sold or shared.</p>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
