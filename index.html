@@ -178,6 +178,35 @@
     .jumpbar nav a{padding:.45rem .55rem;font-size:.76rem}
   }
 
+  /* ---------- VALUE BLOCK ---------- */
+  .value-block{padding-top:clamp(2.4rem,6vw,3.8rem)}
+  .value-card{
+    max-width:860px;margin:0 auto;text-align:center;
+    border-radius:22px;padding:clamp(2rem,5.5vw,3rem) clamp(1.4rem,4.5vw,2.8rem);
+    background:linear-gradient(160deg, rgba(104,38,190,.22), rgba(255,255,255,.04) 48%, rgba(255,255,255,.02));
+    border:1px solid rgba(183,148,255,.38);
+    box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 60px rgba(104,38,190,.18);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  }
+  .value-card .dia{
+    width:15px;height:15px;margin:0 auto 1.15rem;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--purple-hi),var(--purple));
+    box-shadow:0 0 14px rgba(155,92,255,.85);
+  }
+  .value-card h2{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
+    font-size:clamp(1.9rem,5.6vw,2.8rem);line-height:1.12;margin:0 0 1rem;
+  }
+  .value-card p{
+    color:var(--ink-2);max-width:62ch;margin:0 auto 1rem;
+    font-size:clamp(1rem,2.7vw,1.12rem);line-height:1.65;
+  }
+  .value-card p:last-child{margin-bottom:0}
+  .value-card .value-close{
+    font-family:var(--font-d);font-weight:800;color:var(--ink);
+    font-size:clamp(1.2rem,3.4vw,1.5rem);line-height:1.35;margin-top:1.35rem;
+  }
+
   /* ---------- INCLUDES ---------- */
   .includes-intro{max-width:720px;margin:0 auto;text-align:center}
   .includes-close{
@@ -1589,6 +1618,17 @@
 </div>
 
 <main class="wrap">
+
+  <!-- ================= VALUE BLOCK ================= -->
+  <section class="value-block reveal" aria-labelledby="value-h">
+    <div class="value-card">
+      <div class="dia" aria-hidden="true"></div>
+      <h2 id="value-h">What $12 gets you</h2>
+      <p>Tesla moves big - large volume, large volatility, most weeks of the year. My levels are built on probabilities, not predictions, and even the casual Tesla trader can benefit from them.</p>
+      <p>Subscribers get the Weekly Roadmap every week, plus live Tesla analysis through the trading day as those levels come into play - and the receipts posted as the targets are hit.</p>
+      <p class="value-close">All for $12 a month.</p>
+    </div>
+  </section>
 
   <!-- ================= SCOREBOARD ================= -->
   <section id="scoreboard" aria-labelledby="scoreboard-h">
