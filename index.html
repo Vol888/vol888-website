@@ -394,10 +394,10 @@
   }
   .btn-gold-ghost:hover{transform:translateY(-2px);border-color:rgba(242,214,124,.75);box-shadow:0 10px 30px rgba(201,162,39,.3)}
 
-  /* Sample VIP video gate: a box under the perks with a thin neon green
-     border so it stands out a little against the gold section. The
-     player is created by script only after the right code, so nothing
-     loads for visitors who never unlock it. */
+  /* Sample VIP video: a box under the perks with a thin neon green
+     border so it stands out a little against the gold section. Open
+     access — the player is created by script on click of "Watch the
+     sample", so nothing loads for visitors who never play it. */
   .vip-sample{
     max-width:860px;margin:1.9rem auto 0;text-align:center;
     border:1px solid #3dff8f;border-radius:18px;
@@ -410,23 +410,6 @@
     line-height:1.3;color:#fff8dc;margin:0 0 .4rem;
   }
   .vip-sample-prompt{color:#ddd0a3;margin:0;font-size:.98rem}
-  .vip-sample-form{
-    display:flex;gap:.7rem;justify-content:center;max-width:520px;margin:1.15rem auto 0;
-  }
-  .vip-sample-form input{
-    flex:1;min-width:0;min-height:52px;padding:.75rem 1.1rem;border-radius:999px;
-    background:rgba(0,0,0,.45);border:1px solid rgba(242,214,124,.45);
-    color:#fff8dc;font-family:var(--font-m);font-size:1rem;font-weight:600;
-    letter-spacing:.08em;text-align:center;outline:none;
-    transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  .vip-sample-form input::placeholder{color:#a99a6d;letter-spacing:.04em}
-  .vip-sample-form input:focus{
-    border-color:var(--gold-hi);
-    box-shadow:0 0 0 3px rgba(242,214,124,.22), 0 0 22px rgba(201,162,39,.28);
-  }
-  .vip-sample-form .btn{flex:none;cursor:pointer;font-family:var(--font-b)}
-  .vip-sample-error{color:#ffb3a3;margin:.8rem 0 0;font-size:.9rem}
   .vip-sample-video{
     position:relative;aspect-ratio:16/9;margin-top:1.2rem;
     border-radius:14px;overflow:hidden;background:#000;
@@ -434,8 +417,7 @@
   }
   .vip-sample-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   @media (max-width:560px){
-    .vip-sample-form{flex-direction:column}
-    .vip-sample-form .btn{width:100%}
+    .vip-sample .btn{width:100%}
   }
 
   /* ---------- SLICE WINNERS TICKER + VIP NOTE ---------- */
@@ -1821,12 +1803,8 @@
     </div>
     <div class="vip-sample">
       <h3>Watch a sample VIP deep dive video</h3>
-      <p class="vip-sample-prompt" id="vipSamplePrompt">Have a video code? Enter it here to watch.</p>
-      <form class="vip-sample-form" id="vipSampleForm">
-        <input id="vipSampleCode" type="text" placeholder="Video code" aria-label="Video code" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-        <button class="btn btn-gold" type="submit">Watch video</button>
-      </form>
-      <p class="vip-sample-error" id="vipSampleError" role="alert" hidden>That code doesn't look right — please try again.</p>
+      <p class="vip-sample-prompt" id="vipSamplePrompt">See what a VIP deep dive looks like — Dec 12 sample, free to watch.</p>
+      <button class="btn btn-gold" type="button" id="vipSampleWatchBtn" style="margin-top:1.15rem">Watch the sample</button>
       <div class="vip-sample-video" id="vipSampleVideo" hidden></div>
     </div>
 
@@ -3712,48 +3690,31 @@
 })();
 </script>
 <script>
-  /* Sample VIP video gate: an intent door, not security. The YouTube
-     player is only created after the right code, and the unlock is
-     counted once per browser on the private stats pixel. The counter
+  /* Sample VIP video: open access. The YouTube player is created on
+     click of "Watch the sample" and the watch is counted once per
+     browser on the private stats pixel (vip-sample-unlock). The counter
      runs after the video is revealed and is fully guarded, so a stats
      or storage failure can never block the video. */
   (function(){
-    var form = document.getElementById("vipSampleForm");
-    var input = document.getElementById("vipSampleCode");
-    var error = document.getElementById("vipSampleError");
+    var btn = document.getElementById("vipSampleWatchBtn");
     var prompt = document.getElementById("vipSamplePrompt");
     var video = document.getElementById("vipSampleVideo");
-    if (!form || !input || !error || !video) return;
-    var unlocked = false;
+    if (!btn || !video) return;
+    var opened = false;
 
-    input.addEventListener("input", function(){
-      error.hidden = true;
-      input.removeAttribute("aria-invalid");
-    });
-
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      if (unlocked) return;
-      var code = input.value.replace(/[\s-]/g, "").toUpperCase();
-      if (code !== "VIPSAMPLE") {
-        error.hidden = false;
-        input.setAttribute("aria-invalid", "true");
-        input.focus();
-        input.select();
-        return;
-      }
-      unlocked = true;
-      error.hidden = true;
+    btn.addEventListener("click", function(){
+      if (opened) return;
+      opened = true;
 
       var frame = document.createElement("iframe");
-      frame.src = "https://www.youtube.com/embed/70BmrB1Zc0o";
+      frame.src = "https://www.youtube.com/embed/70BmrB1Zc0o?autoplay=1&rel=0";
       frame.title = "Sample VIP deep dive video";
       frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
       frame.setAttribute("allowfullscreen", "");
       frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       video.appendChild(frame);
       video.hidden = false;
-      form.hidden = true;
+      btn.hidden = true;
       if (prompt) prompt.hidden = true;
 
       try {
