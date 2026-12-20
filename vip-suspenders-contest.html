@@ -53,11 +53,16 @@
   var form = document.getElementById("entryForm");
   var msg = document.getElementById("msg");
   var btn = document.getElementById("submitBtn");
-  fetch(API + "/state").then(function(r){ return r.json(); }).then(function(d){
-    if (d.state === "open") { stateMsg.textContent = "Entries are open until January 15."; form.hidden = false; }
-    else if (d.state === "before") { stateMsg.textContent = "Entries open January 1, 2027. The contest code will be posted in VIP Discord."; }
-    else { stateMsg.textContent = "Entries are closed. Winner decided March 31, 2027."; }
-  }).catch(function(){ stateMsg.textContent = "Couldn't reach the contest - please try again in a minute."; });
+  var opensAt = Date.UTC(2027, 0, 1, 7, 0); // Jan 1, 2027, midnight Alberta
+  if (Date.now() < opensAt) {
+    stateMsg.textContent = "Contest opens January 1st for VIP members only. The contest code will be posted in VIP Discord.";
+  } else {
+    fetch(API + "/state").then(function(r){ return r.json(); }).then(function(d){
+      if (d.state === "open") { stateMsg.textContent = "Entries are open until January 15."; form.hidden = false; }
+      else if (d.state === "before") { stateMsg.textContent = "Contest opens January 1st for VIP members only. The contest code will be posted in VIP Discord."; }
+      else { stateMsg.textContent = "Entries are closed. Winner decided March 31, 2027."; }
+    }).catch(function(){ stateMsg.textContent = "Couldn't reach the contest - please try again in a minute."; });
+  }
   form.addEventListener("submit", function(e){
     e.preventDefault();
     btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending…";
