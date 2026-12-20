@@ -1543,7 +1543,6 @@
   <nav aria-label="Jump to section">
     <a href="#includes">Features</a>
     <a href="#scoreboard">Scoreboard</a>
-    <a href="#contest">Leaderboard</a>
     <a href="#vip">VIP</a>
     <a href="#more">More</a>
   </nav>
@@ -1581,13 +1580,11 @@
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX Charting Room $99 per year</span></span>
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Call the Close monthly contest, enter now</span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX Charting Room $99 per year</span></span>
   </div>
@@ -1812,7 +1809,7 @@
       <div class="vip-price">$250<span>/quarter</span></div>
       <p class="vip-only">Available to X subscribers only.</p>
       <div class="vip-actions">
-        <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Purchase VIP membership</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Reopens in March 2027</a>
         <a class="btn btn-gold-ghost" href="#vip-page" data-vip-page-link data-vip-perk="benefits">Exclusive benefits →</a>
       </div>
     </div>
@@ -2008,65 +2005,6 @@
       </details>
     </div>
 
-    <!-- ================= CALL THE CLOSE ================= -->
-    <section class="contest reveal" id="contest" aria-labelledby="contest-h">
-      <div class="contest-inner">
-        <div class="contest-head">
-          <p class="sec-kicker">Monthly contest · Open to everyone</p>
-          <h2 id="contest-h">Call the Close<span class="ctc-dot">.</span></h2>
-          <p class="contest-intro">Tell me the price you think Tesla closes the month of <span id="contestMonth">January</span> at. The closest call without going over wins a <strong>guest seat at a VIP Club live webinar</strong> - they're held the first Sunday of every month, so pick the one that suits you. Sit in with the VIPs for one night, on me.</p>
-          <p class="contest-rules">One entry per X handle. Entries close <span id="contestCloseDate">January 15</span> at 11:59 PM Eastern Time. Calls and handles stay hidden until entries close. After entries close, your handle and call may appear on the leaderboard. The winner is contacted by Vince on X.</p>
-        </div>
-
-        <form class="contest-form" id="contestForm" novalidate>
-          <div class="contest-field">
-            <label for="contestHandle">Your X handle</label>
-            <input id="contestHandle" name="handle" type="text" placeholder="@yourhandle" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" required />
-          </div>
-          <div class="contest-field">
-            <label for="contestGuess">Your call for the Tesla month-end close ($)</label>
-            <input id="contestGuess" name="guess" type="number" inputmode="decimal" placeholder="e.g. 425.00" min="0" step="0.01" required />
-          </div>
-          <button class="btn btn-primary contest-enter" id="contestSubmit" type="submit">Enter</button>
-        </form>
-        <p class="contest-msg" id="contestMsg" role="status" aria-live="polite" hidden></p>
-
-        <div class="contest-board-toggle">
-          <button class="btn btn-ghost" id="contestBoardToggle" type="button" aria-expanded="true" aria-controls="contestBoard">Hide Leaderboard</button>
-        </div>
-
-        <div class="contest-board" id="contestBoard">
-          <div id="contestCurrent">
-            <div class="contest-board-head">
-              <h3 id="contestCurrentTitle">Leaderboard</h3>
-            </div>
-            <p class="contest-hidden-line">Calls stay hidden until entries close.</p>
-            <div class="contest-blur" aria-hidden="true">
-              <div class="contest-blur-row"><span></span><span></span><span></span></div>
-              <div class="contest-blur-row"><span></span><span></span><span></span></div>
-              <div class="contest-blur-row"><span></span><span></span><span></span></div>
-              <div class="contest-blur-row"><span></span><span></span><span></span></div>
-              <div class="contest-blur-row"><span></span><span></span><span></span></div>
-            </div>
-          </div>
-          <p class="contest-winner" id="contestWinner" hidden></p>
-          <p class="contest-note" id="contestClosed" hidden>Entries are closed for this round.</p>
-          <div class="contest-revealed" id="contestRevealed" hidden>
-            <div class="contest-board-head">
-              <h3 id="contestRevealedTitle">Leaderboard</h3>
-              <p class="contest-price" id="contestPrice" hidden><span id="contestPriceLabel"></span><b id="contestPriceVal"></b></p>
-            </div>
-            <p class="contest-update-note" id="contestUpdateNote">Standings update at the end of each day.</p>
-            <table class="contest-table" id="contestTable">
-              <thead>
-                <tr><th scope="col">Rank</th><th scope="col">Handle</th><th scope="col" class="num">Call</th><th scope="col" class="num">Distance</th></tr>
-              </thead>
-              <tbody id="contestRows"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
 
 <!-- ================= VINCE'S CROSSWORD ================= -->
     <section class="reveal" id="crossword" aria-labelledby="crossword-h" style="max-width:860px;margin:2.5rem auto 0;padding:0 1.25rem">
@@ -2178,7 +2116,7 @@
     <h1>Learn the process, not just the trades</h1>
     <p class="vip-page-sub">Every trade documented, every decision explained. The methodology, not just the charts.</p>
     <div class="vip-actions" style="justify-content:center">
-      <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">VIP Membership</a>
+      <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Reopens in March 2027</a>
     </div>
     <p class="vip-only" style="margin-top:.9rem">$250/quarter · Available to X subscribers only.</p>
   </div>
@@ -2267,7 +2205,7 @@
       <div class="vip-price">$250<span>/quarter</span></div>
       <p class="vip-only">Available to X subscribers only.</p>
       <div class="vip-actions">
-        <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">VIP Membership</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Reopens in March 2027</a>
         <a class="btn btn-gold-ghost" href="#vip" data-main-link>← Back to main page</a>
       </div>
     </div>
@@ -3458,237 +3396,6 @@
   }
   updateTslaLive();
   setInterval(updateTslaLive, 60000);
-})();
-</script>
-<script>
-/* ---- Call the Close contest: the entry form POSTs {handle, guess} to
-   the contest endpoint and shows the returned message in place (no page
-   reload). The leaderboard loads from the state endpoint on page load
-   and refreshes about every 60 seconds; if the state request fails the
-   board simply stays hidden and the rest of the section keeps working.
-   While entries are open the board is an abstract blurred placeholder:
-   no count, no handles, no calls — the top-level entries list is never
-   rendered at all, so nothing about the open round can reach the page.
-   Only a closed round the endpoint puts in "revealed" is shown as a
-   real top-10 leaderboard, labelled by month. ---- */
-(function(){
-  "use strict";
-  var form = document.getElementById("contestForm");
-  var board = document.getElementById("contestBoard");
-  if (!form || !board || typeof window.fetch !== "function") return;
-  var ENTER_URL = "https://vol888flow.com/contest/enter";
-  var STATE_URL = "https://vol888flow.com/contest/state";
-  var handleInput = document.getElementById("contestHandle");
-  var guessInput = document.getElementById("contestGuess");
-  var submitBtn = document.getElementById("contestSubmit");
-  var msg = document.getElementById("contestMsg");
-  var monthEl = document.getElementById("contestMonth");
-  var closeDateEl = document.getElementById("contestCloseDate");
-  var currentEl = document.getElementById("contestCurrent");
-  var currentTitle = document.getElementById("contestCurrentTitle");
-  var priceBox = document.getElementById("contestPrice");
-  var priceLabel = document.getElementById("contestPriceLabel");
-  var priceVal = document.getElementById("contestPriceVal");
-  var winnerEl = document.getElementById("contestWinner");
-  var closedEl = document.getElementById("contestClosed");
-  var revealedEl = document.getElementById("contestRevealed");
-  var revealedTitle = document.getElementById("contestRevealedTitle");
-  var updateNote = document.getElementById("contestUpdateNote");
-  var rowsEl = document.getElementById("contestRows");
-  var boardToggle = document.getElementById("contestBoardToggle");
-
-  /* The leaderboard opens by default; the "Hide Leaderboard" button
-     collapses it and clicking again re-opens it. State loads render
-     into the board either way, but never force it open or closed. */
-  var boardOpen = true;
-  if (boardToggle) {
-    boardToggle.addEventListener("click", function(){
-      boardOpen = !boardOpen;
-      board.hidden = !boardOpen;
-      boardToggle.setAttribute("aria-expanded", boardOpen ? "true" : "false");
-      boardToggle.textContent = boardOpen ? "Hide Leaderboard" : "View Leaderboard";
-    });
-  }
-
-  function money(n){
-    var v = Number(n);
-    if (!isFinite(v)) return "";
-    return "$" + v.toFixed(2);
-  }
-  function withAt(h){
-    h = String(h == null ? "" : h).replace(/^\s+|\s+$/g, "");
-    return h.charAt(0) === "@" ? h : "@" + h;
-  }
-  function showMsg(text, ok){
-    if (!msg) return;
-    msg.textContent = text;
-    msg.className = "contest-msg " + (ok ? "ok" : "err");
-    msg.hidden = false;
-  }
-
-  /* ---- Leaderboard ---- */
-  var MONTHS = ["January","February","March","April","May","June","July",
-                "August","September","October","November","December"];
-  /* "2026-12" -> "December" (or "December 2026"); a plain month name
-     passes through; anything else gives "" so callers keep the static
-     fallback copy. */
-  function monthLabel(value, withYear){
-    var text = String(value == null ? "" : value).replace(/^\s+|\s+$/g, "");
-    var m = /^(\d{4})-(\d{2})/.exec(text);
-    if (m) {
-      var name = MONTHS[Number(m[2]) - 1];
-      if (!name) return "";
-      return withYear ? name + " " + m[1] : name;
-    }
-    return /^[A-Za-z]+$/.test(text) ? text : "";
-  }
-  /* The calendar date is read straight off the ISO string, never through
-     Date, so the Eastern close date cannot shift a day in other zones. */
-  function closeLabel(value){
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value == null ? "" : value));
-    if (!m || !MONTHS[Number(m[2]) - 1]) return "";
-    return MONTHS[Number(m[2]) - 1] + " " + Number(m[3]);
-  }
-
-  function renderState(data){
-    if (!data || typeof data !== "object") { board.hidden = !boardOpen; return; }
-    board.hidden = !boardOpen;
-
-    /* Dynamic month / close date, static copy kept if the state has none. */
-    var month = monthLabel(data.month, false);
-    if (month && monthEl) monthEl.textContent = month;
-    var closes = closeLabel(data.closesAt);
-    if (closes && closeDateEl) closeDateEl.textContent = closes;
-
-    /* Open round: abstract placeholder only. data.entries is deliberately
-       never read for display, and no entry count is shown anywhere. */
-    var open = data.entriesOpen != null ? !!data.entriesOpen : !!data.callsHidden;
-    var hiddenPanel = open || data.callsHidden === true;
-    var currentMonth = monthLabel(data.month, true);
-    if (currentTitle) {
-      currentTitle.textContent = currentMonth ? currentMonth + " leaderboard" : "Leaderboard";
-    }
-    if (currentEl) currentEl.hidden = !hiddenPanel;
-    closedEl.hidden = hiddenPanel;
-
-    var winner = data.winner;
-    var winnerHandle = "";
-    var winnerMonth = "";
-    if (typeof winner === "string") winnerHandle = winner;
-    else if (winner && typeof winner === "object") {
-      winnerHandle = winner.handle || "";
-      winnerMonth = monthLabel(winner.month, true);
-    }
-    if (winnerHandle) {
-      winnerEl.textContent = (winnerMonth ? winnerMonth + " winner: " : "Winner: ")
-        + withAt(winnerHandle) + " - guest seat at an upcoming VIP webinar.";
-      winnerEl.hidden = false;
-    } else {
-      winnerEl.hidden = true;
-    }
-
-    /* Closed round, if the endpoint reveals one: the real top 10. */
-    var revealed = (data.revealed && typeof data.revealed === "object") ? data.revealed : null;
-    var entries = revealed && Array.isArray(revealed.entries)
-      ? revealed.entries.filter(function(e){ return e && typeof e === "object"; })
-      : [];
-    rowsEl.textContent = "";
-    if (!revealed || entries.length === 0) { revealedEl.hidden = true; return; }
-
-    var revealedMonth = monthLabel(revealed.month, true);
-    revealedTitle.textContent = revealedMonth ? revealedMonth + " leaderboard" : "Leaderboard";
-    updateNote.textContent = revealed.settled
-      ? "Final standings."
-      : "Standings update at the end of each day.";
-
-    var price = Number(revealed.currentPrice);
-    var hasPrice = isFinite(price) && price > 0;
-    if (hasPrice) {
-      var basis = String(revealed.priceBasis || (revealed.settled ? "official close" : "latest daily close"));
-      priceLabel.textContent = basis.charAt(0).toUpperCase() + basis.slice(1) + " ";
-      priceVal.textContent = money(price);
-      priceBox.hidden = false;
-    } else {
-      priceBox.hidden = true;
-    }
-
-    entries.slice(0, 10).forEach(function(entry, i){
-      var guess = Number(entry.guess);
-      var dist = entry.distance;
-      if (dist == null && hasPrice && isFinite(guess)) dist = Math.abs(guess - price);
-      dist = Number(dist);
-      var tr = document.createElement("tr");
-      var tdRank = document.createElement("td");
-      tdRank.className = "rank";
-      tdRank.textContent = String(i + 1);
-      var tdHandle = document.createElement("td");
-      tdHandle.className = "handle";
-      tdHandle.textContent = withAt(entry.handle || "");
-      var tdGuess = document.createElement("td");
-      tdGuess.className = "num";
-      tdGuess.textContent = isFinite(guess) ? money(guess) : "";
-      var tdDist = document.createElement("td");
-      tdDist.className = "num dist";
-      tdDist.textContent = isFinite(dist) ? money(dist) : "";
-      tr.appendChild(tdRank);
-      tr.appendChild(tdHandle);
-      tr.appendChild(tdGuess);
-      tr.appendChild(tdDist);
-      rowsEl.appendChild(tr);
-    });
-    revealedEl.hidden = false;
-  }
-  function loadState(){
-    fetch(STATE_URL, { method: "GET", headers: { "Accept": "application/json" } })
-      .then(function(res){
-        if (!res.ok) throw new Error("Contest state request failed");
-        return res.json();
-      })
-      .then(renderState)
-      .catch(function(){
-        /* Leave the board's visibility to the toggle; the form and the
-           rest of the section keep working. */
-        board.hidden = !boardOpen;
-      });
-  }
-  loadState();
-  setInterval(loadState, 60000);
-
-  /* ---- Entry form ---- */
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    var handle = handleInput.value.replace(/^\s+|\s+$/g, "");
-    var guess = parseFloat(guessInput.value);
-    if (!handle) { showMsg("Please enter your X handle.", false); handleInput.focus(); return; }
-    if (!isFinite(guess) || guess <= 0) { showMsg("Please enter your call for the Tesla month-end close.", false); guessInput.focus(); return; }
-    submitBtn.disabled = true;
-    var originalLabel = submitBtn.textContent;
-    submitBtn.textContent = "Entering…";
-    fetch(ENTER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ handle: handle, guess: guess })
-    }).then(function(res){
-      return res.json().catch(function(){ return null; }).then(function(data){
-        return { ok: res.ok, data: data };
-      });
-    }).then(function(result){
-      var data = result.data || {};
-      var text = data.message || data.error || "";
-      if (result.ok) {
-        showMsg("You're in! Your call is entered and stays hidden until entries close.", true);
-        form.reset();
-        loadState();
-      } else {
-        showMsg(text || "That entry didn't go through - please try again.", false);
-      }
-    }).catch(function(){
-      showMsg("That entry didn't go through - please check your connection and try again.", false);
-    }).then(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
-    });
-  });
 })();
 </script>
 <script>
