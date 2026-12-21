@@ -2962,13 +2962,13 @@
     if (mainWrap) mainWrap.hidden = !onMain;
     if (heroEl) heroEl.hidden = !onMain;
     if (tickerEl) tickerEl.hidden = !onMain;
-    /* The jump bar serves cross-navigation on the Tesla, VIP and
-       feedback views only; the front page's big product buttons do
-       that job there, and the SpaceX and Slice views open clean like
-       the front page (their "Back to main page" pills are the way
-       back). The on-main body class scopes the front page's glow +
+    /* The jump bar is hidden on every view — front, Tesla, Slice,
+       SpaceX, VIP and feedback all open clean at the top. Each
+       product view's "Back to main page" pill is its way back, and
+       the front page's big product buttons do the cross-navigation
+       there. The on-main body class scopes the front page's glow +
        grid backdrop. */
-    if (jumpbarEl) jumpbarEl.hidden = onMain || view === spacexPage || view === slicePage;
+    if (jumpbarEl) jumpbarEl.hidden = true;
     document.body.classList.toggle("on-main", onMain);
     window.scrollTo(0, 0);
     setTimeout(function(){ window.dispatchEvent(new Event("resize")); }, 20);
