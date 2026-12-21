@@ -515,6 +515,66 @@
     box-shadow:0 0 16px rgba(155,92,255,.75), 0 0 42px rgba(104,38,190,.6), 0 0 84px rgba(104,38,190,.35);
   }
 
+  /* ---------- THREADS SECTION ---------- */
+  .threads{
+    margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
+    padding:clamp(2rem,5.5vw,3.2rem) clamp(1.4rem,4.5vw,2.8rem);
+    background:
+      radial-gradient(760px 360px at 50% -12%, rgba(255,255,255,.14), transparent 62%),
+      radial-gradient(620px 320px at 88% 110%, rgba(104,38,190,.22), transparent 60%),
+      linear-gradient(165deg, #17171c 0%, #0d0d12 55%, #08080c 100%);
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+  }
+  .threads-inner{max-width:1040px;margin:0 auto}
+  .threads-head{max-width:760px;margin:0 auto 2rem;text-align:center}
+  .threads-head .sec-kicker{color:#fff}
+  .threads-head h2{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.015em;
+    font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:0 0 .8rem;color:#fff;
+  }
+  .threads-head p{color:var(--ink-2);margin:0;font-size:1.06rem;line-height:1.65}
+  .threads-head p strong{color:#fff}
+  .threads-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:920px;margin:0 auto}
+  .threads-card{
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:18px;
+    padding:1.6rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.55rem;
+  }
+  .threads-card-private{
+    background:linear-gradient(160deg, rgba(104,38,190,.28), rgba(255,255,255,.04) 55%);
+    border-color:rgba(183,148,255,.55);
+    box-shadow:0 18px 42px rgba(0,0,0,.45), 0 0 38px rgba(104,38,190,.22);
+  }
+  .threads-eyebrow{
+    font-family:var(--font-m);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-3);margin:0;
+  }
+  .threads-card-private .threads-eyebrow{color:var(--purple-soft)}
+  .threads-handle{
+    font-family:var(--font-d);font-weight:800;font-size:clamp(1.35rem,3.5vw,1.65rem);line-height:1.15;color:#fff;margin:0;
+    word-break:break-word;
+  }
+  .threads-price{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:#fff;margin:0}
+  .threads-price span{color:var(--ink-3);font-weight:600;font-size:.92rem}
+  .threads-card p{color:var(--ink-2);margin:0;font-size:.98rem;line-height:1.6}
+  .threads-card .btn{margin-top:auto;padding-top:.65rem}
+  .threads-card .btn{width:100%}
+  .threads-note{
+    max-width:920px;margin:1.1rem auto 0;text-align:center;color:var(--ink-3);font-size:.88rem;line-height:1.6;
+  }
+  .threads-close{
+    max-width:720px;margin:1.6rem auto 0;text-align:center;
+    font-family:var(--font-d);font-weight:700;font-size:clamp(1.05rem,3vw,1.25rem);color:#fff;
+  }
+  .btn-threads{
+    color:#0a0a0a;background:#fff;border:1px solid #fff;
+    box-shadow:0 10px 30px rgba(255,255,255,.18);
+  }
+  .btn-threads:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,255,255,.24)}
+  @media (max-width:700px){
+    .threads-grid{grid-template-columns:1fr}
+  }
+
   /* ---------- SLICE SECTION ---------- */
   .slice{
     margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
@@ -1187,6 +1247,7 @@
   .faq-inline-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
   .faq-link-spacex{color:#ff2438}
   .faq-link-slice{color:#8fbdb2}
+  .faq-link-threads{color:#fff}
 
   /* ---------- OFFERS ---------- */
   .featured{
@@ -1543,6 +1604,7 @@
   <nav aria-label="Jump to section">
     <a href="#includes">Features</a>
     <a href="#scoreboard">Scoreboard</a>
+    <a href="#threads">Threads</a>
     <a href="#vip">VIP</a>
     <a href="#more">More</a>
   </nav>
@@ -1572,6 +1634,7 @@
     <a class="btn btn-ghost" href="#scoreboard">See the record ↓</a>
   </div>
   <p class="hero-note"><strong>$12/mo</strong> on X — daily updates, Discord, the Flow Board &amp; live momentum alerts.</p>
+  <p class="hero-note" style="margin-top:.35rem">Now on Threads too - same feed, public and subscription options. <a href="#threads" style="color:var(--purple-soft);font-weight:700;text-decoration:none">See Threads below</a></p>
 </header>
 
 <!-- ================= TICKER ================= -->
@@ -1692,6 +1755,39 @@
     <p class="includes-close reveal">The goal is simple: help you become a more independent trader.</p>
 
     <p class="patience reveal">Patience is a position.</p>
+  </section>
+
+  <!-- ================= THREADS ================= -->
+  <section class="threads reveal" id="threads" aria-labelledby="threads-h">
+    <div class="threads-inner">
+      <div class="threads-head">
+        <p class="sec-kicker">Same feed - now on Threads</p>
+        <h2 id="threads-h">Now on Threads</h2>
+        <p>Not on X? You do not have to miss the work. Vol888 is now on Threads with the <strong>same feed</strong> - same charts, same levels, same receipts, posted at the same time. Public and subscription options available, so you can follow free or get the full subscriber feed.</p>
+      </div>
+
+      <div class="threads-grid">
+        <article class="threads-card">
+          <p class="threads-eyebrow">Public - Free</p>
+          <h3 class="threads-handle">@vol888.threads</h3>
+          <p class="threads-price">Free <span>to follow</span></p>
+          <p>The public feed on Threads. Tesla technical analysis, levels over narratives, and the receipts as targets are hit - the same public posts as X, in the app you already use.</p>
+          <a class="btn btn-ghost" href="https://www.threads.net/@vol888.threads" target="_blank" rel="noopener">Follow free on Threads</a>
+        </article>
+
+        <article class="threads-card threads-card-private">
+          <p class="threads-eyebrow">Private - Subscription</p>
+          <h3 class="threads-handle">@vol888.private</h3>
+          <p class="threads-price">$12 <span>/month, billed monthly</span></p>
+          <p>The members room on Threads. The same subscriber-only Tesla content as the X subscription - the Weekly Roadmap, daily structure and levels, live reads as levels come into play, and receipts posted as targets are hit.</p>
+          <p>Join through Stripe, put your Threads username in at checkout, and Vince will approve you on the private account.</p>
+          <a class="btn btn-primary" href="https://buy.stripe.com/cNi5kE5sVeHL2385STfUQ0j" target="_blank" rel="noopener">Join on Threads - $12/mo</a>
+        </article>
+      </div>
+
+      <p class="threads-close">Same feed. Your choice of app.</p>
+      <p class="threads-note">Vol888 Threads Membership is $12/month billed monthly through Stripe. To cancel, DM Vince at least five days before your renewal date. No refunds.</p>
+    </div>
   </section>
 
   <!-- ================= SLICE WEEKEND CHART CLUB ================= -->
@@ -1833,6 +1929,15 @@
     </div>
 
     <div class="acc reveal">
+      <details class="acc-item">
+        <summary><h3>Vol888 on Threads</h3><span class="tag">$12/mo</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Same feed as X, on Threads. Follow @vol888.threads free for the public posts, or join @vol888.private for the same subscriber-only Tesla content as the X subscription - $12/month billed monthly through Stripe.</p>
+          <a class="btn btn-card" href="https://buy.stripe.com/cNi5kE5sVeHL2385STfUQ0j" target="_blank" rel="noopener">Join on Threads - $12/mo</a>
+          <a class="tut-link" href="https://www.threads.net/@vol888.threads" target="_blank" rel="noopener">Follow @vol888.threads free -&gt;</a>
+        </div>
+      </details>
+
       <details class="acc-item" id="spacex-panel">
         <summary><h3>SpaceX Charting Room</h3><span class="tag">$99</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
@@ -2063,8 +2168,20 @@
           <p>The X subscription is my daily Tesla coverage. SpaceX has its own separate subscription on X, covering that ticker. Slice is a standalone weekend swing club covering tickers from across the whole market. VIP is the top Tesla tier - my full trade journal, the live monthly webinar, the private Discord - and it's open to X subscribers only.</p>
           <div class="faq-links">
             <a class="faq-link faq-link-x" href="https://x.com/Vol888" target="_blank" rel="noopener">X subscription →</a>
+            <a class="faq-link faq-link-threads" href="https://buy.stripe.com/cNi5kE5sVeHL2385STfUQ0j" target="_blank" rel="noopener">Threads subscription -&gt;</a>
             <a class="faq-link faq-link-spacex" href="https://vol888spacex.carrd.co" target="_blank" rel="noopener">SpaceX subscription →</a>
             <a class="faq-link faq-link-slice" href="https://vol888-slice.carrd.co" target="_blank" rel="noopener">Slice Weekend Chart Club →</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc-item">
+        <summary><h3>Can I get the same feed on Threads?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
+        <div class="acc-body">
+          <p>Yes - same feed, on Threads. Follow @vol888.threads free for the public posts, or join the private @vol888.private account for the same subscriber-only Tesla content as the X subscription. It is $12/month billed monthly through Stripe - put your Threads username in at checkout so Vince can approve you. To cancel, DM Vince at least five days before your renewal date. No refunds.</p>
+          <div class="faq-links">
+            <a class="faq-link faq-link-threads" href="https://buy.stripe.com/cNi5kE5sVeHL2385STfUQ0j" target="_blank" rel="noopener">Join on Threads - $12/mo -&gt;</a>
+            <a class="faq-link faq-link-threads" href="https://www.threads.net/@vol888.threads" target="_blank" rel="noopener">Follow @vol888.threads free -&gt;</a>
           </div>
         </div>
       </details>
@@ -2086,7 +2203,7 @@
       <details class="acc-item">
         <summary><h3>How do I join?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
-          <p>Subscribe to <a class="faq-inline-link" href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a> on X - everything else is linked from this page.</p>
+          <p>Subscribe to <a class="faq-inline-link" href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a> on X, or join on Threads through the private @vol888.private account - same feed, $12/month either way. Everything else is linked from this page.</p>
         </div>
       </details>
     </div>
@@ -2095,8 +2212,11 @@
     <div class="final reveal">
       <div class="target-wm" id="targetWm" aria-hidden="true">🎯</div>
       <h2>The levels are the levels.</h2>
-      <p>Daily structure, posted setups, and a public record that keeps score. Join on X and watch it work.</p>
-      <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X — $12/mo</a>
+      <p>Daily structure, posted setups, and a public record that keeps score. Join on X or on Threads and watch it work - same feed either way.</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="https://x.com/Vol888" target="_blank" rel="noopener">Subscribe on X — $12/mo</a>
+        <a class="btn btn-threads" href="https://buy.stripe.com/cNi5kE5sVeHL2385STfUQ0j" target="_blank" rel="noopener">Join on Threads - $12/mo</a>
+      </div>
     </div>
   </section>
 
