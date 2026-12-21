@@ -908,6 +908,35 @@
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;
   }
   .acc-item[open]{border-color:rgba(183,148,255,.45)}
+  /* Premium Indicator Suite only: hot pink highlight in the site's
+     #ff2e88 family so it pops against the neutral rows, with a
+     🔥 POPULAR badge overlapping the top edge of the card. */
+  .acc-item.acc-popular{
+    position:relative;overflow:visible;margin-top:.55rem;
+    border-color:#ff2e88;
+    background:linear-gradient(160deg, rgba(255,46,136,.14), rgba(255,255,255,.045) 58%);
+    box-shadow:0 0 0 1px rgba(255,46,136,.28), 0 0 28px rgba(255,46,136,.34), 0 14px 36px rgba(255,46,136,.16);
+  }
+  .acc-item.acc-popular[open]{border-color:#ff2e88}
+  .acc-popular-badge{
+    position:absolute;top:-.8rem;left:1.2rem;z-index:2;pointer-events:none;white-space:nowrap;
+    font-family:var(--font-b);font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:#fff;background:linear-gradient(135deg,#ff5da2,#ff2e88 60%,#d6006d);
+    border:1px solid rgba(255,120,180,.65);border-radius:999px;padding:.34rem .75rem;line-height:1.2;
+    box-shadow:0 6px 20px rgba(255,46,136,.5), 0 0 18px rgba(255,46,136,.45);
+  }
+  .acc-item.acc-popular summary h3{color:#ff5da2}
+  .acc-item.acc-popular summary .tag{
+    color:#ff8fbe;border-color:rgba(255,46,136,.75);background:rgba(255,46,136,.16);
+    box-shadow:0 0 14px rgba(255,46,136,.22);
+  }
+  .acc-item.acc-popular summary .tag:hover,
+  .acc-item.acc-popular summary:hover .tag,
+  .acc-item.acc-popular summary:focus-visible .tag{
+    background:#ff2e88;border-color:#ff5da2;color:#fff;
+    box-shadow:0 0 16px rgba(255,46,136,.55), 0 8px 24px rgba(255,46,136,.35);
+  }
+  .acc-item.acc-popular .acc-chev{color:#ff2e88}
   .acc-item summary{
     list-style:none;cursor:pointer;display:flex;align-items:center;gap:.9rem;
     padding:1.05rem 1.2rem;min-height:2.75rem;
@@ -2140,8 +2169,8 @@
     </div>
 
     <div class="acc reveal">
-                  <details class="acc-item">
-        <summary><h3>Premium Indicator Suite</h3><span class="tag">$3/mo add-on</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
+                  <details class="acc-item acc-popular">
+        <summary><span class="acc-popular-badge" aria-hidden="true">🔥 Popular</span><h3>Premium Indicator Suite</h3><span class="tag">$3/mo add-on</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
           <p>Structure, momentum, confluence &amp; workflow tools for traders. Available as an add-on for existing X subscribers only.</p>
           <a class="btn btn-card" href="https://buy.stripe.com/fZuaEY2gJ6bfazE2GHfUQ05" target="_blank" rel="noopener">Get the Indicator Suite</a>
