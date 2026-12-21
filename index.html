@@ -1152,9 +1152,30 @@
   .sc-tesla:hover{box-shadow:0 10px 28px rgba(104,38,190,.5);border-color:rgba(183,148,255,.85)}
   .sc-vip{color:var(--gold-hi);background:rgba(201,162,39,.1);border:1px solid rgba(242,214,124,.5)}
   .sc-vip:hover{box-shadow:0 10px 28px rgba(201,162,39,.4);border-color:rgba(242,214,124,.85)}
-  @media (max-width:560px){
-    .shortcut-row{display:grid;grid-template-columns:1fr 1fr}
-    .shortcut-btn{width:100%;padding:.9rem .45rem;font-size:1rem;white-space:normal;line-height:1.3;min-height:64px}
+  /* Mobile front-page refinement (<=700px only): the big purple
+     Subscribe on X CTA is hidden, and the four product shortcuts form a
+     slimmer, more premium 1-2-1 diamond — Slice centred on top, SpaceX
+     and Tesla side by side in the middle, VIP centred at the bottom.
+     Desktop layout above is untouched. */
+  @media (max-width:700px){
+    .hero-cta{display:none}
+    .shortcut-row{
+      display:grid;grid-template-columns:1fr 1fr;
+      grid-template-areas:"top top" "mid1 mid2" "bottom bottom";
+      gap:.65rem;max-width:430px;width:100%;
+      margin:1.15rem auto 0;padding:0 .15rem;
+      justify-items:center;align-items:stretch;
+    }
+    .shortcut-btn{
+      width:100%;min-height:50px;padding:.6rem .75rem;
+      font-size:.92rem;font-weight:700;letter-spacing:.01em;
+      white-space:normal;line-height:1.25;border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,.28);
+    }
+    .sc-slice{grid-area:top;width:58%;min-width:168px}
+    .sc-spacex{grid-area:mid1}
+    .sc-tesla{grid-area:mid2}
+    .sc-vip{grid-area:bottom;width:58%;min-width:168px}
   }
 
   /* ---------- TICKER ---------- */
@@ -1176,7 +1197,6 @@
   .tick-up{color:var(--green)}
   .tick-dot{width:6px;height:6px;border-radius:50%;background:var(--purple-hi);box-shadow:0 0 8px var(--purple-hi);flex:none}
   .tick-live-quote{color:#4db8ff;text-shadow:0 0 6px rgba(77,184,255,.55), 0 0 14px rgba(77,184,255,.28)}
-  .tick-blur{filter:blur(5px);user-select:none}
 
   /* ---------- LAYOUT ---------- */
   .wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
@@ -1938,13 +1958,13 @@
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Current Tesla structure: <b>Strong</b></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <a class="tick-item tick-threads" href="https://www.threads.com/@vol888.threads" target="_blank" rel="noopener" tabindex="-1"><span class="tick-dot"></span>Follow me on Threads <b>@vol888.threads</b></a>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX Charting Room $99 per year</span></span>
     <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Fri Dec 18 close <b>393.33</b></span>
-    <span class="tick-item"><span class="tick-dot"></span>Upside Target <b class="tick-blur">000.00</b> Subscribe today</span>
+    <span class="tick-item"><span class="tick-dot"></span>Current Tesla structure: <b>Strong</b></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <a class="tick-item tick-threads" href="https://www.threads.com/@vol888.threads" target="_blank" rel="noopener" tabindex="-1"><span class="tick-dot"></span>Follow me on Threads <b>@vol888.threads</b></a>
@@ -2467,7 +2487,7 @@
             <li>Entries, stops &amp; danger zones</li>
             <li>Positioning for the week ahead</li>
           </ul>
-          <a class="btn btn-slice" href="https://x.com/messages/compose?recipient_id=1403810092927971329" target="_blank" rel="noopener">Subscribe</a>
+          <a class="btn btn-slice" href="https://app.slice-app.io/vol888" target="_blank" rel="noopener">Subscribe</a>
         </div>
         <div class="plan-card plan-featured">
           <span class="plan-badge">VIP perk</span>
@@ -2482,7 +2502,7 @@
             <li>Levels, targets, entries &amp; stops</li>
             <li>Positioning for the week ahead</li>
           </ul>
-          <a class="btn btn-slice" href="https://x.com/messages/compose?recipient_id=1403810092927971329" target="_blank" rel="noopener">Subscribe</a>
+          <a class="btn btn-slice" href="https://app.slice-app.io/vol888" target="_blank" rel="noopener">Subscribe</a>
         </div>
       </div>
       <p class="slice-vip-note">VIP Club members get 20% off the annual plan.</p>
