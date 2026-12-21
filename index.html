@@ -420,6 +420,64 @@
     .vip-sample .btn{width:100%}
   }
 
+  /* ---------- SELF-SERVE vs FULL-SERVE (VIP comparison) ----------
+     Two panels with a neon gas pump between them: the X subscription
+     panel wears the site's purple, the VIP panel wears the section
+     gold. The pump is a hand-drawn neon-sign SVG — gold outline,
+     purple screen and a flickering lightning bolt (it is a Tesla
+     audience, after all). */
+  .serve-compare{max-width:960px;margin:0 auto 2.4rem;text-align:center}
+  .serve-title{
+    font-family:var(--font-d);font-weight:800;letter-spacing:-.01em;
+    font-size:clamp(1.35rem,4vw,1.7rem);line-height:1.2;color:#fff8dc;margin:0 0 .45rem;
+  }
+  .serve-intro{color:#ddd0a3;margin:0 auto 1.6rem;max-width:56ch;font-size:1rem;line-height:1.6}
+  .serve-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:1.1rem;align-items:stretch;text-align:left}
+  .serve-panel{border-radius:18px;padding:1.6rem 1.5rem 1.5rem}
+  .serve-panel h3{font-family:var(--font-d);font-weight:800;font-size:1.22rem;line-height:1.3;margin:0 0 .6rem}
+  .serve-panel p{margin:0;font-size:.98rem;line-height:1.65}
+  .serve-self{
+    background:rgba(8,5,18,.55);border:1px solid rgba(183,148,255,.45);
+    box-shadow:inset 0 0 34px rgba(104,38,190,.16);
+  }
+  .serve-self h3{color:#fff}
+  .serve-self h3 span{color:var(--purple-soft)}
+  .serve-self p{color:var(--ink-2)}
+  .serve-full{
+    background:linear-gradient(160deg, rgba(242,214,124,.17), rgba(201,162,39,.05) 62%);
+    border:1px solid rgba(242,214,124,.62);
+    box-shadow:0 0 34px rgba(201,162,39,.18), inset 0 1px 0 rgba(255,232,154,.18);
+  }
+  .serve-full h3{color:var(--gold-bright)}
+  .serve-full h3 span{color:#fff8dc}
+  .serve-full p{color:#e8dcb8}
+  .serve-pump{display:flex;align-items:center;justify-content:center;padding:0 .15rem}
+  .serve-pump svg{width:104px;height:auto;display:block}
+  .serve-pump .n-gold{
+    stroke:var(--gold-hi);
+    filter:drop-shadow(0 0 5px rgba(242,214,124,.85)) drop-shadow(0 0 16px rgba(201,162,39,.45));
+  }
+  .serve-pump .n-purple{
+    stroke:var(--purple-hi);
+    filter:drop-shadow(0 0 5px rgba(155,92,255,.9)) drop-shadow(0 0 16px rgba(104,38,190,.55));
+  }
+  .serve-pump .n-bolt{
+    fill:var(--purple-hi);stroke:none;
+    filter:drop-shadow(0 0 6px rgba(155,92,255,.95)) drop-shadow(0 0 18px rgba(104,38,190,.6));
+    animation:neonFlicker 4.5s linear infinite;
+  }
+  @keyframes neonFlicker{
+    0%,100%{opacity:1}90%{opacity:1}92%{opacity:.35}93%{opacity:1}96%{opacity:.55}97%{opacity:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .serve-pump .n-bolt{animation:none}
+  }
+  @media (max-width:700px){
+    .serve-grid{grid-template-columns:1fr}
+    .serve-pump{padding:.3rem 0}
+    .serve-pump svg{width:82px}
+  }
+
   /* ---------- SLICE TICKERS + VIP NOTE (blue / hot pink) ---------- */
   .slice-vip-note{
     display:flex;gap:.6rem;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;
@@ -1916,12 +1974,10 @@
           <span class="pick-tick"><b>RBLX</b> <span class="pick-pct">+19.82%</span></span>
           <span class="pick-tick"><b>RBLX</b> <span class="pick-note">target hit 67.86</span></span>
           <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+7.86%</span></span>
-          <span class="pick-tick pick-current"><b>MU</b> <span class="pick-note">— this week's top pick</span></span>
           <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+20.03%</span></span>
           <span class="pick-tick"><b>RBLX</b> <span class="pick-pct">+19.82%</span></span>
           <span class="pick-tick"><b>RBLX</b> <span class="pick-note">target hit 67.86</span></span>
           <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+7.86%</span></span>
-          <span class="pick-tick pick-current"><b>MU</b> <span class="pick-note">— this week's top pick</span></span>
         </div>
       </div>
       <p class="slice-receipt"><span>Latest receipt: SMH — entry 400.06, target 473 hit, <strong class="tick-up">+18.23%</strong> in seven trading days.</span></p>
@@ -1969,6 +2025,36 @@
       <h2 id="vip-h">The VIP Club</h2>
       <p class="vip-theme">Learn the process, not just the trades.</p>
       <p>If you want the deeper side — how I build and use my charts and indicators, my personal swing trading journal, live webinars and the private community — that's what the VIP Club is for.</p>
+    </div>
+
+    <div class="serve-compare">
+      <h3 class="serve-title">Two ways to fill up</h3>
+      <p class="serve-intro">It's the old gas station choice — self-serve or full-serve. (Yes, we know. You drive a Tesla. No actual gas involved.)</p>
+      <div class="serve-grid">
+        <div class="serve-panel serve-self">
+          <h3>Self-Serve <span>- X Subscription</span></h3>
+          <p>You get the levels, charts and frameworks on the feed — everything you need is right there at the pump. From there, you do your own research and run it your way.</p>
+        </div>
+        <div class="serve-pump" aria-hidden="true">
+          <svg viewBox="0 0 140 172" fill="none" focusable="false">
+            <path class="n-gold" d="M99 62 C124 70 126 100 114 120" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="n-gold" d="M109 118 l11 5 l-4 15 l-8 -3 z" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect class="n-gold" x="40" y="28" width="58" height="118" rx="10" stroke-width="2.5" fill="rgba(0,0,0,.25)"/>
+            <rect class="n-purple" x="52" y="42" width="34" height="27" rx="4" stroke-width="2"/>
+            <path class="n-bolt" d="M71 47 L61 59 h6.5 L64 68 L78 55 h-6.5 L74 47 z"/>
+            <line class="n-gold" x1="52" y1="84" x2="86" y2="84" stroke-width="2" opacity=".7"/>
+            <line class="n-gold" x1="52" y1="94" x2="74" y2="94" stroke-width="2" opacity=".45"/>
+            <circle class="n-purple" cx="58" cy="112" r="3.5" stroke-width="1.8"/>
+            <circle class="n-purple" cx="70" cy="112" r="3.5" stroke-width="1.8"/>
+            <circle class="n-purple" cx="82" cy="112" r="3.5" stroke-width="1.8"/>
+            <line class="n-gold" x1="24" y1="158" x2="118" y2="158" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="serve-panel serve-full">
+          <h3>Full-Serve <span>- VIP Club</span></h3>
+          <p>Vince and Buddy break everything down in detail — the specifics, the cards with the numbers, the deep-dive videos, and Vince in the room daily. You just pull in; it's all handled for you.</p>
+        </div>
+      </div>
     </div>
 
     <div class="vip-rows">
@@ -2379,6 +2465,36 @@
       <p class="sec-kicker">Everything inside</p>
       <h2 id="vip-page-h">The full VIP detail</h2>
       <p>The journal, the room, the tools and the live teaching — all of it, in one membership.</p>
+    </div>
+
+    <div class="serve-compare">
+      <h3 class="serve-title">Two ways to fill up</h3>
+      <p class="serve-intro">It's the old gas station choice — self-serve or full-serve. (Yes, we know. You drive a Tesla. No actual gas involved.)</p>
+      <div class="serve-grid">
+        <div class="serve-panel serve-self">
+          <h3>Self-Serve <span>- X Subscription</span></h3>
+          <p>You get the levels, charts and frameworks on the feed — everything you need is right there at the pump. From there, you do your own research and run it your way.</p>
+        </div>
+        <div class="serve-pump" aria-hidden="true">
+          <svg viewBox="0 0 140 172" fill="none" focusable="false">
+            <path class="n-gold" d="M99 62 C124 70 126 100 114 120" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="n-gold" d="M109 118 l11 5 l-4 15 l-8 -3 z" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect class="n-gold" x="40" y="28" width="58" height="118" rx="10" stroke-width="2.5" fill="rgba(0,0,0,.25)"/>
+            <rect class="n-purple" x="52" y="42" width="34" height="27" rx="4" stroke-width="2"/>
+            <path class="n-bolt" d="M71 47 L61 59 h6.5 L64 68 L78 55 h-6.5 L74 47 z"/>
+            <line class="n-gold" x1="52" y1="84" x2="86" y2="84" stroke-width="2" opacity=".7"/>
+            <line class="n-gold" x1="52" y1="94" x2="74" y2="94" stroke-width="2" opacity=".45"/>
+            <circle class="n-purple" cx="58" cy="112" r="3.5" stroke-width="1.8"/>
+            <circle class="n-purple" cx="70" cy="112" r="3.5" stroke-width="1.8"/>
+            <circle class="n-purple" cx="82" cy="112" r="3.5" stroke-width="1.8"/>
+            <line class="n-gold" x1="24" y1="158" x2="118" y2="158" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="serve-panel serve-full">
+          <h3>Full-Serve <span>- VIP Club</span></h3>
+          <p>Vince and Buddy break everything down in detail — the specifics, the cards with the numbers, the deep-dive videos, and Vince in the room daily. You just pull in; it's all handled for you.</p>
+        </div>
+      </div>
     </div>
 
     <div class="vip-rows">
