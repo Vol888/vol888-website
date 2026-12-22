@@ -1262,13 +1262,13 @@
   .shortcut-btn:hover{transform:translateY(-2px)}
   .shortcut-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .sc-dot{width:8px;height:8px;border-radius:50%;background:#ff2e7e;box-shadow:0 0 10px rgba(255,46,126,.9);flex:none}
-  .sc-slice{color:#a8d4ff;background:rgba(42,110,210,.16);border:1px solid rgba(110,170,255,.55)}
+  .sc-slice{color:#f5f7ff;background:rgba(42,110,210,.16);border:1px solid rgba(110,170,255,.55)}
   .sc-slice:hover{box-shadow:0 10px 28px rgba(0,150,235,.45);border-color:rgba(148,216,255,.85)}
-  .sc-spacex{color:#ff9aa4;background:rgba(255,36,56,.09);border:1px solid rgba(255,36,56,.5)}
+  .sc-spacex{color:#f5f7ff;background:rgba(255,36,56,.09);border:1px solid rgba(255,36,56,.5)}
   .sc-spacex:hover{box-shadow:0 10px 28px rgba(255,36,56,.35);border-color:rgba(255,36,56,.8)}
-  .sc-tesla{color:var(--purple-soft);background:rgba(104,38,190,.18);border:1px solid rgba(183,148,255,.55)}
+  .sc-tesla{color:#f5f7ff;background:rgba(104,38,190,.18);border:1px solid rgba(183,148,255,.55)}
   .sc-tesla:hover{box-shadow:0 10px 28px rgba(152,44,218,.5);border-color:rgba(224,166,255,.85)}
-  .sc-vip{color:var(--gold-hi);background:rgba(201,162,39,.1);border:1px solid rgba(242,214,124,.5)}
+  .sc-vip{color:#f5f7ff;background:rgba(201,162,39,.1);border:1px solid rgba(242,214,124,.5)}
   .sc-vip:hover{box-shadow:0 10px 28px rgba(201,162,39,.4);border-color:rgba(242,214,124,.85)}
   /* Slice sub-caption (front page only): a quiet line directly under the
      Slice shortcut button, inside the diamond's top slot. The wrapper
@@ -1358,7 +1358,7 @@
     transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, filter .3s ease;
   }
   .shortcut-btn.sc-slice{
-    color:#a5e0ff;
+    color:#f5f7ff;
     background:
       linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 30%, rgba(255,255,255,0) 52%),
       linear-gradient(180deg, rgba(102,204,255,.38) 0%, rgba(0,148,232,.24) 48%, rgba(6,70,125,.34) 100%);
@@ -1373,7 +1373,7 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 -12px 20px rgba(30,2,6,.20), 0 0 20px rgba(255,36,56,.27), 0 10px 26px rgba(0,0,0,.32);
   }
   .shortcut-btn.sc-tesla{
-    color:#dfa9ff;
+    color:#f5f7ff;
     background:
       linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 30%, rgba(255,255,255,0) 52%),
       linear-gradient(180deg, rgba(208,116,255,.38) 0%, rgba(152,44,218,.25) 48%, rgba(80,12,118,.36) 100%);
@@ -1404,6 +1404,221 @@
       transform:translateY(-3px);border-color:rgba(255,244,196,1);filter:brightness(1.09);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -12px 20px rgba(28,20,2,.18), 0 0 36px rgba(242,214,124,.54), 0 16px 34px rgba(0,0,0,.38);
     }
+  }
+  /* ---------- 3D KEYCAP FINISH (front-page product buttons) ----------
+     Subtle physical depth on top of the premium finish above: each
+     button becomes a rectangular box — a solid extruded slab in a
+     darker shade of its own colour sits 6px below the face, a crisp
+     near-white line defines the top edge (fainter on the left), hover
+     lifts the face so the slab deepens, and pressing pushes the face
+     down into the slab so it visibly compresses. Colours, gradients,
+     glows, text, links, sizes and the diamond layout are unchanged;
+     only the corner radius tightens from a pill to a rounded
+     rectangle so the box reads as a box. Mobile keeps the same
+     treatment at a shallower 4px depth. */
+  .shortcut-btn{
+    border-radius:16px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .25s ease, filter .25s ease;
+  }
+  .shortcut-btn.sc-slice{
+    --slab:#0a4d75;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 1px 0 0 rgba(255,255,255,.38),
+      inset 0 -12px 20px rgba(2,22,34,.18),
+      0 6px 0 var(--slab),
+      0 0 20px rgba(0,170,255,.27),
+      0 14px 26px rgba(0,0,0,.38);
+  }
+  .shortcut-btn.sc-spacex{
+    --slab:#8a111f;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 1px 0 0 rgba(255,255,255,.38),
+      inset 0 -12px 20px rgba(30,2,6,.20),
+      0 6px 0 var(--slab),
+      0 0 20px rgba(255,36,56,.27),
+      0 14px 26px rgba(0,0,0,.38);
+  }
+  .shortcut-btn.sc-tesla{
+    --slab:#57167d;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.92),
+      inset 1px 0 0 rgba(255,255,255,.38),
+      inset 0 -12px 20px rgba(30,3,40,.20),
+      0 6px 0 var(--slab),
+      0 0 20px rgba(192,80,242,.27),
+      0 14px 26px rgba(0,0,0,.38);
+  }
+  .shortcut-btn.sc-vip{
+    --slab:#776016;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 1px 0 0 rgba(255,255,255,.42),
+      inset 0 -12px 20px rgba(28,20,2,.20),
+      0 6px 0 var(--slab),
+      0 0 22px rgba(242,214,124,.31),
+      0 14px 26px rgba(0,0,0,.38);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .shortcut-btn.sc-slice:hover{
+      transform:translateY(-3px);border-color:rgba(190,235,255,.98);filter:brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.98),
+        inset 1px 0 0 rgba(255,255,255,.45),
+        inset 0 -12px 20px rgba(2,22,34,.16),
+        0 9px 0 var(--slab),
+        0 0 34px rgba(0,170,255,.48),
+        0 18px 34px rgba(0,0,0,.40);
+    }
+    .shortcut-btn.sc-spacex:hover{
+      transform:translateY(-3px);border-color:rgba(255,158,169,.98);filter:brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.98),
+        inset 1px 0 0 rgba(255,255,255,.45),
+        inset 0 -12px 20px rgba(30,2,6,.18),
+        0 9px 0 var(--slab),
+        0 0 34px rgba(255,36,56,.48),
+        0 18px 34px rgba(0,0,0,.40);
+    }
+    .shortcut-btn.sc-tesla:hover{
+      transform:translateY(-3px);border-color:rgba(238,196,255,.98);filter:brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.98),
+        inset 1px 0 0 rgba(255,255,255,.45),
+        inset 0 -12px 20px rgba(30,3,40,.18),
+        0 9px 0 var(--slab),
+        0 0 34px rgba(192,80,242,.48),
+        0 18px 34px rgba(0,0,0,.40);
+    }
+    .shortcut-btn.sc-vip:hover{
+      transform:translateY(-3px);border-color:rgba(255,244,196,1);filter:brightness(1.09);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,1),
+        inset 1px 0 0 rgba(255,255,255,.5),
+        inset 0 -12px 20px rgba(28,20,2,.18),
+        0 9px 0 var(--slab),
+        0 0 36px rgba(242,214,124,.54),
+        0 18px 34px rgba(0,0,0,.40);
+    }
+  }
+  .shortcut-btn.sc-slice:active{
+    transform:translateY(4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.85),
+      inset 1px 0 0 rgba(255,255,255,.32),
+      inset 0 -8px 16px rgba(2,22,34,.20),
+      0 2px 0 var(--slab),
+      0 0 20px rgba(0,170,255,.27),
+      0 8px 18px rgba(0,0,0,.34);
+  }
+  .shortcut-btn.sc-spacex:active{
+    transform:translateY(4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.85),
+      inset 1px 0 0 rgba(255,255,255,.32),
+      inset 0 -8px 16px rgba(30,2,6,.22),
+      0 2px 0 var(--slab),
+      0 0 20px rgba(255,36,56,.27),
+      0 8px 18px rgba(0,0,0,.34);
+  }
+  .shortcut-btn.sc-tesla:active{
+    transform:translateY(4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.85),
+      inset 1px 0 0 rgba(255,255,255,.32),
+      inset 0 -8px 16px rgba(30,3,40,.22),
+      0 2px 0 var(--slab),
+      0 0 20px rgba(192,80,242,.27),
+      0 8px 18px rgba(0,0,0,.34);
+  }
+  .shortcut-btn.sc-vip:active{
+    transform:translateY(4px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.88),
+      inset 1px 0 0 rgba(255,255,255,.36),
+      inset 0 -8px 16px rgba(28,20,2,.22),
+      0 2px 0 var(--slab),
+      0 0 22px rgba(242,214,124,.31),
+      0 8px 18px rgba(0,0,0,.34);
+  }
+  @media (max-width:700px){
+    .shortcut-btn{border-radius:12px}
+    .shortcut-btn.sc-slice{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 1px 0 0 rgba(255,255,255,.38),
+        inset 0 -10px 16px rgba(2,22,34,.18),
+        0 4px 0 var(--slab),
+        0 0 18px rgba(0,170,255,.25),
+        0 10px 20px rgba(0,0,0,.36);
+    }
+    .shortcut-btn.sc-spacex{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 1px 0 0 rgba(255,255,255,.38),
+        inset 0 -10px 16px rgba(30,2,6,.20),
+        0 4px 0 var(--slab),
+        0 0 18px rgba(255,36,56,.25),
+        0 10px 20px rgba(0,0,0,.36);
+    }
+    .shortcut-btn.sc-tesla{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.92),
+        inset 1px 0 0 rgba(255,255,255,.38),
+        inset 0 -10px 16px rgba(30,3,40,.20),
+        0 4px 0 var(--slab),
+        0 0 18px rgba(192,80,242,.25),
+        0 10px 20px rgba(0,0,0,.36);
+    }
+    .shortcut-btn.sc-vip{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.95),
+        inset 1px 0 0 rgba(255,255,255,.42),
+        inset 0 -10px 16px rgba(28,20,2,.20),
+        0 4px 0 var(--slab),
+        0 0 20px rgba(242,214,124,.29),
+        0 10px 20px rgba(0,0,0,.36);
+    }
+    .shortcut-btn.sc-slice:active,.shortcut-btn.sc-spacex:active,
+    .shortcut-btn.sc-tesla:active,.shortcut-btn.sc-vip:active{
+      transform:translateY(3px);
+    }
+    .shortcut-btn.sc-slice:active{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 1px 0 0 rgba(255,255,255,.32),
+        0 1px 0 var(--slab),
+        0 0 18px rgba(0,170,255,.25),
+        0 6px 14px rgba(0,0,0,.32);
+    }
+    .shortcut-btn.sc-spacex:active{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 1px 0 0 rgba(255,255,255,.32),
+        0 1px 0 var(--slab),
+        0 0 18px rgba(255,36,56,.25),
+        0 6px 14px rgba(0,0,0,.32);
+    }
+    .shortcut-btn.sc-tesla:active{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.85),
+        inset 1px 0 0 rgba(255,255,255,.32),
+        0 1px 0 var(--slab),
+        0 0 18px rgba(192,80,242,.25),
+        0 6px 14px rgba(0,0,0,.32);
+    }
+    .shortcut-btn.sc-vip:active{
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.88),
+        inset 1px 0 0 rgba(255,255,255,.36),
+        0 1px 0 var(--slab),
+        0 0 20px rgba(242,214,124,.29),
+        0 6px 14px rgba(0,0,0,.32);
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .shortcut-btn{transition:none}
   }
   /* Quiet social-proof line under the product buttons, above the ticker. */
   .members-line{
