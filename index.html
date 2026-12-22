@@ -111,7 +111,7 @@
   }
   @keyframes halo{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.13);opacity:1}}
   /* Flanking brand marks on the front page hero: a Tesla T on the left
-     and the SpaceX wordmark on the right, large watermark-style SVGs in muted
+     and an X letterform on the right, large watermark-style SVGs in muted
      monochrome at very low opacity, sitting behind the hero content
      (z-index:-1 inside the hero's stacking context) so the headline,
      text and buttons always paint - and click - above them. Only the
@@ -129,15 +129,11 @@
   .flank-mark:hover{color:rgba(235,235,245,.17)}
   .flank-mark:focus-visible{outline:2px solid var(--purple-hi);outline-offset:4px;color:rgba(235,235,245,.22)}
   .flank-tesla{left:-64px}
-  /* The SpaceX mark is a wide wordmark, not a square glyph: it gets its
-     own wide box (matching the SVG's 640x140 viewBox) inset from the
-     right edge, so all six letters stay fully on screen. Reusing the
-     square box with a negative right offset clipped the final X. */
-  .flank-spacex{right:24px;aspect-ratio:640/140;width:clamp(280px,32vw,460px)}
+  .flank-spacex{right:-64px}
   @media (max-width:900px){
     .flank-mark{width:168px;color:rgba(235,235,245,.055)}
     .flank-tesla{left:-58px}
-    .flank-spacex{right:12px;width:230px}
+    .flank-spacex{right:-58px}
   }
   @media (max-width:560px){
     .flank-mark{display:none}
@@ -899,6 +895,26 @@
     color:#fff;background:linear-gradient(135deg,#ff2e7e,#ff5c8a);
     border-radius:999px;padding:.34rem .75rem;line-height:1.2;
     box-shadow:0 6px 20px rgba(255,46,126,.45);
+  }
+  /* Crossword promo strip under the Slice plan cards: a slim navy card
+     in the section's plan-card style, with a small crossword-grid motif.
+     The reward code itself stays behind the crossword — none is printed
+     here. */
+  .slice-crossword{
+    display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;
+    max-width:880px;margin:1.4rem auto 0;
+    background:rgba(8,22,43,.78);border:1px solid rgba(110,170,255,.32);border-radius:14px;
+    padding:1.05rem 1.3rem;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .slice-crossword-icon{width:42px;height:42px;flex:none;display:block}
+  .slice-crossword-text{
+    flex:1;min-width:220px;margin:0;color:var(--ink);
+    font-weight:600;font-size:1rem;line-height:1.55;
+  }
+  .slice-crossword .btn{flex:none}
+  @media (max-width:560px){
+    .slice-crossword .btn{width:100%}
   }
   @media (max-width:640px){
     .slice-plans{grid-template-columns:1fr}
@@ -1986,7 +2002,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>
   </a>
   <a class="flank-mark flank-spacex" href="#spacex-page" data-spacex-link aria-label="SpaceX Charting on X">
-    <svg viewBox="0 0 640 140" fill="currentColor" aria-hidden="true" focusable="false"><text x="333" y="103" text-anchor="middle" font-family="Sora, 'Arial Black', Arial, sans-serif" font-weight="800" font-size="98" textLength="604" lengthAdjust="spacingAndGlyphs" transform="skewX(-7)">SPACEX</text></svg>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
   </a>
 
   <div class="v-wrap" aria-hidden="true">
@@ -2561,6 +2577,11 @@
           <a class="btn btn-slice" href="https://app.slice-app.io/vol888" target="_blank" rel="noopener">Subscribe</a>
         </div>
       </div>
+      <div class="slice-crossword">
+        <svg class="slice-crossword-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><g fill="none" stroke="#7cc0ff" stroke-width="2"><rect x="3" y="3" width="42" height="42" rx="4"/></g><g fill="#d7ebff"><rect x="5" y="5" width="12" height="12"/><rect x="31" y="5" width="12" height="12"/><rect x="18" y="18" width="12" height="12"/><rect x="5" y="31" width="12" height="12"/><rect x="31" y="31" width="12" height="12"/></g><rect x="18" y="5" width="12" height="12" fill="#ff2e7e"/><rect x="5" y="18" width="12" height="12" fill="#2a9fd8"/><rect x="31" y="18" width="12" height="12" fill="#2a9fd8"/><rect x="18" y="31" width="12" height="12" fill="#2a9fd8"/></svg>
+        <p class="slice-crossword-text">New to Slice? Do the Vol888 crossword - finish it and unlock 20% off your first month.</p>
+        <a class="btn btn-slice" href="/crossword.html">Do the crossword</a>
+      </div>
       <p class="slice-vip-note">VIP Club members get 20% off the annual plan.</p>
     </div>
   </section>
@@ -3024,7 +3045,6 @@
   var heroEl = document.getElementById("hero");
   var tickerEl = document.querySelector(".ticker");
   var jumpbarEl = document.querySelector(".jumpbar");
-  var vipPageTracked = false;
   function showView(view){
     pageViews.forEach(function(p){ if (p) p.hidden = (p !== view); });
     var onMain = !view;
@@ -3044,10 +3064,6 @@
   }
   function showVipPage(){
     if (!vipPage) return;
-    if (!vipPageTracked) {
-      vipPageTracked = true;
-      new Image().src = "https://vol888flow.com/internal/pixel?site=vol888-vip";
-    }
     showView(vipPage);
   }
   function showFeedbackPage(){ showView(feedbackPage); }
@@ -3080,10 +3096,6 @@
   document.querySelectorAll("[data-vip-page-link]").forEach(function(a){
     a.addEventListener("click", function(e){
       e.preventDefault();
-      var perk = a.getAttribute("data-vip-perk");
-      if (perk) {
-        new Image().src = "https://vol888flow.com/internal/pixel?site=vip-" + perk;
-      }
       history.pushState(null, "", "#vip-page");
       showVipPage();
     });
@@ -3997,13 +4009,6 @@
       video.hidden = false;
       btn.hidden = true;
       if (prompt) prompt.hidden = true;
-
-      try {
-        if (!localStorage.getItem("vol888_vip_sample_counted")) {
-          new Image().src = "https://vol888flow.com/internal/pixel?site=vip-sample-unlock&cb=" + Date.now();
-          localStorage.setItem("vol888_vip_sample_counted", "1");
-        }
-      } catch (err) {}
     });
   })();
 </script>
@@ -4035,145 +4040,6 @@
   document.addEventListener("keydown", function(event){
     if (event.key === "Escape" && !lightbox.hidden) closeSignal();
   });
-})();
-</script>
-<!-- Flow Board traffic counter (carried over from the old landing page) -->
-<img src="https://vol888flow.com/internal/pixel?site=vol888" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none" />
-<!-- Quiet aggregate engagement tracking: visible time, scroll depth, X subscribe clicks -->
-<script>
-(function () {
-  "use strict";
-  try {
-    var ENDPOINT = "https://vol888flow.com/internal/engagement";
-
-    function randomId() {
-      try {
-        var bytes = new Uint8Array(16);
-        window.crypto.getRandomValues(bytes);
-        return Array.prototype.map.call(bytes, function (b) {
-          return ("0" + b.toString(16)).slice(-2);
-        }).join("");
-      } catch (err) {
-        return (Date.now().toString(36) + Math.random().toString(36).slice(2) +
-                Math.random().toString(36).slice(2)).slice(0, 32);
-      }
-    }
-
-    var sessionId = randomId();
-    var visitorId = sessionId;
-    try {
-      visitorId = window.localStorage.getItem("vol888_visitor_id") || "";
-      if (!/^[A-Za-z0-9_-]{16,64}$/.test(visitorId)) {
-        visitorId = randomId();
-        window.localStorage.setItem("vol888_visitor_id", visitorId);
-      }
-    } catch (err) {
-      visitorId = sessionId;
-    }
-
-    var visibleMs = 0;
-    var visibleSince = document.visibilityState === "hidden" ? 0 : Date.now();
-    var maxScrollPct = 0;
-    var subscribeClicked = false;
-    var scrollQueued = false;
-
-    function engagedSeconds() {
-      var total = visibleMs + (visibleSince ? Date.now() - visibleSince : 0);
-      return Math.max(0, Math.min(3600, Math.round(total / 1000)));
-    }
-
-    function measureScroll() {
-      scrollQueued = false;
-      var doc = document.documentElement;
-      var body = document.body;
-      var height = Math.max(
-        doc ? doc.scrollHeight : 0, doc ? doc.offsetHeight : 0,
-        body ? body.scrollHeight : 0, body ? body.offsetHeight : 0);
-      if (!height) return;
-      var seen = (window.pageYOffset || (doc && doc.scrollTop) || 0) +
-                 (window.innerHeight || (doc && doc.clientHeight) || 0);
-      var pct = Math.max(0, Math.min(100, Math.round((seen / height) * 100)));
-      if (pct > maxScrollPct) maxScrollPct = pct;
-    }
-
-    function queueScroll() {
-      if (scrollQueued) return;
-      scrollQueued = true;
-      if (window.requestAnimationFrame) window.requestAnimationFrame(measureScroll);
-      else window.setTimeout(measureScroll, 100);
-    }
-
-    function send() {
-      try {
-        measureScroll();
-        var body = JSON.stringify({
-          visitor: visitorId,
-          session: sessionId,
-          engaged_seconds: engagedSeconds(),
-          max_scroll_pct: maxScrollPct,
-          subscribe_clicked: subscribeClicked
-        });
-        if (navigator.sendBeacon &&
-            navigator.sendBeacon(ENDPOINT, new Blob([body], {type: "text/plain"}))) {
-          return;
-        }
-        if (window.fetch) {
-          window.fetch(ENDPOINT, {
-            method: "POST",
-            headers: {"Content-Type": "text/plain"},
-            body: body,
-            keepalive: true,
-            credentials: "omit"
-          }).catch(function () {});
-        }
-      } catch (err) {}
-    }
-
-    function isSubscribeLink(a) {
-      if (!a || !a.href) return false;
-      var url;
-      try { url = new URL(a.href, window.location.href); } catch (err) { return false; }
-      var host = url.hostname.toLowerCase();
-      var path = url.pathname.replace(/\/+$/, "").toLowerCase();
-      if ((host !== "x.com" && host !== "www.x.com") || path !== "/vol888") return false;
-
-      var label = ((a.textContent || "") + " " + (a.getAttribute("aria-label") || "") +
-                   " " + (a.getAttribute("title") || "")).replace(/\s+/g, " ");
-      if (/subscribe|subscription/i.test(label)) return true;
-      if (a.classList && a.classList.contains("faq-link-x")) return true;
-      // The FAQ sentence is "Subscribe to @Vol888 on X"; only the handle is linked.
-      return !!(a.classList && a.classList.contains("faq-inline-link") &&
-                a.parentElement && /subscribe/i.test(a.parentElement.textContent || ""));
-    }
-
-    document.addEventListener("click", function (event) {
-      var el = event.target;
-      var a = el && el.closest ? el.closest("a") : null;
-      if (isSubscribeLink(a)) {
-        subscribeClicked = true;
-        send();
-      }
-    }, true);
-
-    window.addEventListener("scroll", queueScroll, {passive: true});
-    window.addEventListener("resize", queueScroll, {passive: true});
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden") {
-        if (visibleSince) visibleMs += Date.now() - visibleSince;
-        visibleSince = 0;
-        send();
-      } else if (!visibleSince) {
-        visibleSince = Date.now();
-      }
-    });
-    window.addEventListener("pagehide", send);
-
-    measureScroll();
-    window.setTimeout(send, 5000);
-    window.setInterval(function () {
-      if (document.visibilityState !== "hidden") send();
-    }, 30000);
-  } catch (err) {}
 })();
 </script>
 </body>
