@@ -126,12 +126,32 @@
     transition:color .3s ease;
   }
   .flank-mark svg{width:100%;height:100%;display:block}
+  /* Hot pink rim light: a second copy of each mark in #ff2e88, blurred,
+     shifted a few px toward the centre of the page and masked so only
+     the inner edge shows — a soft neon reflection on the centre-facing
+     side, not an outline or a fill. The marks themselves stay faint
+     monochrome above it. */
+  .flank-mark .flank-rim{
+    position:absolute;inset:0;pointer-events:none;
+    color:#ff2e88;opacity:.32;filter:blur(3px);
+  }
+  .flank-tesla .flank-rim{
+    transform:translateX(7px);
+    -webkit-mask-image:linear-gradient(to right, transparent 58%, #000 92%);
+    mask-image:linear-gradient(to right, transparent 58%, #000 92%);
+  }
+  .flank-spacex .flank-rim{
+    transform:translateX(-7px);
+    -webkit-mask-image:linear-gradient(to left, transparent 58%, #000 92%);
+    mask-image:linear-gradient(to left, transparent 58%, #000 92%);
+  }
   .flank-mark:hover{color:rgba(235,235,245,.17)}
   .flank-mark:focus-visible{outline:2px solid var(--purple-hi);outline-offset:4px;color:rgba(235,235,245,.22)}
   .flank-tesla{left:-64px}
   .flank-spacex{right:-64px}
   @media (max-width:900px){
     .flank-mark{width:168px;color:rgba(235,235,245,.055)}
+    .flank-mark .flank-rim{opacity:.20}
     .flank-tesla{left:-58px}
     .flank-spacex{right:-58px}
   }
@@ -2374,9 +2394,11 @@
   <div class="hero-fade" aria-hidden="true"></div>
 
   <a class="flank-mark flank-tesla" href="#tesla-page" aria-label="Tesla Charting on X">
+    <svg class="flank-rim" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 5.362l2.475-3.026s4.245.09 8.471 2.054c-1.082 1.636-3.231 2.438-3.231 2.438-.146-1.439-1.154-1.79-4.354-1.79L12 24 8.619 5.034c-3.18 0-4.188.354-4.335 1.792 0 0-2.146-.795-3.229-2.43C5.28 2.431 9.525 2.34 9.525 2.34L12 5.362l-.004.002H12v-.002zm0-3.899c3.415-.03 7.326.528 11.328 2.28.535-.968.672-1.395.672-1.395C19.625.612 15.528.015 12 0 8.472.015 4.375.61 0 2.349c0 0 .195.525.672 1.396C4.674 1.989 8.585 1.435 12 1.46v.003z"/></svg>
   </a>
   <a class="flank-mark flank-spacex" href="#spacex-page" data-spacex-link aria-label="SpaceX Charting on X">
+    <svg class="flank-rim" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
   </a>
 
