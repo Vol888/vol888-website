@@ -158,6 +158,10 @@
     color:var(--ink-2);max-width:58ch;margin:0 auto 1rem;
     font-size:clamp(.95rem,2.5vw,1.05rem);line-height:1.55;
   }
+  .hero-stance{
+    color:var(--ink-2);max-width:62ch;margin:0 auto .8rem;
+    font-size:clamp(.98rem,2.6vw,1.12rem);line-height:1.55;
+  }
 
   /* ---------- STICKY JUMP MENU ---------- */
   .jumpbar{
@@ -864,7 +868,7 @@
   .slice-lines .hl-target{color:#2fd68a}
   .slice-lines .hl-entry{color:#7cc0ff}
   .slice-lines .hl-stop{color:#ff5a6e}
-  /* Setup anatomy strip: wide dark card with the entry / target / stop diagram */
+  /* Setup anatomy strip: wide dark card with the three-word entry / target / stop strip */
   .slice-anatomy{
     max-width:880px;margin:1.5rem auto 0;
     background:linear-gradient(165deg, rgba(10,28,52,.92), rgba(4,13,26,.94));
@@ -873,7 +877,15 @@
     box-shadow:0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .slice-anatomy svg{width:100%;height:auto;display:block}
+  .slice-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 1.4rem;text-align:center}
+  .trio-word{
+    font-family:var(--font-d);font-weight:800;letter-spacing:.03em;
+    font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.1;margin:0;
+  }
+  .trio-entry{color:#7cc0ff}
+  .trio-target{color:#2fd68a}
+  .trio-stop{color:#ff5a6e}
+  .trio-line{color:var(--ink-3);margin:.45rem 0 0;font-size:1rem;line-height:1.5}
   .slice-anatomy-caption{
     text-align:center;color:#d7ebff;margin:.95rem auto 0;
     font-size:1rem;line-height:1.55;font-weight:600;max-width:62ch;
@@ -884,6 +896,7 @@
   @media (max-width:560px){
     .slice-anatomy{padding:1rem .85rem 1rem}
     .slice-anatomy-caption{font-size:.95rem}
+    .slice-trio{grid-template-columns:1fr;gap:1.5rem}
   }
   /* Plan cards, mdpalerts-style: plan name, centred blue price, plain
      stacked feature lines, full-width gradient Subscribe button. */
@@ -2037,6 +2050,7 @@
 
   <p class="hero-eyebrow">Vince &middot; @Vol888 on X</p>
   <h1>Find your <span class="grad">edge.</span></h1>
+  <p class="hero-stance">Not a signal service - I share my charts, key levels, and what I'm watching. Take what helps your own analysis and trade it your way.</p>
   <p class="hero-identity"><strong>Tesla and <a class="spacex-neon" href="#spacex-panel" data-spacex-link>SpaceX</a> technical analysis</strong> — daily insights, swing setups &amp; mentoring for traders and investors. <strong>@Vol888 on X</strong></p>
   <p class="hero-live">Chart work posted <span class="neon-green">during live trading hours</span>.</p>
 
@@ -2477,7 +2491,7 @@
       <details class="acc-item">
         <summary><h3>Do I need a paid TradingView account?</h3><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
-          <p>No - TradingView's free plan lets you run three indicators for free, and my free Signal indicator as well as my premium indicators run on it. No paid account needed.</p>
+          <p>No - TradingView's free plan lets you run two indicators for free, and my free Signal indicator as well as my premium indicators run on it. No paid account needed.</p>
         </div>
       </details>
 
@@ -2572,27 +2586,20 @@
       <p class="slice-receipt"><span>Latest receipt: SMH — entry 400.06, target 473 hit, <strong class="tick-up">+18.23%</strong> in seven trading days.</span></p>
 
       <div class="slice-anatomy" aria-label="How a Slice setup is built">
-        <svg viewBox="0 0 800 290" role="img" aria-label="Diagram of a trade setup showing a price path dipping to a stop below the entry level, then climbing through entry to a target above" preserveAspectRatio="xMidYMid meet">
-          <!-- Dashed guide lines at the three levels -->
-          <line x1="118" y1="52" x2="772" y2="52" stroke="#2fd68a" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
-          <line x1="118" y1="152" x2="772" y2="152" stroke="#7cc0ff" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
-          <line x1="118" y1="242" x2="772" y2="242" stroke="#ff5a6e" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
-          <!-- Level labels -->
-          <text x="14" y="59" fill="#2fd68a" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">TARGET</text>
-          <text x="14" y="159" fill="#7cc0ff" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">ENTRY</text>
-          <text x="14" y="249" fill="#ff5a6e" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">STOP</text>
-          <!-- Price path: dips to stop, runs through entry, climbs to target -->
-          <path d="M118 162 C 152 176, 188 208, 242 242 C 282 217, 326 186, 378 166 C 402 157, 418 153, 438 152 C 508 123, 602 84, 716 52" fill="none" stroke="#eaf4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-          <!-- STOP marker -->
-          <circle cx="242" cy="242" r="17" fill="#ff5a6e" opacity="0.18" />
-          <circle cx="242" cy="242" r="9" fill="#ff5a6e" stroke="#ffffff" stroke-width="2.5" />
-          <!-- ENTRY marker -->
-          <circle cx="438" cy="152" r="17" fill="#7cc0ff" opacity="0.18" />
-          <circle cx="438" cy="152" r="9" fill="#4a9fe8" stroke="#ffffff" stroke-width="2.5" />
-          <!-- TARGET marker -->
-          <circle cx="716" cy="52" r="17" fill="#2fd68a" opacity="0.20" />
-          <circle cx="716" cy="52" r="9" fill="#2fd68a" stroke="#ffffff" stroke-width="2.5" />
-        </svg>
+        <div class="slice-trio">
+          <div class="slice-trio-item">
+            <p class="trio-word trio-entry">ENTRY</p>
+            <p class="trio-line">Where we get in.</p>
+          </div>
+          <div class="slice-trio-item">
+            <p class="trio-word trio-target">TARGET</p>
+            <p class="trio-line">Where we take profit.</p>
+          </div>
+          <div class="slice-trio-item">
+            <p class="trio-word trio-stop">STOP</p>
+            <p class="trio-line">Where we're wrong.</p>
+          </div>
+        </div>
         <p class="slice-anatomy-caption">Every Slice setup ships with all three - <span class="cap-entry">entry</span>, <span class="cap-target">target</span> and <span class="cap-stop">stop</span>. No guessing.</p>
       </div>
 
@@ -2652,10 +2659,9 @@
       <h1 class="spcx-title"><span class="spcx-line1">SPCX</span><span class="spcx-line2">PRIVATE ROOM</span></h1>
       <ul class="spcx-offers">
         <li><span class="neon-green">Live</span> charting <span class="neon-green">during trading hours</span></li>
-        <li>Weekend video analysis - the week ahead for SpaceX and the IPO story.</li>
+        <li>Weekend video analysis - the week ahead for SpaceX.</li>
         <li>Live updates during trading hours as the story moves.</li>
         <li>Alerts on high-probability setups, with levels and targets.</li>
-        <li>Positioning ahead of the IPO, tracked step by step.</li>
       </ul>
       <div class="spcx-actions">
         <a class="btn btn-spacex spcx-join" href="https://buy.stripe.com/28E8wQ1cF2Z30Z43KLfUQ0i" target="_blank" rel="noopener">Join - $99/year</a>
