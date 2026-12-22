@@ -954,9 +954,29 @@
   @media (max-width:560px){
     .slice-crossword .btn{width:100%}
   }
+  /* Plan cards stay side by side at every width, like the desktop view:
+     below 640px the grid keeps its two columns and the cards tighten
+     (padding, gaps, type, button) so both fit cleanly down to ~360px. */
   @media (max-width:640px){
-    .slice-plans{grid-template-columns:1fr}
     .slice-logo-badge{width:88px;height:88px;border-radius:22px}
+    .slice-plans{gap:.6rem}
+    .plan-card{min-width:0;padding:1.25rem .8rem 1rem;border-radius:14px}
+    .plan-card h4{font-size:1.15rem}
+    .plan-price{font-size:1.45rem;margin:.7rem 0 .1rem}
+    .plan-per{font-size:.78rem;margin-bottom:.85rem}
+    .plan-feats{gap:.4rem;margin-bottom:1rem}
+    .plan-feats li{font-size:.82rem;line-height:1.4}
+    .plan-card .btn{min-height:48px;padding:.6rem .5rem;font-size:.9rem}
+    .plan-badge{right:.6rem;font-size:.62rem;padding:.3rem .6rem}
+  }
+  @media (max-width:400px){
+    .slice{padding-left:.85rem;padding-right:.85rem}
+    .slice-plans{gap:.5rem}
+    .plan-card{padding:1.1rem .65rem .9rem}
+    .plan-card h4{font-size:1.05rem}
+    .plan-price{font-size:1.3rem}
+    .plan-feats li{font-size:.78rem}
+    .plan-card .btn{font-size:.85rem;padding:.55rem .35rem}
   }
 
   /* ---------- ALSO AVAILABLE (COLLAPSIBLE) ---------- */
