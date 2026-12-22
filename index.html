@@ -3392,10 +3392,16 @@
      positions, angles and lengths (some short, some long), spawned
      by a lightweight check inside this same animation loop - no
      extra timers or loops. The canvas never takes clicks
-     (pointer-events:none), the loop draws nothing while the SpaceX
-     view is hidden, and under prefers-reduced-motion it paints one
-     static star field instead (no twinkle, no blinking pad lights,
-     and no meteors in the static fallback). */
+     (pointer-events:none), and the loop draws nothing while the
+     SpaceX view is hidden. Deliberately NOT frozen under
+     prefers-reduced-motion: like the JS-driven tickers and the VIP
+     shimmer, this sky is an effect the owner explicitly wants
+     running on his own reduced-motion phone — gating it on
+     !reduced was exactly why the sky sat still for him while it
+     animated for everyone else. Under reduced motion the sky
+     animates anyway, just gentler: the warp streaming slows to
+     about a third of its normal speed, while the twinkle, the
+     blinking pad lights and the meteors all keep running. */
   (function(){
     var spcxCanvas = document.getElementById("spcxStars");
     if (!spcxCanvas || !spcxCanvas.getContext) return;
@@ -3404,6 +3410,9 @@
     var SW = 0, SH = 0, spcxStarsArr = [];
     var spcxMeteor = null, spcxNextMeteorAt = -1;
     var spcxLoadMeteorFired = false;
+    /* Gentle mode for reduced-motion devices: the warp streams at
+       ~35% speed; twinkle, pad lights and meteors are unaffected. */
+    var spcxSpeedFactor = reduced ? 0.35 : 1;
     /* Pad work lights: fractional positions over the launch tower /
        pad region on the right-hand side of the hero photo. Each light
        pulses at its own slow rate (speed = radians per ms) and phase. */
@@ -3418,7 +3427,7 @@
     function spcxDrawPadLights(now){
       for (var i = 0; i < spcxPadLights.length; i++) {
         var L = spcxPadLights[i];
-        var pulse = reduced ? 0.55 : 0.5 + 0.5 * Math.sin(L.phase + now * L.speed);
+        var pulse = 0.5 + 0.5 * Math.sin(L.phase + now * L.speed);
         var a = 0.18 + 0.72 * pulse * pulse;
         var x = L.fx * SW, y = L.fy * SH;
         sctx.beginPath();
@@ -3522,8 +3531,6 @@
         sctx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
         sctx.fill();
       }
-      /* Reduced motion: pad lights painted once at a fixed, steady
-         brightness - present but never blinking. */
       spcxDrawPadLights(0);
     }
     function spcxResize(){
@@ -3536,11 +3543,14 @@
       var count = Math.max(90, Math.min(260, Math.round(w * h / 9000)));
       spcxStarsArr = [];
       for (var i = 0; i < count; i++) spcxStarsArr.push(spcxNewStar(true));
-      if (reduced) spcxPaintStatic();
+      /* Always paint one frame immediately so the sky is never
+         blank before the animation loop's next frame — the loop
+         itself runs in both normal and reduced-motion modes. */
+      spcxPaintStatic();
     }
     function spcxFrame(ts){
       requestAnimationFrame(spcxFrame);
-      if (reduced || !spacexPage || spacexPage.hidden || document.hidden || SW < 2) return;
+      if (!spacexPage || spacexPage.hidden || document.hidden || SW < 2) return;
       var now = ts || 0;
       if (spcxNextMeteorAt < 0) spcxNextMeteorAt = now + 2500 + Math.random() * 2500;
       /* One long shooting star, fired exactly once: on the first
@@ -3557,7 +3567,7 @@
       for (var i = 0; i < spcxStarsArr.length; i++) {
         var s = spcxStarsArr[i];
         var pz = s.z;
-        s.z -= 0.0028 + (1 - s.z) * 0.0035;
+        s.z -= (0.0028 + (1 - s.z) * 0.0035) * spcxSpeedFactor;
         if (s.z <= 0.07) { spcxStarsArr[i] = spcxNewStar(false); continue; }
         var x1 = cx + s.x * cx / pz, y1 = cy + s.y * cy / pz;
         var x2 = cx + s.x * cx / s.z, y2 = cy + s.y * cy / s.z;
@@ -3579,7 +3589,9 @@
     }
     window.addEventListener("resize", spcxResize);
     spcxResize();
-    if (!reduced) requestAnimationFrame(spcxFrame);
+    /* Always start the loop — reduced motion only slows the warp
+       (see spcxSpeedFactor), it no longer stops the sky. */
+    requestAnimationFrame(spcxFrame);
   })();
 
   /* ---- Scroll reveals (with a safety fallback so content is never stuck hidden) ---- */
