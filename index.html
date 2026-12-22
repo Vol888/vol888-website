@@ -2181,7 +2181,7 @@
       <article class="tile reveal">
         <div class="dia" aria-hidden="true"></div>
         <h3>What gets posted</h3>
-        <p>Areas of confluence, high-probability setups with targets, key levels, momentum reads, and buy/sell signals.</p>
+        <p>Areas of confluence, key levels, momentum reads, and high-probability setups with targets and confirmations.</p>
       </article>
       <article class="tile reveal d1">
         <div class="dia" aria-hidden="true"></div>
@@ -2747,6 +2747,12 @@
       <a class="btn btn-gold" href="https://buy.stripe.com/fZucN6dZr0QVcHM3KLfUQ07" target="_blank" rel="noopener">Reopens in March 2027</a>
     </div>
     <p class="vip-only" style="margin-top:.9rem">$250/quarter · Available to X subscribers only.</p>
+    <div class="vip-sample">
+      <h3>Watch a sample VIP deep dive video</h3>
+      <p class="vip-sample-prompt" id="vipSamplePrompt">See what a VIP deep dive looks like — Dec 12 sample, free to watch.</p>
+      <button class="btn btn-gold" type="button" id="vipSampleWatchBtn" style="margin-top:1.15rem">Watch the sample</button>
+      <div class="vip-sample-video" id="vipSampleVideo" hidden></div>
+    </div>
   </div>
 
   <section class="vip" id="vip" aria-labelledby="vip-page-h" style="margin-top:2rem">
@@ -2781,7 +2787,7 @@
         </div>
         <div class="serve-panel serve-full">
           <h3>Full-Serve <span>- VIP Club</span></h3>
-          <p>Vince and Buddy break everything down in detail — the specifics, the cards with the numbers, the deep-dive videos, and Vince in the room daily. You just pull in; it's all handled for you.</p>
+          <p>Vince and Buddy break everything down in detail — how targets are identified and calculated using Fibonacci, the cards with the numbers, the deep-dive videos, and Vince in the room daily — skills you can apply to any stock chart. You just pull in; it's all handled for you.</p>
         </div>
       </div>
     </div>
@@ -2862,12 +2868,6 @@
         <div style="text-align:center;margin:1.4rem 0 .4rem">
           <a class="btn btn-gold" href="/vip-suspenders-contest.html">Enter VIP Suspenders Contest</a>
         </div>
-    <div class="vip-sample">
-      <h3>Watch a sample VIP deep dive video</h3>
-      <p class="vip-sample-prompt" id="vipSamplePrompt">See what a VIP deep dive looks like — Dec 12 sample, free to watch.</p>
-      <button class="btn btn-gold" type="button" id="vipSampleWatchBtn" style="margin-top:1.15rem">Watch the sample</button>
-      <div class="vip-sample-video" id="vipSampleVideo" hidden></div>
-    </div>
     <div class="vip-foot">
       <div class="vip-price">$250<span>/quarter</span></div>
       <p class="vip-only">Available to X subscribers only.</p>
@@ -3319,10 +3319,11 @@
      the backdrop photo, each at its own slow rate and phase. One
      long, prominent shooting star fires exactly once, shortly after
      the SpaceX view is first shown; after that, a single shorter
-     shooting star (bright meteor head with a short fading trail)
-     crosses the sky every 4-8 seconds, randomised, spawned by a
-     lightweight check inside this same animation loop - no extra
-     timers or loops. The canvas never takes clicks
+     shooting star (bright meteor head with a fading trail) crosses
+     the sky every 2.5-5 seconds, randomised, with varied start
+     positions, angles and lengths (some short, some long), spawned
+     by a lightweight check inside this same animation loop - no
+     extra timers or loops. The canvas never takes clicks
      (pointer-events:none), the loop draws nothing while the SpaceX
      view is hidden, and under prefers-reduced-motion it paints one
      static star field instead (no twinkle, no blinking pad lights,
@@ -3364,18 +3365,18 @@
     }
     function spcxSpawnMeteor(now){
       var dir = Math.random() < 0.5 ? -1 : 1;
-      var dist = SW * (0.30 + Math.random() * 0.20);
-      var ang = (0.16 + Math.random() * 0.08) * Math.PI;
+      var dist = SW * (0.18 + Math.random() * 0.42);
+      var ang = (0.10 + Math.random() * 0.16) * Math.PI;
       spcxMeteor = {
-        x0: SW * (0.20 + Math.random() * 0.60),
-        y0: SH * (0.04 + Math.random() * 0.22),
+        x0: SW * (0.10 + Math.random() * 0.75),
+        y0: SH * (0.02 + Math.random() * 0.32),
         dx: dir * Math.cos(ang) * dist,
         dy: Math.sin(ang) * dist,
         ux: dir * Math.cos(ang),
         uy: Math.sin(ang),
         t0: now,
-        dur: 650 + Math.random() * 350,
-        trail: 90 + Math.random() * 50
+        dur: 550 + Math.random() * 650,
+        trail: 60 + Math.random() * 140
       };
     }
     /* The one-time load streak: visibly longer travel, a much longer
@@ -3408,7 +3409,7 @@
       if (p < 0) return;
       if (p >= 1) {
         spcxMeteor = null;
-        spcxNextMeteorAt = now + 4000 + Math.random() * 4000;
+        spcxNextMeteorAt = now + 2500 + Math.random() * 2500;
         return;
       }
       var hx = m.x0 + m.dx * p, hy = m.y0 + m.dy * p;
@@ -3473,7 +3474,7 @@
       requestAnimationFrame(spcxFrame);
       if (reduced || !spacexPage || spacexPage.hidden || document.hidden || SW < 2) return;
       var now = ts || 0;
-      if (spcxNextMeteorAt < 0) spcxNextMeteorAt = now + 1500 + Math.random() * 2500;
+      if (spcxNextMeteorAt < 0) spcxNextMeteorAt = now + 2500 + Math.random() * 2500;
       /* One long shooting star, fired exactly once: on the first
          frame the SpaceX view is actually visible, starting ~0.3s
          later so it lands within the first second of the view. The
