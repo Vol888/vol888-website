@@ -1270,6 +1270,23 @@
   .sc-tesla:hover{box-shadow:0 10px 28px rgba(104,38,190,.5);border-color:rgba(183,148,255,.85)}
   .sc-vip{color:var(--gold-hi);background:rgba(201,162,39,.1);border:1px solid rgba(242,214,124,.5)}
   .sc-vip:hover{box-shadow:0 10px 28px rgba(201,162,39,.4);border-color:rgba(242,214,124,.85)}
+  /* Slice sub-caption (front page only): a quiet line directly under the
+     Slice shortcut button, inside the diamond's top slot. The wrapper
+     takes the top grid area; the button keeps its own width rules above
+     and stays centred, and the caption centres under it in the muted
+     text colour so the diamond stays balanced at every width. */
+  .sc-slice-wrap{
+    grid-area:top;width:100%;
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .sc-slice-caption{
+    margin:.5rem 0 0;color:var(--ink-3);
+    font-size:.84rem;font-weight:500;line-height:1.45;
+    text-align:center;max-width:62ch;
+  }
+  @media (max-width:700px){
+    .sc-slice-caption{font-size:.8rem;margin-top:.4rem;padding:0 .35rem}
+  }
   /* Mobile front-page refinement (<=700px only): the four product
      shortcuts form a slimmer, more premium 1-2-1 diamond — Slice
      centred on top, SpaceX and Tesla side by side in the middle, VIP
@@ -2083,7 +2100,10 @@
   <p class="hero-live">Chart work posted <span class="neon-green">during live trading hours</span>.</p>
 
   <nav class="shortcut-row" aria-label="Jump to a product">
-    <a class="shortcut-btn sc-slice" href="#slice-page"><span class="sc-dot" aria-hidden="true"></span>Slice Chart Club</a>
+    <div class="sc-slice-wrap">
+      <a class="shortcut-btn sc-slice" href="#slice-page"><span class="sc-dot" aria-hidden="true"></span>Slice Chart Club</a>
+      <p class="sc-slice-caption">Weekend swing setups across the market, not just Tesla.</p>
+    </div>
     <a class="shortcut-btn sc-spacex" href="#spacex-page" data-spacex-link>SpaceX Charting on X</a>
     <a class="shortcut-btn sc-tesla" href="#tesla-page">Tesla Charting on X</a>
     <a class="shortcut-btn sc-vip" href="#vip-page">VIP Club</a>
