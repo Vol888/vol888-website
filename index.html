@@ -1263,11 +1263,11 @@
   .shortcut-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .sc-dot{width:8px;height:8px;border-radius:50%;background:#ff2e7e;box-shadow:0 0 10px rgba(255,46,126,.9);flex:none}
   .sc-slice{color:#a8d4ff;background:rgba(42,110,210,.16);border:1px solid rgba(110,170,255,.55)}
-  .sc-slice:hover{box-shadow:0 10px 28px rgba(42,120,220,.45);border-color:rgba(140,190,255,.85)}
+  .sc-slice:hover{box-shadow:0 10px 28px rgba(0,150,235,.45);border-color:rgba(148,216,255,.85)}
   .sc-spacex{color:#ff9aa4;background:rgba(255,36,56,.09);border:1px solid rgba(255,36,56,.5)}
   .sc-spacex:hover{box-shadow:0 10px 28px rgba(255,36,56,.35);border-color:rgba(255,36,56,.8)}
   .sc-tesla{color:var(--purple-soft);background:rgba(104,38,190,.18);border:1px solid rgba(183,148,255,.55)}
-  .sc-tesla:hover{box-shadow:0 10px 28px rgba(104,38,190,.5);border-color:rgba(183,148,255,.85)}
+  .sc-tesla:hover{box-shadow:0 10px 28px rgba(152,44,218,.5);border-color:rgba(224,166,255,.85)}
   .sc-vip{color:var(--gold-hi);background:rgba(201,162,39,.1);border:1px solid rgba(242,214,124,.5)}
   .sc-vip:hover{box-shadow:0 10px 28px rgba(201,162,39,.4);border-color:rgba(242,214,124,.85)}
   /* Slice sub-caption (front page only): a quiet line directly under the
@@ -1336,6 +1336,74 @@
     .sc-spacex{grid-area:mid1}
     .sc-tesla{grid-area:mid2}
     .sc-vip{grid-area:bottom;width:56%}
+  }
+  /* Premium finish for the four front-page product buttons: each keeps
+     its own product colour, text, size, padding, shape and place in the
+     diamond — only the surface changes. A vertical gradient in the
+     button's own family (lighter at the top, deeper at the bottom)
+     sits under a faint diagonal sheen that fades out by the middle,
+     an inset top highlight gives the glassy edge, the border runs a
+     touch brighter and crisper, and a soft outer glow in the button's
+     own colour lifts it off the hero. Compound selectors keep this
+     finish intact at phone widths, where the mobile block above sets
+     its own generic shadow.
+     Colour set (tetrad, roughly 90° apart): SpaceX red (~355°) and VIP
+     gold (~47°) stay as the warm anchors; Slice blue is nudged toward
+     cyan/azure (~200°) and Tesla purple toward magenta-violet (~283°),
+     each still unmistakably its own brand colour. The nudged hue runs
+     through each button's gradient, border, glow and text tint, all
+     four share matched saturation/alpha levels, and VIP gold sits
+     marginally brightest so it draws the eye first. */
+  .shortcut-btn{
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease, filter .3s ease;
+  }
+  .shortcut-btn.sc-slice{
+    color:#a5e0ff;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 30%, rgba(255,255,255,0) 52%),
+      linear-gradient(180deg, rgba(102,204,255,.38) 0%, rgba(0,148,232,.24) 48%, rgba(6,70,125,.34) 100%);
+    border-color:rgba(148,216,255,.84);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 -12px 20px rgba(2,22,34,.18), 0 0 20px rgba(0,170,255,.27), 0 10px 26px rgba(0,0,0,.32);
+  }
+  .shortcut-btn.sc-spacex{
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 30%, rgba(255,255,255,0) 52%),
+      linear-gradient(180deg, rgba(255,96,112,.38) 0%, rgba(255,36,56,.24) 48%, rgba(140,10,28,.34) 100%);
+    border-color:rgba(255,120,133,.84);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 -12px 20px rgba(30,2,6,.20), 0 0 20px rgba(255,36,56,.27), 0 10px 26px rgba(0,0,0,.32);
+  }
+  .shortcut-btn.sc-tesla{
+    color:#dfa9ff;
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 30%, rgba(255,255,255,0) 52%),
+      linear-gradient(180deg, rgba(208,116,255,.38) 0%, rgba(152,44,218,.25) 48%, rgba(80,12,118,.36) 100%);
+    border-color:rgba(224,166,255,.84);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 -12px 20px rgba(30,3,40,.20), 0 0 20px rgba(192,80,242,.27), 0 10px 26px rgba(0,0,0,.32);
+  }
+  .shortcut-btn.sc-vip{
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.055) 30%, rgba(255,255,255,0) 52%),
+      linear-gradient(180deg, rgba(255,238,170,.42) 0%, rgba(214,175,55,.22) 48%, rgba(105,79,10,.34) 100%);
+    border-color:rgba(255,238,170,.88);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.34), inset 0 -12px 20px rgba(28,20,2,.20), 0 0 22px rgba(242,214,124,.31), 0 10px 26px rgba(0,0,0,.32);
+  }
+  @media (hover:hover) and (pointer:fine){
+    .shortcut-btn.sc-slice:hover{
+      transform:translateY(-3px);border-color:rgba(190,235,255,.98);filter:brightness(1.07);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.38), inset 0 -12px 20px rgba(2,22,34,.16), 0 0 34px rgba(0,170,255,.48), 0 16px 34px rgba(0,0,0,.38);
+    }
+    .shortcut-btn.sc-spacex:hover{
+      transform:translateY(-3px);border-color:rgba(255,158,169,.98);filter:brightness(1.07);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.38), inset 0 -12px 20px rgba(30,2,6,.18), 0 0 34px rgba(255,36,56,.48), 0 16px 34px rgba(0,0,0,.38);
+    }
+    .shortcut-btn.sc-tesla:hover{
+      transform:translateY(-3px);border-color:rgba(238,196,255,.98);filter:brightness(1.07);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.38), inset 0 -12px 20px rgba(30,3,40,.18), 0 0 34px rgba(192,80,242,.48), 0 16px 34px rgba(0,0,0,.38);
+    }
+    .shortcut-btn.sc-vip:hover{
+      transform:translateY(-3px);border-color:rgba(255,244,196,1);filter:brightness(1.09);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.42), inset 0 -12px 20px rgba(28,20,2,.18), 0 0 36px rgba(242,214,124,.54), 0 16px 34px rgba(0,0,0,.38);
+    }
   }
   /* Quiet social-proof line under the product buttons, above the ticker. */
   .members-line{
