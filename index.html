@@ -860,6 +860,31 @@
     font-size:.99rem;color:var(--ink);
   }
   .slice-receipt .tick-up{font-weight:700}
+  /* Colour-coded headline stack: Entries blue, Targets green, Stops red */
+  .slice-lines .hl-target{color:#2fd68a}
+  .slice-lines .hl-entry{color:#7cc0ff}
+  .slice-lines .hl-stop{color:#ff5a6e}
+  /* Setup anatomy strip: wide dark card with the entry / target / stop diagram */
+  .slice-anatomy{
+    max-width:880px;margin:1.5rem auto 0;
+    background:linear-gradient(165deg, rgba(10,28,52,.92), rgba(4,13,26,.94));
+    border:1px solid rgba(110,170,255,.32);border-radius:18px;
+    padding:1.35rem 1.4rem 1.25rem;
+    box-shadow:0 18px 42px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .slice-anatomy svg{width:100%;height:auto;display:block}
+  .slice-anatomy-caption{
+    text-align:center;color:#d7ebff;margin:.95rem auto 0;
+    font-size:1rem;line-height:1.55;font-weight:600;max-width:62ch;
+  }
+  .slice-anatomy-caption .cap-entry{color:#7cc0ff}
+  .slice-anatomy-caption .cap-target{color:#2fd68a}
+  .slice-anatomy-caption .cap-stop{color:#ff5a6e}
+  @media (max-width:560px){
+    .slice-anatomy{padding:1rem .85rem 1rem}
+    .slice-anatomy-caption{font-size:.95rem}
+  }
   /* Plan cards, mdpalerts-style: plan name, centred blue price, plain
      stacked feature lines, full-width gradient Subscribe button. */
   .slice-plan-h{
@@ -2507,7 +2532,7 @@
         <div class="slice-lines">
           <p>Weekend Video Analysis</p>
           <p>Chart Posts Across the Market</p>
-          <p>Levels, Targets, Entries &amp; Stops</p>
+          <p>Levels, <span class="hl-target">Targets</span>, <span class="hl-entry">Entries</span> &amp; <span class="hl-stop">Stops</span></p>
         </div>
       </div>
       <div class="slice-ticker" aria-label="Slice Weekend Chart Club winners">
@@ -2545,6 +2570,31 @@
         </div>
       </div>
       <p class="slice-receipt"><span>Latest receipt: SMH — entry 400.06, target 473 hit, <strong class="tick-up">+18.23%</strong> in seven trading days.</span></p>
+
+      <div class="slice-anatomy" aria-label="How a Slice setup is built">
+        <svg viewBox="0 0 800 290" role="img" aria-label="Diagram of a trade setup showing a price path dipping to a stop below the entry level, then climbing through entry to a target above" preserveAspectRatio="xMidYMid meet">
+          <!-- Dashed guide lines at the three levels -->
+          <line x1="118" y1="52" x2="772" y2="52" stroke="#2fd68a" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
+          <line x1="118" y1="152" x2="772" y2="152" stroke="#7cc0ff" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
+          <line x1="118" y1="242" x2="772" y2="242" stroke="#ff5a6e" stroke-width="1.6" stroke-dasharray="7 7" opacity="0.55" />
+          <!-- Level labels -->
+          <text x="14" y="59" fill="#2fd68a" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">TARGET</text>
+          <text x="14" y="159" fill="#7cc0ff" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">ENTRY</text>
+          <text x="14" y="249" fill="#ff5a6e" font-family="Sora, system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="1.2">STOP</text>
+          <!-- Price path: dips to stop, runs through entry, climbs to target -->
+          <path d="M118 162 C 152 176, 188 208, 242 242 C 282 217, 326 186, 378 166 C 402 157, 418 153, 438 152 C 508 123, 602 84, 716 52" fill="none" stroke="#eaf4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- STOP marker -->
+          <circle cx="242" cy="242" r="17" fill="#ff5a6e" opacity="0.18" />
+          <circle cx="242" cy="242" r="9" fill="#ff5a6e" stroke="#ffffff" stroke-width="2.5" />
+          <!-- ENTRY marker -->
+          <circle cx="438" cy="152" r="17" fill="#7cc0ff" opacity="0.18" />
+          <circle cx="438" cy="152" r="9" fill="#4a9fe8" stroke="#ffffff" stroke-width="2.5" />
+          <!-- TARGET marker -->
+          <circle cx="716" cy="52" r="17" fill="#2fd68a" opacity="0.20" />
+          <circle cx="716" cy="52" r="9" fill="#2fd68a" stroke="#ffffff" stroke-width="2.5" />
+        </svg>
+        <p class="slice-anatomy-caption">Every Slice setup ships with all three - <span class="cap-entry">entry</span>, <span class="cap-target">target</span> and <span class="cap-stop">stop</span>. No guessing.</p>
+      </div>
 
       <h3 class="slice-plan-h">Choose your plan</h3>
       <div class="slice-plans">
