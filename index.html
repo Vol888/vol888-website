@@ -2404,7 +2404,7 @@
      three per row, centred, so the five lay out 3 over 2 with the
      second row centred. The Fear/Greed meter row sits below the tiles
      in both layouts. */
-  #ta-resources{scroll-margin-top:84px}
+  #ta-resources,#indicator-suite{scroll-margin-top:84px}
   .ticker-actions{
     display:flex;flex-direction:column;align-items:center;
     gap:.7rem;padding:.75rem 1.25rem 0;
@@ -2459,6 +2459,22 @@
   }
   .fg-credit{color:#9a92b5;font-family:var(--font-b);font-size:.75rem;line-height:1.4}
   .disc-details .pay{margin-top:1rem}
+  /* ---------- BACK BUTTONS — NEON YELLOW TRACE ----------
+     Every "Back to main page" button — .page-back on the Tesla, Slice
+     and SpaceX views, .vip-back and the gold-ghost back button on the
+     VIP view, .feedback-back on the feedback view — is traced with a
+     thin 1px neon yellow border and a soft outer glow. Size, shape,
+     text and text colour are unchanged; only the border/glow treatment
+     changes. These rules sit last in the sheet so they override the
+     per-view border colours (purple / blue / red / gold) defined
+     above, hover states included. */
+  .page-back,.vip-back,.feedback-back,a.btn-gold-ghost[data-main-link]{
+    border:1px solid #eaff00;
+    box-shadow:0 0 10px rgba(234,255,0,.45), 0 0 26px rgba(234,255,0,.22);
+  }
+  .page-back:hover,.vip-back:hover,.feedback-back:hover,a.btn-gold-ghost[data-main-link]:hover{
+    border-color:#eaff00;
+  }
 </style>
 </head>
 <body class="on-main">
@@ -2561,15 +2577,15 @@
      Analysis Resources panel; the second tile goes to the VIP
      Suspenders Contest page; Crossword Puzzle goes to the crossword
      page; Free TradingView Indicator goes to the indicator script page;
-     Vince's Custom Indicators goes to the Premium Indicator Suite
-     Stripe checkout -->
+     Vince's Custom Indicators opens the Premium Indicator Suite card
+     in Also available on the Tesla Chart Room page, expanded -->
 <div class="ticker-actions">
   <div class="btn-row">
   <a class="neon-tile" id="taLibraryBtn" href="#ta-resources"><span>Technical<br>Analysis<br>Library</span></a>
   <a class="neon-tile" href="/vip-suspenders-contest.html"><span>VIP<br>Suspenders<br>Contest</span></a>
   <a class="neon-tile" href="/crossword.html"><span>Crossword<br>Puzzle</span></a>
   <a class="neon-tile" href="https://www.tradingview.com/script/WLa4CboO-VinceSignalbasic/" target="_blank" rel="noopener"><span>Free<br>TradingView<br>Indicator</span></a>
-  <a class="neon-tile" href="https://buy.stripe.com/fZuaEY2gJ6bfazE2GHfUQ05" target="_blank" rel="noopener"><span>Vince's<br>Custom<br>Indicators</span></a>
+  <a class="neon-tile" id="customIndicatorsBtn" href="#indicator-suite"><span>Vince's<br>Custom<br>Indicators</span></a>
   </div>
   <div class="fg-row">
     <span class="fg-chip">Fear/Greed Meter <span id="fgScore">--</span></span>
@@ -2771,7 +2787,7 @@
     </div>
 
     <div class="acc reveal">
-                  <details class="acc-item acc-popular">
+                  <details class="acc-item acc-popular" id="indicator-suite">
         <summary><span class="acc-popular-badge" aria-hidden="true">🔥 Popular</span><h3>Premium Indicator Suite</h3><span class="tag">$3/mo add-on</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
           <p>Structure, momentum, confluence &amp; workflow tools for traders. Available as an add-on for existing X subscribers only.</p>
@@ -4697,6 +4713,26 @@
   btn.addEventListener("click", function(){
     panel.open = true;
   });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* Vince's Custom Indicators tile: same pattern as the TA Library tile
+     above — the tile's #indicator-suite hash makes the router open the
+     Tesla Chart Room (X Subscription) view and scroll to the Premium
+     Indicator Suite card in Also available; this handler expands the
+     card so it lands open. */
+  var btn = document.getElementById("customIndicatorsBtn");
+  var panel = document.getElementById("indicator-suite");
+  if (!panel) return;
+  if (btn) btn.addEventListener("click", function(){
+    panel.open = true;
+  });
+  /* Arriving directly on the #indicator-suite hash (a shared link or a
+     reload): the router has already opened the view and scrolled to the
+     card — make sure it lands expanded too. */
+  if (window.location.hash === "#indicator-suite") panel.open = true;
 })();
 </script>
 <script>
