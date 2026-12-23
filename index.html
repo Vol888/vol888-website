@@ -5106,9 +5106,14 @@
   "use strict";
   /* ---- Product-button key click ----
      One soft mechanical click per press, synthesized with the Web
-     Audio API — no audio files. Applies to the four front-page hero
-     product buttons (.shortcut-btn) and to every product page's
-     "Back to main page" button ([data-main-link] / [data-feedback-back]).
+     Audio API — no audio files. Applies ONLY to the four front-page
+     hero product buttons (.shortcut-btn) — the main four menu options
+     at the top. Nothing else on the site clicks: not the neon square
+     tiles under the ticker (including the Crossword Puzzle tile), and
+     not any product page's "Back to main page" button. (The back
+     buttons used to be wired in too, and a tap on the Crossword tile
+     could land on the crossword view's back button as that view
+     opened — that is what made the crossword square click.)
      Fires on pointerdown so the sound lands with the button's
      press-down animation; any failure is silent and never delays
      or blocks navigation.
@@ -5139,7 +5144,7 @@
          clicks twice.
        - The tick itself is a touch longer and louder (70ms,
          gain .24) so it survives first-output fade-in. */
-  var btns = document.querySelectorAll(".shortcut-btn, [data-main-link], [data-feedback-back]");
+  var btns = document.querySelectorAll(".shortcut-btn");
   if (!btns.length) return;
   var ctx = null;
   var everPlayed = false;
