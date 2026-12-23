@@ -2344,6 +2344,26 @@
     .target-wm{transition:none}
     .card,.btn{transition:none}
   }
+  /* ---------- FLOATING TA LIBRARY BUTTON ---------- */
+  /* Small fixed pill in the bottom-right corner, always in reach while
+     scrolling. Neon green on the site's dark surface with a static glow
+     only — no animation, no transition, no movement of any kind. Sits
+     below the lightbox overlays (z-index 900) so it never covers a modal. */
+  #ta-resources{scroll-margin-top:84px}
+  .ta-library-btn{
+    position:fixed;right:16px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    z-index:500;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:.55rem 1rem;border-radius:999px;
+    font-family:var(--font-b);font-size:.9rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
+    color:#39ff73;background:rgba(6,4,9,.85);
+    border:1.5px solid #39ff73;text-decoration:none;
+    box-shadow:0 0 12px rgba(57,255,115,.35), 0 0 28px rgba(57,255,115,.18), 0 8px 24px rgba(0,0,0,.45);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .ta-library-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
+  .ta-library-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
 </style>
 </head>
 <body class="on-main">
@@ -2682,7 +2702,7 @@
         </div>
       </details>
 
-      <details class="acc-item">
+      <details class="acc-item" id="ta-resources">
         <summary class="has-new"><h3>Technical Analysis Resources</h3><span class="tag-new">New</span><span class="tag">Free</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
           <p>The free technical analysis lesson series, plus a candle pattern lookup — every posted lesson card, in order. The full set also lives in the Discord.</p>
@@ -3065,6 +3085,7 @@
       <p class="sec-kicker">Everything inside</p>
       <h2 id="vip-page-h">The full VIP detail</h2>
       <p>The journal, the room, the tools and the live teaching — all of it, in one membership.</p>
+      <p>I have a passion for teaching and the markets.</p>
     </div>
 
     <div class="serve-compare">
@@ -3293,6 +3314,10 @@
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
+
+<!-- Floating TA Library shortcut: fixed bottom-right, jumps to the
+     Technical Analysis Resources panel and opens it -->
+<a class="ta-library-btn" id="taLibraryBtn" href="#ta-resources">TA Library</a>
 
 <!-- TA Basics lightbox: opened from the lesson picker in "Also available" -->
 <div class="ta-lightbox" id="taLightbox" role="dialog" aria-modal="true" aria-label="TA Basics lesson viewer" hidden>
@@ -4537,6 +4562,17 @@
   for (var j = 0; j < btns.length; j++) {
     btns[j].addEventListener("pointerdown", playClick, { passive: true });
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var btn = document.getElementById("taLibraryBtn");
+  var panel = document.getElementById("ta-resources");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", function(){
+    panel.open = true;
+  });
 })();
 </script>
 </body>
