@@ -2354,7 +2354,7 @@
     display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;
     gap:.6rem;padding:.65rem 1.25rem 0;
   }
-  .ta-library-btn,.suspenders-btn{
+  .ta-library-btn,.suspenders-btn,.disclosures-btn{
     display:inline-flex;align-items:center;justify-content:center;
     padding:.4rem .75rem;border-radius:999px;
     font-family:var(--font-b);font-size:.68rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
@@ -2363,8 +2363,11 @@
     box-shadow:0 0 9px rgba(57,255,115,.28), 0 0 20px rgba(57,255,115,.14), 0 6px 18px rgba(0,0,0,.45);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  .ta-library-btn:hover,.suspenders-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
-  .ta-library-btn:focus-visible,.suspenders-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
+  .ta-library-btn:hover,.suspenders-btn:hover,.disclosures-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
+  .ta-library-btn:focus-visible,.suspenders-btn:focus-visible,.disclosures-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
+  .disclosures-btn{list-style:none;cursor:pointer}
+  .disclosures-btn::-webkit-details-marker{display:none}
+  .disc-details .pay{margin-top:1rem}
 </style>
 </head>
 <body class="on-main">
@@ -2438,7 +2441,7 @@
     <div class="sc-slice-wrap">
       <a class="shortcut-btn sc-slice" href="#slice-page"><span class="sc-dot" aria-hidden="true"></span>Slice Chart Club</a>
       <p class="sc-slice-caption">Weekend swing setups across the market, not just Tesla.</p>
-      <p class="sc-slice-receipt">Receipt: Visa, in the June 6 Slice video - second target 437.25 hit Nov 5 at a new all-time high, +30% in five months. <a href="visa-chart.jpg" target="_blank" rel="noopener">See the Visa setup</a></p>
+      <p class="sc-slice-receipt">Receipt: <a href="visa-chart.jpg" target="_blank" rel="noopener">See the Visa setup</a></p>
     </div>
     <a class="shortcut-btn sc-spacex" href="#spacex-page" data-spacex-link>SpaceX Charting on X</a>
     <a class="shortcut-btn sc-tesla" href="#tesla-page">Tesla Charting on X</a>
@@ -2475,8 +2478,11 @@
 
   <!-- ================= FOOTER ================= -->
   <footer>
-    <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
-    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    <details class="disc-details">
+      <summary class="disclosures-btn">Disclosures</summary>
+      <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
+      <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    </details>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </main>
