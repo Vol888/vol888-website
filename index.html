@@ -1359,7 +1359,7 @@
   /* Mobile front-page refinement (<=700px only): the four product
      shortcuts form a slimmer, more premium 1-2-1 diamond — Slice
      centred on top, SpaceX and Tesla side by side in the middle, VIP
-     spanning the full width of that middle row at the bottom. Desktop
+     centred at the bottom at the same width as Slice. Desktop
      layout above is untouched. */
   @media (max-width:700px){
     .shortcut-row{
@@ -1378,11 +1378,11 @@
     .sc-slice{grid-area:top;width:58%;min-width:168px}
     .sc-spacex{grid-area:mid1}
     .sc-tesla{grid-area:mid2}
-    .sc-vip{grid-area:bottom;justify-self:stretch}
+    .sc-vip{grid-area:bottom;width:58%;min-width:168px}
   }
   /* Desktop (>700px): the same 1-2-1 diamond as mobile — Slice centred
-     on top, SpaceX and Tesla side by side, VIP spanning the full width
-     of that middle row at the bottom — scaled up for wide screens but
+     on top, SpaceX and Tesla side by side, VIP centred at the bottom
+     at the same width as Slice — scaled up for wide screens but
      kept to a centred column so the diamond silhouette matches the
      mobile hero. */
   @media (min-width:701px){
@@ -1397,7 +1397,7 @@
     .sc-slice{grid-area:top;width:56%}
     .sc-spacex{grid-area:mid1}
     .sc-tesla{grid-area:mid2}
-    .sc-vip{grid-area:bottom;justify-self:stretch}
+    .sc-vip{grid-area:bottom;width:56%}
   }
   /* Premium finish for the four front-page product buttons: each keeps
      its own product colour, text, size, padding, shape and place in the
@@ -1682,13 +1682,6 @@
   @media (prefers-reduced-motion: reduce){
     .shortcut-btn{transition:none}
   }
-  /* VIP Club full-span, guaranteed by construction: the button stretches
-     to its grid area (the full "bottom bottom" row) instead of relying on
-     a percentage width resolving against that area, and this selector
-     outranks every other width rule for the button — so its left and
-     right edges stay flush with the combined SpaceX + Tesla span above
-     it at phone and desktop widths alike. */
-  .shortcut-row .sc-vip{justify-self:stretch;width:auto}
   /* Quiet social-proof line under the product buttons, above the ticker. */
   .members-line{
     color:var(--ink-3);font-size:.95rem;font-weight:600;letter-spacing:.02em;
