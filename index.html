@@ -2354,10 +2354,15 @@
   /* ---------- NEON BUTTONS UNDER THE TICKER ---------- */
   /* Neon green pills in the normal page flow directly under the homepage
      ticker, centred. Static glow only — no animation, no transition,
-     no movement of any kind. The four shortcut buttons sit in one
-     horizontal row on wide screens and stack vertically, one per row,
-     at 600px and under; the Fear/Greed meter row sits below them in
-     both layouts. */
+     no movement of any kind. All four shortcut buttons are exactly the
+     same size: a fixed 176px width, the natural tight width of the
+     longest label (Technical Analysis Library at the .68rem font and
+     standard padding, measured 174px, plus ~2px slack so it never
+     clips); shorter labels simply sit centred with more room inside.
+     The four sit in one horizontal row on wide screens and stack
+     vertically, centred at that same width, whenever the row cannot
+     fit (600px and under, and the in-between band up to 780px); the
+     Fear/Greed meter row sits below them in both layouts. */
   #ta-resources{scroll-margin-top:84px}
   .ticker-actions{
     display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
@@ -2368,17 +2373,16 @@
     display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:.6rem;
   }
   .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
-    flex:1 1 0;min-width:0;text-align:center;
+    flex:0 0 auto;width:176px;text-align:center;white-space:nowrap;
   }
-  @media (min-width:601px) and (max-width:900px){
-    .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
-      font-size:.6rem;padding:.4rem .45rem;
+  @media (min-width:601px) and (max-width:780px){
+    .btn-row{
+      flex-direction:column;align-items:center;
     }
   }
   @media (max-width:600px){
     .btn-row{
-      flex-direction:column;align-items:stretch;
-      width:100%;max-width:360px;margin-inline:auto;
+      flex-direction:column;align-items:center;
     }
     .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
       font-size:.68rem;
