@@ -1312,8 +1312,8 @@
   .shortcut-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
     flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;
-    min-height:72px;padding:1.15rem 1.1rem;border-radius:999px;text-decoration:none;
-    font-family:var(--font-b);font-weight:800;font-size:1.24rem;
+    min-height:65px;padding:1.03rem .99rem;border-radius:999px;text-decoration:none;
+    font-family:var(--font-b);font-weight:800;font-size:1.12rem;
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
   }
   @media (max-width:1100px){
@@ -2402,13 +2402,15 @@
   }
   /* ---------- NEON SQUARE TILES UNDER THE TICKER ---------- */
   /* Neon green square tiles in the normal page flow directly under the
-     homepage ticker, centred. Static glow only. All four tiles are
-     identical by construction: one shared fixed square size (140px by
-     140px) on the shared .neon-tile rule, identical padding, border,
+     homepage ticker, centred. Static glow only. All five tiles are
+     identical by construction: one shared fixed square size (110px by
+     110px) on the shared .neon-tile rule, identical padding, border,
      fill and glow, with each label centred inside in stacked lines.
-     Wide screens get one horizontal row of four; at 600px and under
-     the row becomes a centred 2x2 grid at that same square size. The
-     Fear/Greed meter row sits below the tiles in both layouts. */
+     Wide screens get one horizontal row of five at that full size; at
+     600px and under the tiles shrink to a shared 100px square and wrap
+     three per row, centred, so the five lay out 3 over 2 with the
+     second row centred. The Fear/Greed meter row sits below the tiles
+     in both layouts. */
   #ta-resources{scroll-margin-top:84px}
   .ticker-actions{
     display:flex;flex-direction:column;align-items:center;
@@ -2419,10 +2421,10 @@
     width:100%;
   }
   .neon-tile{
-    flex:0 0 140px;width:140px;height:140px;box-sizing:border-box;
+    flex:0 0 110px;width:110px;height:110px;box-sizing:border-box;
     display:flex;align-items:center;justify-content:center;
-    padding:.85rem .7rem;border-radius:18px;
-    font-family:var(--font-b);font-size:.86rem;font-weight:800;letter-spacing:.02em;line-height:1.35;
+    padding:.7rem .5rem;border-radius:16px;
+    font-family:var(--font-b);font-size:.78rem;font-weight:800;letter-spacing:.02em;line-height:1.35;
     color:#39ff73;background:rgba(6,4,9,.88);
     border:1.5px solid #39ff73;text-decoration:none;text-align:center;
     box-shadow:0 0 9px rgba(57,255,115,.28), 0 0 20px rgba(57,255,115,.14), 0 6px 18px rgba(0,0,0,.45);
@@ -2432,9 +2434,12 @@
   .neon-tile:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
   @media (max-width:600px){
     .btn-row{
-      display:grid;grid-template-columns:repeat(2,140px);justify-content:center;gap:.65rem;
+      display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
     }
-    .neon-tile{flex:none}
+    .neon-tile{
+      flex:0 0 100px;width:100px;height:100px;
+      padding:.55rem .4rem;font-size:.7rem;line-height:1.3;
+    }
   }
   .disclosures-btn{
     display:inline-flex;align-items:center;justify-content:center;
@@ -2562,13 +2567,16 @@
 <!-- Neon square tiles under the ticker: TA Library opens the Technical
      Analysis Resources panel; the second tile goes to the VIP
      Suspenders Contest page; Crossword Puzzle goes to the crossword
-     page; Free TradingView Indicator goes to the indicator script page -->
+     page; Free TradingView Indicator goes to the indicator script page;
+     Vince's Custom Indicators goes to the Premium Indicator Suite
+     Stripe checkout -->
 <div class="ticker-actions">
   <div class="btn-row">
   <a class="neon-tile" id="taLibraryBtn" href="#ta-resources"><span>Technical<br>Analysis<br>Library</span></a>
   <a class="neon-tile" href="/vip-suspenders-contest.html"><span>VIP<br>Suspenders<br>Contest</span></a>
   <a class="neon-tile" href="/crossword.html"><span>Crossword<br>Puzzle</span></a>
   <a class="neon-tile" href="https://www.tradingview.com/script/WLa4CboO-VinceSignalbasic/" target="_blank" rel="noopener"><span>Free<br>TradingView<br>Indicator</span></a>
+  <a class="neon-tile" href="https://buy.stripe.com/fZuaEY2gJ6bfazE2GHfUQ05" target="_blank" rel="noopener"><span>Vince's<br>Custom<br>Indicators</span></a>
   </div>
   <div class="fg-row">
     <span class="fg-chip">Fear/Greed Meter <span id="fgScore">--</span></span>
