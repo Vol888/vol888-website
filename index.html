@@ -1161,6 +1161,46 @@
   .pattern-display-imgbtn{width:min(100%,420px)}
   .pattern-display-imgbtn img{aspect-ratio:4/5;object-fit:contain;background:#000}
 
+  /* ---------- TA LIBRARY SEARCH ---------- */
+  /* Slim search at the top of the Technical Analysis Resources panel:
+     a dark field with a neon green border; as the visitor types, a
+     dropdown of matching lessons and candle patterns drops below it.
+     Results are built from the panel's own pickers, so they always
+     match the library's real content. */
+  .ta-search{position:relative;margin:0 0 1.15rem}
+  .ta-search-input{
+    width:100%;min-height:48px;padding:.7rem 1rem;border-radius:12px;
+    background:rgba(0,0,0,.38);border:1.5px solid #39ff73;
+    color:#39ff73;font-family:var(--font-b);font-size:1rem;font-weight:600;
+    outline:none;box-shadow:0 0 9px rgba(57,255,115,.22);
+  }
+  .ta-search-input::placeholder{color:rgba(57,255,115,.55);font-weight:500}
+  .ta-search-input:focus{box-shadow:0 0 0 3px rgba(57,255,115,.22), 0 0 20px rgba(57,255,115,.25)}
+  .ta-search-results{
+    position:absolute;left:0;right:0;top:calc(100% + .4rem);z-index:60;
+    max-height:320px;overflow-y:auto;overflow-x:hidden;
+    background:#0d0718;border:1.5px solid #39ff73;border-radius:12px;
+    box-shadow:0 18px 42px rgba(0,0,0,.55), 0 0 20px rgba(57,255,115,.18);
+  }
+  .ta-search-item{
+    display:flex;align-items:center;gap:.8rem;width:100%;box-sizing:border-box;
+    padding:.7rem .9rem;color:#f4f1fa;text-decoration:none;
+    font-family:var(--font-b);font-size:.96rem;font-weight:600;line-height:1.35;
+    border-bottom:1px solid rgba(57,255,115,.14);
+  }
+  .ta-search-item:last-child{border-bottom:none}
+  .ta-search-item:hover,.ta-search-item:focus-visible{background:rgba(57,255,115,.10)}
+  .ta-search-item:focus-visible{outline:2px solid #39ff73;outline-offset:-2px}
+  .ta-search-item-title{flex:1;min-width:0;overflow-wrap:break-word}
+  .ta-search-tag{
+    flex:none;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:#39ff73;border:1px solid rgba(57,255,115,.55);border-radius:999px;padding:.18rem .55rem;line-height:1.3;
+  }
+  .ta-search-none{
+    padding:.7rem .9rem;color:var(--ink-2);
+    font-family:var(--font-b);font-size:.96rem;line-height:1.35;
+  }
+
   /* ---------- TA BASICS LIGHTBOX ---------- */
   .ta-lightbox{
     position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;
@@ -1338,7 +1378,7 @@
     .sc-slice{grid-area:top;width:58%;min-width:168px}
     .sc-spacex{grid-area:mid1}
     .sc-tesla{grid-area:mid2}
-    .sc-vip{grid-area:bottom;width:100%}
+    .sc-vip{grid-area:bottom;justify-self:stretch}
   }
   /* Desktop (>700px): the same 1-2-1 diamond as mobile — Slice centred
      on top, SpaceX and Tesla side by side, VIP spanning the full width
@@ -1357,7 +1397,7 @@
     .sc-slice{grid-area:top;width:56%}
     .sc-spacex{grid-area:mid1}
     .sc-tesla{grid-area:mid2}
-    .sc-vip{grid-area:bottom;width:100%}
+    .sc-vip{grid-area:bottom;justify-self:stretch}
   }
   /* Premium finish for the four front-page product buttons: each keeps
      its own product colour, text, size, padding, shape and place in the
@@ -1642,6 +1682,13 @@
   @media (prefers-reduced-motion: reduce){
     .shortcut-btn{transition:none}
   }
+  /* VIP Club full-span, guaranteed by construction: the button stretches
+     to its grid area (the full "bottom bottom" row) instead of relying on
+     a percentage width resolving against that area, and this selector
+     outranks every other width rule for the button — so its left and
+     right edges stay flush with the combined SpaceX + Tesla span above
+     it at phone and desktop widths alike. */
+  .shortcut-row .sc-vip{justify-self:stretch;width:auto}
   /* Quiet social-proof line under the product buttons, above the ticker. */
   .members-line{
     color:var(--ink-3);font-size:.95rem;font-weight:600;letter-spacing:.02em;
@@ -2353,59 +2400,53 @@
     .target-wm{transition:none}
     .card,.btn{transition:none}
   }
-  /* ---------- NEON BUTTONS UNDER THE TICKER ---------- */
-  /* Neon green pills in the normal page flow directly under the homepage
-     ticker, centred. Static glow only — no animation, no transition,
-     no movement of any kind. All four shortcut buttons are exact
-     replicas of each other by construction: one shared fixed width
-     (176px, the tight width of the longest label, Technical Analysis
-     Library) AND one shared fixed height (2rem), border-box, identical
-     padding, flex-centred labels on a single line at a .63rem font so
-     the longest label fits comfortably; shorter labels simply sit
-     centred with more room inside. The four sit in one horizontal row
-     on wide screens and stack vertically, centred at that same size,
-     whenever the row cannot fit (600px and under, and the in-between
-     band up to 780px); the Fear/Greed meter row sits below them in
-     both layouts. */
+  /* ---------- NEON SQUARE TILES UNDER THE TICKER ---------- */
+  /* Neon green square tiles in the normal page flow directly under the
+     homepage ticker, centred. Static glow only. All four tiles are
+     identical by construction: one shared fixed square size (140px by
+     140px) on the shared .neon-tile rule, identical padding, border,
+     fill and glow, with each label centred inside in stacked lines.
+     Wide screens get one horizontal row of four; at 600px and under
+     the row becomes a centred 2x2 grid at that same square size. The
+     Fear/Greed meter row sits below the tiles in both layouts. */
   #ta-resources{scroll-margin-top:84px}
   .ticker-actions{
-    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
-    gap:.6rem;padding:.65rem 1.25rem 0;
+    display:flex;flex-direction:column;align-items:center;
+    gap:.7rem;padding:.75rem 1.25rem 0;
   }
   .btn-row{
-    flex:0 0 100%;width:100%;
-    display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:.6rem;
+    display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.65rem;
+    width:100%;
   }
-  .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
-    flex:0 0 auto;width:176px;height:2rem;box-sizing:border-box;
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:.4rem .75rem;font-size:.63rem;line-height:1;
-    text-align:center;white-space:nowrap;
-  }
-  @media (min-width:601px) and (max-width:780px){
-    .btn-row{
-      flex-direction:column;align-items:center;
-    }
-  }
-  @media (max-width:600px){
-    .btn-row{
-      flex-direction:column;align-items:center;
-    }
-  }
-  .ta-library-btn,.suspenders-btn,.crossword-btn,.calculator-btn,.disclosures-btn{
-    display:inline-flex;align-items:center;justify-content:center;
-    padding:.4rem .75rem;border-radius:999px;
-    font-family:var(--font-b);font-size:.68rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
-    color:#39ff73;background:rgba(6,4,9,.85);
-    border:1.5px solid #39ff73;text-decoration:none;
+  .neon-tile{
+    flex:0 0 140px;width:140px;height:140px;box-sizing:border-box;
+    display:flex;align-items:center;justify-content:center;
+    padding:.85rem .7rem;border-radius:18px;
+    font-family:var(--font-b);font-size:.86rem;font-weight:800;letter-spacing:.02em;line-height:1.35;
+    color:#39ff73;background:rgba(6,4,9,.88);
+    border:1.5px solid #39ff73;text-decoration:none;text-align:center;
     box-shadow:0 0 9px rgba(57,255,115,.28), 0 0 20px rgba(57,255,115,.14), 0 6px 18px rgba(0,0,0,.45);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  .ta-library-btn:hover,.suspenders-btn:hover,.crossword-btn:hover,.calculator-btn:hover,.disclosures-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
-  .ta-library-btn:focus-visible,.suspenders-btn:focus-visible,.crossword-btn:focus-visible,.calculator-btn:focus-visible,.disclosures-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
-  .disclosures-btn{list-style:none;cursor:pointer}
+  .neon-tile:hover{color:#39ff73;background:rgba(6,4,9,.96)}
+  .neon-tile:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
+  @media (max-width:600px){
+    .btn-row{
+      display:grid;grid-template-columns:repeat(2,140px);justify-content:center;gap:.65rem;
+    }
+    .neon-tile{flex:none}
+  }
+  .disclosures-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:.4rem .75rem;border-radius:999px;
+    font-family:var(--font-b);font-size:.68rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
+    color:#9a92b5;background:rgba(6,4,9,.85);
+    border:1.5px solid #9a92b5;text-decoration:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 12px rgba(154,146,181,.15);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    list-style:none;cursor:pointer;
+  }
   .disclosures-btn::-webkit-details-marker{display:none}
-  .disclosures-btn{color:#9a92b5;border-color:#9a92b5;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 12px rgba(154,146,181,.15)}
   .disclosures-btn:hover{color:#9a92b5}
   .disclosures-btn:focus-visible{outline:2px solid #9a92b5;outline-offset:3px}
   .fg-row{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem}
@@ -2420,53 +2461,6 @@
   }
   .fg-credit{color:#9a92b5;font-family:var(--font-b);font-size:.75rem;line-height:1.4}
   .disc-details .pay{margin-top:1rem}
-  /* ---------- TRADE CALCULATOR VIEW ---------- */
-  /* Position size calculator: a two-column field grid in the contest
-     form's field style, over a results card. All maths runs locally in
-     the page script — no external calls. */
-  .calc-wrap{max-width:760px;margin:2.2rem auto 2.6rem}
-  .calc-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  .calc-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
-  .calc-field label{
-    font-family:var(--font-b);font-size:.74rem;font-weight:600;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--purple-soft);
-  }
-  .calc-field input{
-    width:100%;min-height:52px;padding:.75rem 1rem;border-radius:12px;
-    background:rgba(0,0,0,.38);border:1px solid rgba(183,148,255,.35);
-    color:#fff;font-family:var(--font-b);font-size:1rem;font-weight:600;
-    outline:none;transition:border-color .2s ease, box-shadow .2s ease;
-  }
-  .calc-field input::placeholder{color:var(--ink-3);font-weight:500}
-  .calc-field input:focus{
-    border-color:var(--purple-hi);
-    box-shadow:0 0 0 3px rgba(155,92,255,.28), 0 0 22px rgba(104,38,190,.35);
-  }
-  .calc-results{
-    margin-top:1.6rem;padding:1.4rem 1.5rem;border-radius:16px;
-    background:rgba(0,0,0,.38);border:1px solid rgba(183,148,255,.35);
-  }
-  .calc-prompt{margin:0;text-align:center;color:var(--ink-2);font-size:1rem;line-height:1.6}
-  .calc-grid{margin:0;display:grid;gap:0}
-  .calc-row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-    padding:.65rem 0;border-bottom:1px solid rgba(183,148,255,.18);
-  }
-  .calc-row:last-child{border-bottom:none}
-  .calc-row dt{
-    font-family:var(--font-b);font-size:.78rem;font-weight:600;letter-spacing:.08em;
-    text-transform:uppercase;color:var(--purple-soft);
-  }
-  .calc-row dd{
-    margin:0;font-family:var(--font-m);font-size:1.08rem;font-weight:700;color:#fff;
-    text-align:right;white-space:nowrap;
-  }
-  .calc-row dd.calc-long{color:#39ff73}
-  .calc-row dd.calc-short{color:#ff8296}
-  @media (max-width:560px){
-    .calc-form{grid-template-columns:1fr}
-    .calc-results{padding:1.1rem 1.1rem}
-  }
 </style>
 </head>
 <body class="on-main">
@@ -2565,16 +2559,16 @@
   </div>
 </div>
 
-<!-- Neon shortcuts under the ticker: TA Library opens the Technical
-     Analysis Resources panel; the second button goes to the VIP
+<!-- Neon square tiles under the ticker: TA Library opens the Technical
+     Analysis Resources panel; the second tile goes to the VIP
      Suspenders Contest page; Crossword Puzzle goes to the crossword
-     page; Trade Calculator opens the position size calculator view -->
+     page; Free TradingView Indicator goes to the indicator script page -->
 <div class="ticker-actions">
   <div class="btn-row">
-  <a class="ta-library-btn" id="taLibraryBtn" href="#ta-resources">Technical Analysis Library</a>
-  <a class="suspenders-btn" href="/vip-suspenders-contest.html">VIP Suspenders Contest</a>
-  <a class="crossword-btn" href="/crossword.html">Crossword Puzzle</a>
-  <a class="calculator-btn" href="#trade-calculator">Trade Calculator</a>
+  <a class="neon-tile" id="taLibraryBtn" href="#ta-resources"><span>Technical<br>Analysis<br>Library</span></a>
+  <a class="neon-tile" href="/vip-suspenders-contest.html"><span>VIP<br>Suspenders<br>Contest</span></a>
+  <a class="neon-tile" href="/crossword.html"><span>Crossword<br>Puzzle</span></a>
+  <a class="neon-tile" href="https://www.tradingview.com/script/WLa4CboO-VinceSignalbasic/" target="_blank" rel="noopener"><span>Free<br>TradingView<br>Indicator</span></a>
   </div>
   <div class="fg-row">
     <span class="fg-chip">Fear/Greed Meter <span id="fgScore">--</span></span>
@@ -2594,54 +2588,6 @@
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </main>
-
-<!-- ================= TRADE CALCULATOR PAGE (separate view, linked from the neon button under the ticker) ================= -->
-<div id="calculatorPage" class="sub-page" hidden>
-  <div class="page-hero">
-    <p style="margin:0 0 1.4rem"><a class="page-back" href="#hero" data-main-link>← Back to main page</a></p>
-    <p class="sec-kicker">Position size calculator</p>
-    <h1>Trade Calculator</h1>
-    <p class="page-sub">Size the trade before you take it - risk first, size second.</p>
-  </div>
-
-  <section class="calc-wrap" aria-label="Trade Calculator">
-    <form class="calc-form" id="calcForm" novalidate>
-      <div class="calc-field">
-        <label for="calcAccount">Account size ($)</label>
-        <input id="calcAccount" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 25000" autocomplete="off">
-      </div>
-      <div class="calc-field">
-        <label for="calcRisk">Risk (%)</label>
-        <input id="calcRisk" type="number" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
-      </div>
-      <div class="calc-field">
-        <label for="calcEntry">Entry price</label>
-        <input id="calcEntry" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 100.00" autocomplete="off">
-      </div>
-      <div class="calc-field">
-        <label for="calcStop">Stop price</label>
-        <input id="calcStop" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 97.50" autocomplete="off">
-      </div>
-      <div class="calc-field">
-        <label for="calcTarget">Target price (optional)</label>
-        <input id="calcTarget" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 105.00" autocomplete="off">
-      </div>
-    </form>
-
-    <div class="calc-results" aria-live="polite">
-      <p class="calc-prompt" id="calcPrompt">Enter your account size, entry and stop to size the trade.</p>
-      <dl class="calc-grid" id="calcGrid" hidden>
-        <div class="calc-row"><dt>Direction</dt><dd id="calcDirection">—</dd></div>
-        <div class="calc-row"><dt>Risk per share</dt><dd id="calcRiskPerUnit">—</dd></div>
-        <div class="calc-row"><dt>Position size</dt><dd id="calcShares">—</dd></div>
-        <div class="calc-row"><dt>Total position value</dt><dd id="calcTotalValue">—</dd></div>
-        <div class="calc-row"><dt>Risk at stop</dt><dd id="calcDollarRisk">—</dd></div>
-        <div class="calc-row" id="calcRrRow" hidden><dt>Risk / reward</dt><dd id="calcRr">—</dd></div>
-        <div class="calc-row" id="calcRewardRow" hidden><dt>Reward at target</dt><dd id="calcDollarReward">—</dd></div>
-      </dl>
-    </div>
-  </section>
-</div>
 
 <!-- ================= TESLA CHART ROOM PAGE (separate view, linked from the hero buttons and jump bar) ================= -->
 <div id="teslaPage" class="sub-page" hidden>
@@ -2876,6 +2822,11 @@
       <details class="acc-item" id="ta-resources">
         <summary class="has-new"><h3>Technical Analysis Resources</h3><span class="tag-new">New</span><span class="tag">Free</span><span class="acc-chev" aria-hidden="true">▾</span></summary>
         <div class="acc-body">
+          <div class="ta-search">
+            <label class="ta-picker-label" for="taSearchInput">Search the library</label>
+            <input class="ta-search-input" id="taSearchInput" type="search" placeholder="Search lessons, patterns..." autocomplete="off" aria-label="Search lessons and patterns">
+            <div class="ta-search-results" id="taSearchResults" role="listbox" aria-label="Search results" hidden></div>
+          </div>
           <p>The free technical analysis lesson series, plus a candle pattern lookup — every posted lesson card, in order. The full set also lives in the Discord.</p>
           <div class="ta-picker">
             <label class="ta-picker-label" for="taSelect">Pick a lesson</label>
@@ -3651,8 +3602,7 @@
   var slicePage = document.getElementById("slicePage");
   var spacexPage = document.getElementById("spacexPage");
   var teslaPage = document.getElementById("teslaPage");
-  var calculatorPage = document.getElementById("calculatorPage");
-  var pageViews = [vipPage, feedbackPage, slicePage, spacexPage, teslaPage, calculatorPage];
+  var pageViews = [vipPage, feedbackPage, slicePage, spacexPage, teslaPage];
   var mainWrap = document.querySelector("main.wrap");
   var heroEl = document.getElementById("hero");
   var tickerEl = document.querySelector(".ticker");
@@ -3687,8 +3637,7 @@
   function showMainPage(){ showView(null); }
   var PAGE_HASH = {
     "#vip-page": vipPage, "#feedback": feedbackPage,
-    "#slice-page": slicePage, "#spacex-page": spacexPage, "#tesla-page": teslaPage,
-    "#trade-calculator": calculatorPage
+    "#slice-page": slicePage, "#spacex-page": spacexPage, "#tesla-page": teslaPage
   };
   function routeVip(){
     var h = window.location.hash;
@@ -4750,75 +4699,97 @@
 })();
 </script>
 <script>
-/* ---- Trade Calculator: position sizing, computed locally on every
-   keystroke. Direction is automatic — entry above the stop is long,
-   below it is short. Position size is the account risk dollars divided
-   by the risk per share, rounded DOWN to whole shares. Empty fields,
-   or an entry equal to the stop, show the fill-in prompt instead of
-   numbers — never NaN. ---- */
+/* ---- TA Library search: a slim search at the top of the Technical
+   Analysis Resources panel. The index is built from the panel's own
+   pickers (every TA Basics lesson in #taSelect and every candle
+   pattern in #patternSelect), so results always match the library's
+   real content and each result drives the same picker the library
+   itself uses. Matching is a case-insensitive substring test on the
+   titles. An empty query shows nothing; a query with no matches
+   shows one plain "No match" line. ---- */
 (function(){
   "use strict";
-  var form = document.getElementById("calcForm");
-  if (!form) return;
-  var accountEl = document.getElementById("calcAccount");
-  var riskEl = document.getElementById("calcRisk");
-  var entryEl = document.getElementById("calcEntry");
-  var stopEl = document.getElementById("calcStop");
-  var targetEl = document.getElementById("calcTarget");
-  var promptEl = document.getElementById("calcPrompt");
-  var gridEl = document.getElementById("calcGrid");
-  var directionEl = document.getElementById("calcDirection");
-  var riskPerUnitEl = document.getElementById("calcRiskPerUnit");
-  var sharesEl = document.getElementById("calcShares");
-  var totalValueEl = document.getElementById("calcTotalValue");
-  var dollarRiskEl = document.getElementById("calcDollarRisk");
-  var rrRowEl = document.getElementById("calcRrRow");
-  var rrEl = document.getElementById("calcRr");
-  var rewardRowEl = document.getElementById("calcRewardRow");
-  var dollarRewardEl = document.getElementById("calcDollarReward");
-  function num(el){
-    var v = parseFloat(el.value);
-    return isFinite(v) ? v : NaN;
-  }
-  function money(v){
-    return "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  }
-  function update(){
-    var account = num(accountEl), riskPct = num(riskEl);
-    var entry = num(entryEl), stop = num(stopEl), target = num(targetEl);
-    var valid = account > 0 && riskPct > 0 && entry > 0 && stop > 0 && entry !== stop;
-    if (!valid) {
-      promptEl.hidden = false;
-      gridEl.hidden = true;
-      return;
-    }
-    var long = entry > stop;
-    var riskPerUnit = Math.abs(entry - stop);
-    var riskDollars = account * riskPct / 100;
-    var shares = Math.floor(riskDollars / riskPerUnit);
-    promptEl.hidden = true;
-    gridEl.hidden = false;
-    directionEl.textContent = long ? "Long" : "Short";
-    directionEl.className = long ? "calc-long" : "calc-short";
-    riskPerUnitEl.textContent = money(riskPerUnit);
-    sharesEl.textContent = shares.toLocaleString("en-US") + (shares === 1 ? " share" : " shares");
-    totalValueEl.textContent = money(shares * entry);
-    dollarRiskEl.textContent = money(shares * riskPerUnit);
-    var rewardPerUnit = long ? target - entry : entry - target;
-    var showTarget = isFinite(target) && target > 0 && rewardPerUnit > 0;
-    rrRowEl.hidden = !showTarget;
-    rewardRowEl.hidden = !showTarget;
-    if (showTarget) {
-      rrEl.textContent = "1 : " + (rewardPerUnit / riskPerUnit).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-      dollarRewardEl.textContent = money(shares * rewardPerUnit);
-    }
-  }
-  [accountEl, riskEl, entryEl, stopEl, targetEl].forEach(function(el){
-    el.addEventListener("input", update);
-    el.addEventListener("change", update);
+  var input = document.getElementById("taSearchInput");
+  var results = document.getElementById("taSearchResults");
+  var panel = document.getElementById("ta-resources");
+  var taSelect = document.getElementById("taSelect");
+  var patternSelect = document.getElementById("patternSelect");
+  if (!input || !results || !taSelect || !patternSelect) return;
+  var index = [];
+  Array.prototype.forEach.call(taSelect.options, function(opt){
+    if (!opt.value) return;
+    index.push({
+      title: opt.textContent.replace(/^\d+\.\s*/, ""),
+      type: "TA Lesson",
+      kind: "lesson",
+      value: opt.value
+    });
   });
-  form.addEventListener("submit", function(e){ e.preventDefault(); });
-  update();
+  Array.prototype.forEach.call(patternSelect.options, function(opt){
+    if (!opt.value) return;
+    index.push({
+      title: opt.textContent,
+      type: "Pattern",
+      kind: "pattern",
+      value: opt.value
+    });
+  });
+  function hide(){
+    results.hidden = true;
+    results.textContent = "";
+  }
+  function pick(item){
+    if (panel) panel.open = true;
+    var select = item.kind === "lesson" ? taSelect : patternSelect;
+    var display = document.getElementById(item.kind === "lesson" ? "taDisplay" : "patternDisplay");
+    select.value = item.value;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    hide();
+    if (display) setTimeout(function(){ display.scrollIntoView({ block: "nearest" }); }, 30);
+  }
+  function render(){
+    var q = input.value.trim().toLowerCase();
+    if (!q) { hide(); return; }
+    var matches = index.filter(function(item){
+      return item.title.toLowerCase().indexOf(q) !== -1;
+    });
+    results.textContent = "";
+    if (!matches.length) {
+      var none = document.createElement("div");
+      none.className = "ta-search-none";
+      none.textContent = "No match";
+      results.appendChild(none);
+    } else {
+      matches.forEach(function(item){
+        var a = document.createElement("a");
+        a.className = "ta-search-item";
+        a.href = "#ta-resources";
+        a.setAttribute("role", "option");
+        var title = document.createElement("span");
+        title.className = "ta-search-item-title";
+        title.textContent = item.title;
+        var tag = document.createElement("span");
+        tag.className = "ta-search-tag";
+        tag.textContent = item.type;
+        a.appendChild(title);
+        a.appendChild(tag);
+        a.addEventListener("click", function(e){
+          e.preventDefault();
+          pick(item);
+        });
+        results.appendChild(a);
+      });
+    }
+    results.hidden = false;
+  }
+  input.addEventListener("input", render);
+  input.addEventListener("focus", render);
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Escape") hide();
+  });
+  document.addEventListener("click", function(e){
+    if (!results.hidden && e.target !== input && !results.contains(e.target)) hide();
+  });
 })();
 </script>
 <script>
