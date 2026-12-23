@@ -2354,12 +2354,35 @@
   /* ---------- NEON BUTTONS UNDER THE TICKER ---------- */
   /* Neon green pills in the normal page flow directly under the homepage
      ticker, centred. Static glow only — no animation, no transition,
-     no movement of any kind. They wrap onto separate lines on narrow
-     screens so they never overlap. */
+     no movement of any kind. The four shortcut buttons sit in one
+     horizontal row on wide screens and stack vertically, one per row,
+     at 600px and under; the Fear/Greed meter row sits below them in
+     both layouts. */
   #ta-resources{scroll-margin-top:84px}
   .ticker-actions{
     display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
     gap:.6rem;padding:.65rem 1.25rem 0;
+  }
+  .btn-row{
+    flex:0 0 100%;width:100%;
+    display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:.6rem;
+  }
+  .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
+    flex:1 1 0;min-width:0;text-align:center;
+  }
+  @media (min-width:601px) and (max-width:900px){
+    .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
+      font-size:.6rem;padding:.4rem .45rem;
+    }
+  }
+  @media (max-width:600px){
+    .btn-row{
+      flex-direction:column;align-items:stretch;
+      width:100%;max-width:360px;margin-inline:auto;
+    }
+    .btn-row .ta-library-btn,.btn-row .suspenders-btn,.btn-row .crossword-btn,.btn-row .calculator-btn{
+      font-size:.68rem;
+    }
   }
   .ta-library-btn,.suspenders-btn,.crossword-btn,.calculator-btn,.disclosures-btn{
     display:inline-flex;align-items:center;justify-content:center;
@@ -2539,10 +2562,12 @@
      Suspenders Contest page; Crossword Puzzle goes to the crossword
      page; Trade Calculator opens the position size calculator view -->
 <div class="ticker-actions">
+  <div class="btn-row">
   <a class="ta-library-btn" id="taLibraryBtn" href="#ta-resources">Technical Analysis Library</a>
   <a class="suspenders-btn" href="/vip-suspenders-contest.html">VIP Suspenders Contest</a>
   <a class="crossword-btn" href="/crossword.html">Crossword Puzzle</a>
   <a class="calculator-btn" href="#trade-calculator">Trade Calculator</a>
+  </div>
   <div class="fg-row">
     <span class="fg-chip">Fear/Greed Meter <span id="fgScore">--</span></span>
     <span class="fg-credit">Powered by CNN</span>
