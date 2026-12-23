@@ -2344,16 +2344,17 @@
     .target-wm{transition:none}
     .card,.btn{transition:none}
   }
-  /* ---------- FLOATING TA LIBRARY BUTTON ---------- */
-  /* Small fixed pill in the bottom-right corner, always in reach while
-     scrolling. Neon green on the site's dark surface with a static glow
-     only — no animation, no transition, no movement of any kind. Sits
-     below the lightbox overlays (z-index 900) so it never covers a modal. */
+  /* ---------- NEON BUTTONS UNDER THE TICKER ---------- */
+  /* Neon green pills in the normal page flow directly under the homepage
+     ticker, right-aligned. Static glow only — no animation, no transition,
+     no movement of any kind. They wrap onto separate lines on narrow
+     screens so they never overlap. */
   #ta-resources{scroll-margin-top:84px}
-  .ta-library-btn{
-    position:fixed;right:16px;
-    bottom:calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    z-index:500;
+  .ticker-actions{
+    display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+    gap:.6rem;padding:.65rem 1.25rem 0;
+  }
+  .ta-library-btn,.suspenders-btn{
     display:inline-flex;align-items:center;justify-content:center;
     padding:.55rem 1rem;border-radius:999px;
     font-family:var(--font-b);font-size:.9rem;font-weight:800;letter-spacing:.02em;line-height:1.2;
@@ -2362,8 +2363,8 @@
     box-shadow:0 0 12px rgba(57,255,115,.35), 0 0 28px rgba(57,255,115,.18), 0 8px 24px rgba(0,0,0,.45);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
-  .ta-library-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
-  .ta-library-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
+  .ta-library-btn:hover,.suspenders-btn:hover{color:#39ff73;background:rgba(6,4,9,.92)}
+  .ta-library-btn:focus-visible,.suspenders-btn:focus-visible{outline:2px solid #39ff73;outline-offset:3px}
 </style>
 </head>
 <body class="on-main">
@@ -2460,6 +2461,14 @@
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX Charting Room $99 per year</span></span>
   </div>
+</div>
+
+<!-- Neon shortcuts under the ticker: TA Library opens the Technical
+     Analysis Resources panel; the second button goes to the VIP
+     Suspenders Contest page -->
+<div class="ticker-actions">
+  <a class="ta-library-btn" id="taLibraryBtn" href="#ta-resources">TA Library</a>
+  <a class="suspenders-btn" href="/vip-suspenders-contest.html">VIP Suspenders Contest</a>
 </div>
 
 <main class="wrap">
@@ -3314,10 +3323,6 @@
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
-
-<!-- Floating TA Library shortcut: fixed bottom-right, jumps to the
-     Technical Analysis Resources panel and opens it -->
-<a class="ta-library-btn" id="taLibraryBtn" href="#ta-resources">TA Library</a>
 
 <!-- TA Basics lightbox: opened from the lesson picker in "Also available" -->
 <div class="ta-lightbox" id="taLightbox" role="dialog" aria-modal="true" aria-label="TA Basics lesson viewer" hidden>
