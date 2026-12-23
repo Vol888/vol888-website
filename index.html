@@ -2746,12 +2746,12 @@
 <!-- ================= TICKER ================= -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track" id="tickerTrack">
-    <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Mon Dec 21 close <b>391.54</b></span>
+    <span class="tick-item" data-spcx-live><span class="tick-dot"></span><b>SPCX</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-spcx-price>156.18</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Current Tesla structure: <b>Strong</b></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
     <span class="tick-item"><span class="tick-dot"></span><span class="spacex-neon" data-spacex-link>SpaceX Charting Room $99 per year</span></span>
-    <span class="tick-item"><span class="tick-dot"></span><b>TSLA</b> Mon Dec 21 close <b>391.54</b></span>
+    <span class="tick-item" data-spcx-live><span class="tick-dot"></span><b>SPCX</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-spcx-price>156.18</b></span>
     <span class="tick-item"><span class="tick-dot"></span>Current Tesla structure: <b>Strong</b></span>
     <span class="tick-item" data-tsla-live><span class="tick-dot"></span><b>TSLA</b> 24 hour <span class="tick-live-quote">live quote</span> <b data-tsla-price>392.88</b></span>
     <span class="tick-item"><span class="tick-dot"></span><b>Vol888</b> — levels over narratives</span>
@@ -4734,18 +4734,30 @@
 })();
 </script>
 <script>
-/* ---- TSLA 24 hour live quote (Hyperliquid): refreshes only the price
-   in the ticker's TSLA item on load and every 60 seconds. The static
-   "TSLA 24 hour live quote 392.88" text in the markup is the fallback —
-   the price is only replaced after a fetch returns a usable xyz:TSLA
-   mid price, so any failure (offline, blocked, CORS, bad data) leaves
-   the ticker exactly as written. Both copies of the item in the
-   duplicated marquee track are updated together. ---- */
+/* ---- TSLA & SPCX 24 hour live quotes (Hyperliquid): refreshes only
+   the prices in the ticker's TSLA and SPCX items on load and every 60
+   seconds. The static prices in the markup are the fallbacks — a price
+   is only replaced after a fetch returns a usable mid price for that
+   symbol (xyz:TSLA / xyz:SPCX), so any failure (offline, blocked,
+   CORS, bad data) leaves the ticker exactly as written. Both copies
+   of each item in the duplicated marquee track are updated together,
+   from the same single allMids request. ---- */
 (function(){
   "use strict";
-  var items = document.querySelectorAll("[data-tsla-live]");
-  if (!items.length || typeof window.fetch !== "function") return;
-  function updateTslaLive(){
+  var tslaItems = document.querySelectorAll("[data-tsla-live]");
+  var spcxItems = document.querySelectorAll("[data-spcx-live]");
+  if ((!tslaItems.length && !spcxItems.length) || typeof window.fetch !== "function") return;
+  function applyPrice(items, attr, data, key){
+    var price = parseFloat(data[key]);
+    if (!isFinite(price) || price <= 0) return false;
+    var text = price.toFixed(2);
+    for (var i = 0; i < items.length; i++) {
+      var priceEl = items[i].querySelector("[" + attr + "]");
+      if (priceEl) priceEl.textContent = text;
+    }
+    return true;
+  }
+  function updateLiveQuotes(){
     fetch("https://api.hyperliquid.xyz/info", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -4755,21 +4767,18 @@
       return res.json();
     }).then(function(data){
       if (!data) return;
-      var price = parseFloat(data["xyz:TSLA"]);
-      if (!isFinite(price) || price <= 0) return;
-      var text = price.toFixed(2);
-      for (var i = 0; i < items.length; i++) {
-        var priceEl = items[i].querySelector("[data-tsla-price]");
-        if (priceEl) priceEl.textContent = text;
-      }
-      /* The item's width changed — let the marquee re-measure its loop. */
+      var changed = false;
+      if (applyPrice(tslaItems, "data-tsla-price", data, "xyz:TSLA")) changed = true;
+      if (applyPrice(spcxItems, "data-spcx-price", data, "xyz:SPCX")) changed = true;
+      if (!changed) return;
+      /* An item's width changed — let the marquee re-measure its loop. */
       window.dispatchEvent(new Event("resize"));
     }).catch(function(){
       /* Leave the static fallback text exactly as it is. */
     });
   }
-  updateTslaLive();
-  setInterval(updateTslaLive, 60000);
+  updateLiveQuotes();
+  setInterval(updateLiveQuotes, 60000);
 })();
 </script>
 <script>
