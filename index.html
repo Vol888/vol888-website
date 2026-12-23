@@ -3493,6 +3493,7 @@
   var mainWrap = document.querySelector("main.wrap");
   var heroEl = document.getElementById("hero");
   var tickerEl = document.querySelector(".ticker");
+  var tickerActionsEl = document.querySelector(".ticker-actions");
   var jumpbarEl = document.querySelector(".jumpbar");
   function showView(view){
     pageViews.forEach(function(p){ if (p) p.hidden = (p !== view); });
@@ -3500,6 +3501,10 @@
     if (mainWrap) mainWrap.hidden = !onMain;
     if (heroEl) heroEl.hidden = !onMain;
     if (tickerEl) tickerEl.hidden = !onMain;
+    /* The neon shortcut row under the ticker belongs to the front page
+       only — hide it with the ticker so it never rides along onto the
+       Tesla, VIP, Slice, SpaceX or feedback views. */
+    if (tickerActionsEl) tickerActionsEl.hidden = !onMain;
     /* The jump bar is hidden on every view — front, Tesla, Slice,
        SpaceX, VIP and feedback all open clean at the top. Each
        product view's "Back to main page" pill is its way back, and
