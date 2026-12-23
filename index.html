@@ -2290,9 +2290,17 @@
      around the V swells brighter, then eases back down, on a smooth
      6s ease-in-out loop. Brightness and drop-shadow only: no stutter,
      no strobe, nothing flashy. The halo behind the V breathes on the
-     same 6s cycle so the two swell together. Under
-     prefers-reduced-motion the animation is switched off in the
-     reduced-motion block below and the V keeps its static glow. */
+     same 6s cycle so the two swell together. The hero logo is
+     exempt from the reduced-motion block below, so this breathing
+     glow keeps running for reduced-motion visitors too, on top of
+     the wrapper's always-on static glow. */
+  /* Always-on static glow on the hero logo's wrapper: a permanent
+     purple drop-shadow that renders whether or not any animation
+     runs, so the V stays lit even for reduced-motion visitors. It
+     lives on the wrapper because the heroBreathe keyframes override
+     the img's own filter while the animation is running. Hero only -
+     the intro overlay's .intro-v wrapper does not get this filter. */
+  .hero .v-wrap{filter:drop-shadow(0 0 22px rgba(155,92,255,.55)) drop-shadow(0 0 60px rgba(104,38,190,.5))}
   .hero .logo-img{animation:heroBreathe 6s ease-in-out infinite}
   .hero .v-halo{animation-duration:6s}
   @keyframes heroBreathe{
@@ -2338,7 +2346,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .v-halo,.status-dot,.track-fill,.progress-fill,.progress-marker{animation:none !important}
-    .hero .logo-img{animation:none !important}
     .fx .quote-card{opacity:1;transform:none;transition:none}
     .reveal{opacity:1;transform:none;transition:none}
     .target-wm{transition:none}
@@ -2346,12 +2353,12 @@
   }
   /* ---------- NEON BUTTONS UNDER THE TICKER ---------- */
   /* Neon green pills in the normal page flow directly under the homepage
-     ticker, right-aligned. Static glow only — no animation, no transition,
+     ticker, centred. Static glow only — no animation, no transition,
      no movement of any kind. They wrap onto separate lines on narrow
      screens so they never overlap. */
   #ta-resources{scroll-margin-top:84px}
   .ticker-actions{
-    display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+    display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
     gap:.6rem;padding:.65rem 1.25rem 0;
   }
   .ta-library-btn,.suspenders-btn,.crossword-btn,.calculator-btn,.disclosures-btn{
@@ -4782,26 +4789,37 @@
 })();
 </script>
 <script>
-/* ---- Fear/Greed Meter: one fetch on page load to CNN's public
-   dataviz endpoint. The score at fear_and_greed.score is rounded to a
-   whole number and shown in #fgScore. Any failure, unusable response
-   or missing/non-numeric score leaves the "--" placeholder exactly
-   as written — no fallback value is ever invented. No polling. ---- */
+/* ---- Fear/Greed Meter: fetches CNN's public dataviz endpoint on
+   page load and re-fetches every 15 minutes while the page stays
+   open. The score at fear_and_greed.score is rounded to a whole
+   number and shown in #fgScore, colour-coded by band. Any failure,
+   unusable response or missing/non-numeric score changes nothing:
+   before the first successful fetch the "--" placeholder stays
+   exactly as written, and a failed re-fetch keeps the last good
+   number and its colour on screen. No fallback value is ever
+   invented. ---- */
 (function(){
   "use strict";
   var el = document.getElementById("fgScore");
   if (!el || typeof window.fetch !== "function") return;
-  fetch("https://production.dataviz.cnn.io/index/fearandgreed/graphdata").then(function(res){
-    if (!res.ok) throw new Error("Fear and Greed request failed");
-    return res.json();
-  }).then(function(data){
-    if (!data || !data.fear_and_greed) return;
-    var score = data.fear_and_greed.score;
-    if (typeof score !== "number" || !isFinite(score)) return;
-    el.textContent = String(Math.round(score));
-  }).catch(function(){
-    /* Leave "--" exactly as written. */
-  });
+  function updateFg(){
+    fetch("https://production.dataviz.cnn.io/index/fearandgreed/graphdata").then(function(res){
+      if (!res.ok) throw new Error("Fear and Greed request failed");
+      return res.json();
+    }).then(function(data){
+      if (!data || !data.fear_and_greed) return;
+      var score = data.fear_and_greed.score;
+      if (typeof score !== "number" || !isFinite(score)) return;
+      var rounded = Math.round(score);
+      el.textContent = String(rounded);
+      el.style.color = rounded <= 30 ? "#ff3131" : (rounded >= 70 ? "#39ff73" : "#ffffff");
+    }).catch(function(){
+      /* Keep whatever is on screen: "--" before any success,
+         otherwise the last good number and colour. */
+    });
+  }
+  updateFg();
+  setInterval(updateFg, 900000);
 })();
 </script>
 </body>
