@@ -2530,6 +2530,50 @@
   .page-back:hover,.vip-back:hover,.feedback-back:hover,a.btn-gold-ghost[data-main-link]:hover{
     border-color:#eaff00;
   }
+  /* ---------- HERO V — PULSING GLOW (Find your edge page) ----------
+     Owner-requested pulse on the hero V itself, not just the halo
+     behind it. The baked glow in logo-glow-baked.png is static pixels,
+     so on its own it can never pulse — that is why the V looked still.
+     This layer adds the life back in CSS on top of the baked glow:
+     the V image breathes in scale a touch while its drop-shadow glow
+     swells from a moderate purple halo to a bright, wide one and
+     back, and the halo behind it swells in time on the same 3.4s
+     cycle, so the whole mark visibly pulses as one. These rules sit
+     last in the sheet so they win over the earlier .hero .logo-img
+     {filter:none} rule and the 6s halo rule above. Deliberately NOT
+     frozen under prefers-reduced-motion (see the reduced-motion
+     override below): like the SpaceX starfield, this is an effect
+     the owner explicitly wants running on his own devices — gating
+     it on reduced motion is exactly what left it looking dead for
+     him. The override uses !important and higher specificity than
+     the generic reduced-motion block (.hero .v-halo / .hero
+     .logo-img beat the single-class .v-halo rule there). */
+  .hero .logo-img{
+    animation:heroVPulse 3.4s ease-in-out infinite;
+    will-change:filter,transform;
+  }
+  .hero .v-halo{
+    animation:heroHaloPulse 3.4s ease-in-out infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes heroVPulse{
+    0%,100%{
+      filter:drop-shadow(0 0 14px rgba(155,92,255,.55)) drop-shadow(0 0 38px rgba(104,38,190,.45));
+      transform:scale(1);
+    }
+    50%{
+      filter:drop-shadow(0 0 28px rgba(183,148,255,.98)) drop-shadow(0 0 74px rgba(155,92,255,.88)) drop-shadow(0 0 112px rgba(104,38,190,.55));
+      transform:scale(1.04);
+    }
+  }
+  @keyframes heroHaloPulse{
+    0%,100%{transform:scale(1);opacity:.72}
+    50%{transform:scale(1.24);opacity:1}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero .logo-img{animation:heroVPulse 3.4s ease-in-out infinite !important}
+    .hero .v-halo{animation:heroHaloPulse 3.4s ease-in-out infinite !important}
+  }
 </style>
 </head>
 <body class="on-main">
@@ -4727,20 +4771,37 @@
      Fires on pointerdown so the sound lands with the button's
      press-down animation; any failure is silent and never delays
      or blocks navigation.
-     First-press fix: the old code created the AudioContext on the
-     first press, called resume() without waiting for it, and scheduled
-     the click at the context's frozen currentTime while it was still
-     suspended — so that very first click never sounded. After a Back
-     navigation the context was already running, which is why every
-     later click worked. Now the context is primed (created, resumed
-     and unlocked with a silent buffer) on the earliest gesture
-     anywhere on the page, in the capture phase before the button's
-     own handler runs, and a press that still finds the context not
-     running waits for resume() to resolve before scheduling its
-     sound, so the first press clicks too. */
+     First-press fix, second attempt: the previous fix primed the
+     context on the same pointerdown as the first press and then
+     relied on a single resume() promise (plus one 90ms check) to
+     schedule that press's click. On a cold desktop load that was
+     still not enough — the first press stayed silent and only the
+     second sounded. Two things eat a first click that later clicks
+     survive: (1) resume() can take longer than one promise tick /
+     one 90ms check while the browser opens its audio output, and
+     (2) a 55ms tick scheduled the instant the context flips to
+     running can be swallowed by that output startup, before the
+     device is actually emitting sound. This version attacks both:
+       - The AudioContext is created eagerly when this script runs,
+         not lazily on the first press, so the first gesture only
+         has to resume an existing context, not create one too.
+       - A press that finds the context not running keeps polling
+         (resume() promise AND repeated state checks for up to
+         ~600ms) until it is genuinely running, then waits a short
+         80ms warm-up before scheduling — the click lands a beat
+         late on the very first press, but it lands audibly.
+       - The same press also gets a click-event fallback: the
+         click event fires after pointerup, by which time the
+         context is usually running, so if the pointerdown path
+         has not sounded yet the click path sounds it instead.
+         A per-press id dedupes the two paths, so no press ever
+         clicks twice.
+       - The tick itself is a touch longer and louder (70ms,
+         gain .24) so it survives first-output fade-in. */
   var btns = document.querySelectorAll(".shortcut-btn, [data-main-link], [data-feedback-back]");
   if (!btns.length) return;
   var ctx = null;
+  var everPlayed = false;
   function ensureCtx(){
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -4749,12 +4810,17 @@
       return ctx;
     } catch (e) { return null; }
   }
+  /* Create the context now, while the page settles — it will sit
+     suspended until the first gesture resumes it, but creating it
+     here means that first gesture does far less work. */
+  ensureCtx();
   function scheduleClick(){
     try {
       if (!ctx) return;
+      everPlayed = true;
       var t = ctx.currentTime + 0.005;
       /* Short filtered noise burst: the tick of the key. */
-      var dur = 0.055;
+      var dur = 0.07;
       var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
       var buf = ctx.createBuffer(1, len, ctx.sampleRate);
       var data = buf.getChannelData(0);
@@ -4771,11 +4837,11 @@
       hp.type = "highpass";
       hp.frequency.value = 900;
       var g = ctx.createGain();
-      g.gain.setValueAtTime(0.16, t);
+      g.gain.setValueAtTime(0.24, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(ctx.destination);
       src.start(t);
-      src.stop(t + dur);
+      src.stop(t + dur + 0.02);
       /* A whisper of low body under the tick, so it reads as a key
          bottoming out rather than a bare snap. */
       var osc = ctx.createOscillator();
@@ -4783,39 +4849,57 @@
       osc.frequency.setValueAtTime(210, t);
       osc.frequency.exponentialRampToValueAtTime(120, t + 0.04);
       var og = ctx.createGain();
-      og.gain.setValueAtTime(0.05, t);
+      og.gain.setValueAtTime(0.07, t);
       og.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
       osc.connect(og); og.connect(ctx.destination);
       osc.start(t);
       osc.stop(t + 0.05);
     } catch (e) { /* audio unavailable — fail silently */ }
   }
-  function playClick(){
+  /* One logical press, identified by id: pointerdown starts it,
+     the click event can complete it, and pressPlayed guarantees
+     exactly one audible click per press. */
+  var pressSeq = 0;
+  var activePress = 0;
+  var activePressAt = 0;
+  var pressPlayed = {};
+  function playClickFor(id){
+    if (!id || pressPlayed[id]) return;
     var ac = ensureCtx();
     if (!ac) return;
-    if (ac.state === "running") { scheduleClick(); return; }
-    /* First press (or a context interrupted by the OS): do not
-       schedule into a suspended context — wait until resume() has
-       actually brought it running, then play. The view change this
-       press triggers is a same-page hash swap, so the slightly
-       deferred click still lands as this press's feedback. */
-    var played = false;
-    function once(){
-      if (played) return;
-      played = true;
+    if (ac.state === "running") {
+      pressPlayed[id] = true;
       scheduleClick();
+      return;
+    }
+    /* Not running yet (the first press, or a context interrupted
+       by the OS): claim this press, resume, and poll until the
+       context is really running — up to ~600ms — instead of
+       trusting a single promise resolution. Once running, give
+       the audio output an 80ms warm-up on the very first click
+       ever, so the tick is not swallowed by output startup. */
+    var tries = 0;
+    function poll(){
+      if (pressPlayed[id]) return;
+      if (ac.state === "running") {
+        pressPlayed[id] = true;
+        if (!everPlayed) {
+          setTimeout(scheduleClick, 80);
+        } else {
+          scheduleClick();
+        }
+        return;
+      }
+      tries++;
+      if (tries < 40) setTimeout(poll, 15);
     }
     try {
       var p = ac.resume();
-      if (p && typeof p.then === "function") {
-        p.then(once, once);
-        /* Fallback if the promise never settles but the context
-           did start running. */
-        setTimeout(function(){ if (ctx && ctx.state === "running") once(); }, 90);
-      } else {
-        once();
-      }
-    } catch (e) { once(); }
+      if (p && typeof p.then === "function") p.then(poll, poll);
+    } catch (e) { /* poll below still runs */ }
+    setTimeout(poll, 20);
+    setTimeout(poll, 100);
+    setTimeout(poll, 250);
   }
   function prime(){
     var ac = ensureCtx();
@@ -4829,7 +4913,7 @@
       var src = ac.createBufferSource();
       src.buffer = buf;
       src.connect(ac.destination);
-      src.start(0);
+      src.start();
       var p = ac.resume();
       if (p && typeof p.catch === "function") p.catch(function(){});
     } catch (e) { /* audio unavailable — fail silently */ }
@@ -4838,10 +4922,31 @@
      pointerdown handler on the same tap, and any earlier tap or key
      press anywhere on the page has the context ready in advance. */
   document.addEventListener("pointerdown", prime, { capture: true, passive: true });
+  document.addEventListener("mousedown", prime, { capture: true, passive: true });
   document.addEventListener("touchend", prime, { capture: true, passive: true });
   document.addEventListener("keydown", prime, { capture: true });
   for (var j = 0; j < btns.length; j++) {
-    btns[j].addEventListener("pointerdown", playClick, { passive: true });
+    (function(btn){
+      btn.addEventListener("pointerdown", function(){
+        activePress = ++pressSeq;
+        activePressAt = Date.now();
+        playClickFor(activePress);
+      }, { passive: true });
+      /* Fallback for the same press: if the pointerdown path has
+         not sounded by the time the click event arrives (first
+         press, slow resume), sound it here instead. Deduped by
+         press id, so a press that already clicked stays single.
+         A click with no recent pointerdown (keyboard Enter/Space
+         activation) starts a fresh press of its own. */
+      btn.addEventListener("click", function(){
+        var recentPointer = activePress && (Date.now() - activePressAt < 1000);
+        if (!activePress || (pressPlayed[activePress] && !recentPointer)) {
+          activePress = ++pressSeq;
+          activePressAt = Date.now();
+        }
+        playClickFor(activePress);
+      });
+    })(btns[j]);
   }
 })();
 </script>
