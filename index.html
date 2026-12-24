@@ -2502,14 +2502,13 @@
   .disclosures-btn:hover{color:#9a92b5}
   .disclosures-btn:focus-visible{outline:2px solid #9a92b5;outline-offset:3px}
   .fg-row{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem}
+  /* No box, border or background at all — just the label text in
+     light neon blue. The score number (#fgScore) is NOT coloured
+     here: its colour is set by script per reading (red for fear,
+     white for neutral, green for greed) and stays exactly as is. */
   .fg-chip{
-    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
-    padding:.58rem 1.6rem;min-width:min(340px,86vw);border-radius:999px;
     font-family:var(--font-b);font-size:.86rem;font-weight:800;letter-spacing:.03em;line-height:1.25;
-    color:#39ff73;background:rgba(6,4,9,.85);
-    border:1.5px solid #39ff73;cursor:default;
-    box-shadow:0 0 9px rgba(57,255,115,.28), 0 0 20px rgba(57,255,115,.14), 0 6px 18px rgba(0,0,0,.45);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#4de8ff;cursor:default;
   }
   .fg-credit{color:#9a92b5;font-family:var(--font-b);font-size:.75rem;line-height:1.4}
   .disc-details .pay{margin-top:1rem}
@@ -3371,8 +3370,11 @@
     </div>
 
   <footer>
-    <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
-    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    <details class="disc-details">
+      <summary class="disclosures-btn">Disclosures</summary>
+      <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
+      <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    </details>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
@@ -3677,8 +3679,11 @@
   </section>
 
   <footer>
-    <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener" style="color:var(--gold-soft)">@Vol888</a></p>
-    <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    <details class="disc-details">
+      <summary class="disclosures-btn">Disclosures</summary>
+      <p class="pay">Payments securely processed by Stripe or X. All sales are final. For support, DM Vince on X <a href="https://x.com/Vol888" target="_blank" rel="noopener">@Vol888</a></p>
+      <p class="disc">All content is for education only and is not financial advice. Trading involves risk, including possible loss of principal - do your own research or consult a licensed adviser before making trading decisions. Your information is never sold or shared.</p>
+    </details>
     <p class="brandline">Vol888 · TSLA with Vince</p>
   </footer>
 </div>
