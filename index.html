@@ -590,15 +590,46 @@
   .slice-tick{padding:0 1.5rem;display:inline-flex;gap:.55rem;align-items:center}
   .slice-tick b{color:#fff;font-weight:600}
   .slice-tick .tick-up{font-weight:700}
-  /* Weekly Top Pick tape: same marquee, percentages in Slice blue and
-     the current week's pick picked out in hot pink. */
-  .slice-ticker-picks{border-color:rgba(255,46,126,.38);margin-bottom:1.6rem}
-  .slice-ticker-picks .slice-ticker-label{color:#ff6fa5}
-  .pick-tick{padding:0 1.5rem;display:inline-flex;gap:.55rem;align-items:center}
-  .pick-tick b{color:#fff;font-weight:600}
+  /* Weekly Top Picks: no longer a scrolling tape — a button in the
+     Disclosures expand pattern (a <details>/<summary>) that opens to
+     the scored Top Picks track record and the week Slice started.
+     Scored past weeks only; percentages in Slice blue, hot pink is
+     the button and panel accent. */
+  .slice-picks{max-width:880px;margin:0 auto 1.6rem;text-align:center}
+  .slice-picks-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+    padding:.72rem 1.5rem;border-radius:999px;cursor:pointer;list-style:none;
+    font-family:var(--font-d);font-weight:700;font-size:1rem;line-height:1.25;color:#fff;
+    background:rgba(255,46,126,.09);border:1px solid rgba(255,46,126,.6);
+    box-shadow:0 0 18px rgba(255,46,126,.20);
+    transition:background .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .slice-picks-btn::-webkit-details-marker{display:none}
+  .slice-picks-btn::after{
+    content:"";width:.5rem;height:.5rem;flex:none;
+    border-right:2px solid #ff6fa5;border-bottom:2px solid #ff6fa5;
+    transform:rotate(45deg) translate(-1px,-1px);
+    transition:transform .25s ease;
+  }
+  .slice-picks[open ] .slice-picks-btn::after{transform:rotate(225deg) translate(-1px,-1px)}
+  .slice-picks-btn:hover{background:rgba(255,46,126,.16);box-shadow:0 0 24px rgba(255,46,126,.32);transform:translateY(-1px)}
+  .slice-picks-btn:focus-visible{outline:2px solid #ff6fa5;outline-offset:3px}
+  .slice-picks-panel{
+    margin-top:1rem;padding:1.15rem 1.2rem 1.25rem;text-align:center;
+    border:1px solid rgba(255,46,126,.38);border-radius:14px;
+    background:rgba(2,10,22,.5);
+  }
+  .slice-picks-title{
+    font-family:var(--font-d);font-weight:700;font-size:1.05rem;line-height:1.4;
+    color:#fff;margin:0 0 .85rem;
+  }
+  .slice-picks-list{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:.55rem;
+    font-family:var(--font-m);font-size:1rem;letter-spacing:.03em;color:var(--ink-2);
+  }
+  .slice-picks-list b{color:#fff;font-weight:600}
   .pick-pct{color:#7cc0ff;font-weight:700}
-  .pick-note{color:var(--ink-2)}
-  .pick-current .pick-note{color:#ff6fa5;font-weight:700}
 
   /* ---------- VIP LANDING PAGE (separate view) ---------- */
   [hidden]{display:none !important}
@@ -872,7 +903,7 @@
      lines, and plan cards with blue prices and blue-to-teal gradient
      Subscribe buttons. Their blue runs the section; Slice hot pink is
      the accent — the ring and glow around the (unchanged) logo, the
-     featured plan, and the current Top Pick on the tape. */
+     featured plan, and the Top Picks button. */
   .slice{
     margin-top:clamp(3.2rem,8vw,5.5rem);border-radius:26px;position:relative;overflow:hidden;
     padding:clamp(2.4rem,6vw,3.6rem) clamp(1.4rem,4.5vw,2.8rem);
@@ -2536,7 +2567,7 @@
      here: its colour is set by script per reading (red for fear,
      white for neutral, green for greed) and stays exactly as is. */
   .fg-chip{
-    font-family:var(--font-b);font-size:.86rem;font-weight:800;letter-spacing:.03em;line-height:1.25;
+    font-family:var(--font-b);font-size:1rem;font-weight:800;letter-spacing:.03em;line-height:1.25;
     color:#4de8ff;cursor:default;
   }
   .fg-credit{color:#9a92b5;font-family:var(--font-b);font-size:.75rem;line-height:1.2;margin-top:-.08rem}
@@ -3452,19 +3483,17 @@
           <span class="slice-tick"><b>Apple (AAPL)</b> <span class="tick-up">+7.54%</span></span>
         </div>
       </div>
-      <div class="slice-ticker slice-ticker-picks" aria-label="Slice weekly Top Pick results">
-        <div class="slice-ticker-label">Weekly Top Pick results</div>
-        <div class="slice-ticker-track" id="pickTickerTrack">
-          <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+20.03%</span></span>
-          <span class="pick-tick"><b>RBLX</b> <span class="pick-pct">+19.82%</span></span>
-          <span class="pick-tick"><b>RBLX</b> <span class="pick-note">target hit 67.86</span></span>
-          <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+7.86%</span></span>
-          <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+20.03%</span></span>
-          <span class="pick-tick"><b>RBLX</b> <span class="pick-pct">+19.82%</span></span>
-          <span class="pick-tick"><b>RBLX</b> <span class="pick-note">target hit 67.86</span></span>
-          <span class="pick-tick"><b>SNDK</b> <span class="pick-pct">+7.86%</span></span>
+      <details class="slice-picks">
+        <summary class="slice-picks-btn">Weekly Top Picks</summary>
+        <div class="slice-picks-panel">
+          <p class="slice-picks-title">Top Picks - started the week of Nov 30, 2026</p>
+          <ul class="slice-picks-list">
+            <li>Week of Nov 30: <b>SNDK</b> <span class="pick-pct">+20.03%</span></li>
+            <li>Week of Dec 7: <b>RBLX</b> <span class="pick-pct">+19.82%</span></li>
+            <li>Week of Dec 14: <b>SNDK</b> <span class="pick-pct">+7.86%</span></li>
+          </ul>
         </div>
-      </div>
+      </details>
       <p class="slice-receipt"><span>Latest receipt: SMH — entry 400.06, target 473 hit, <strong class="tick-up">+18.23%</strong> in seven trading days.</span></p>
 
       <div class="slice-anatomy" aria-label="How a Slice setup is built">
@@ -4083,33 +4112,6 @@
       requestAnimationFrame(sFrame);
     }
     requestAnimationFrame(sFrame);
-  }
-
-  /* ---- Slice Top Pick ticker: same JS-driven marquee pattern ---- */
-  var pickTrack = document.getElementById("pickTickerTrack");
-  if (pickTrack) {
-    var pHalf = 0, pOff = 0, pLast = 0, pHover = false;
-    function pMeasure(){ pHalf = pickTrack.scrollWidth / 2; }
-    pMeasure();
-    window.addEventListener("resize", pMeasure);
-    window.addEventListener("load", pMeasure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pMeasure);
-    var pickBox = pickTrack.parentNode;
-    pickBox.addEventListener("mouseenter", function(){ pHover = true; });
-    pickBox.addEventListener("mouseleave", function(){ pHover = false; });
-    pickBox.addEventListener("touchstart", function(){ pHover = true; }, { passive: true });
-    pickBox.addEventListener("touchend", function(){ pHover = false; }, { passive: true });
-    function pFrame(ts){
-      if (pLast && !pHover && pHalf > 0) {
-        var pdt = Math.min(ts - pLast, 64);
-        pOff -= pdt * (pHalf / 22000);
-        if (-pOff >= pHalf) pOff += pHalf;
-        pickTrack.style.transform = "translate3d(" + pOff.toFixed(1) + "px,0,0)";
-      }
-      pLast = ts;
-      requestAnimationFrame(pFrame);
-    }
-    requestAnimationFrame(pFrame);
   }
 
   /* ---- Page routing: the front page is the hero + ticker + footer.
