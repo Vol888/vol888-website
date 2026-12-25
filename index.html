@@ -593,8 +593,8 @@
   /* Weekly Top Picks: no longer a scrolling tape — a button in the
      Disclosures expand pattern (a <details>/<summary>) that opens to
      the scored Top Picks track record and the week Slice started.
-     Scored past weeks only; percentages in Slice blue, hot pink is
-     the button and panel accent. */
+     Scored past weeks only; percentages green when positive, red when
+     negative, hot pink is the button and panel accent. */
   .slice-picks{max-width:880px;margin:0 auto 1.6rem;text-align:center}
   .slice-picks-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
@@ -629,7 +629,9 @@
     font-family:var(--font-m);font-size:1rem;letter-spacing:.03em;color:var(--ink-2);
   }
   .slice-picks-list b{color:#fff;font-weight:600}
-  .pick-pct{color:#7cc0ff;font-weight:700}
+  .pick-pct{font-weight:700}
+  .pick-pct-up{color:var(--green)}
+  .pick-pct-down{color:#ff5a6e}
 
   /* ---------- VIP LANDING PAGE (separate view) ---------- */
   [hidden]{display:none !important}
@@ -3488,10 +3490,10 @@
         <div class="slice-picks-panel">
           <p class="slice-picks-title">Top Picks - started the week of Nov 30, 2026</p>
           <ul class="slice-picks-list">
-            <li>Week of Nov 30: <b>SNDK</b> <span class="pick-pct">+20.03%</span></li>
-            <li>Week of Dec 7: <b>RBLX</b> <span class="pick-pct">+19.82%</span></li>
-            <li>Week of Dec 14: <b>SNDK</b> <span class="pick-pct">+7.86%</span></li>
-            <li>Week of Dec 21: <b>MU</b> <span class="pick-pct">-5.73%</span></li>
+            <li>Week of Nov 30: <b>SNDK</b> <span class="pick-pct pick-pct-up">+20.03%</span></li>
+            <li>Week of Dec 7: <b>RBLX</b> <span class="pick-pct pick-pct-up">+19.82%</span></li>
+            <li>Week of Dec 14: <b>SNDK</b> <span class="pick-pct pick-pct-up">+7.86%</span></li>
+            <li>Week of Dec 21: <b>MU</b> <span class="pick-pct pick-pct-down">-5.73%</span></li>
           </ul>
         </div>
       </details>
